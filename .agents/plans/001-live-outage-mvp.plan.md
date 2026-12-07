@@ -145,7 +145,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
 - Checkpoint: `bun test && bun run build` pass. Owner: join with your phone, live one outage end to end.
 
 ### Phase 4: The big screen
-- [ ] TASK-013 #13: SVG neighbourhood map with the cable cut
+- [x] TASK-013 #13: SVG neighbourhood map with the cable cut
   - Done: towers and line dots from the sim data; on cut, a digger crosses the cable, the area turns amber and the dots go out one by one; on restore they come back
   - Check: open `/screen`, press cut → animation plays and the dark-dot count equals the affected-lines count shown in the corner
   - Files: `src/app/screen/map/**`
@@ -250,6 +250,8 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
 - TASK-011 · #11 · browser, room T11 (mobile 375×812): presenter cut → phone takeover `notice` with "السبب: قطع كيبل من طرف ثالث. الإصلاح المتوقع بين 12:00 ظهرًا و1:00 ظهرًا. التحديث القادم 11:00 صباحًا."; restore → takeover `restore` "لم نحتسب عليك 4 ساعات في فاتورتك." · evidence: .agents/plans/evidence/001/task-011-notice.jpg, task-011-restore.jpg · deviation: the chime is made with Web Audio, so no `public/sounds/**` file; channel label shows "رسالة نصية" for home lines and "إشعار التطبيق عبر Wi-Fi" for mobile lines (IDEA.md risk: a phone with no service gets no SMS); signal bars set to LTR
   - Owner action: try it on your own iPhone (tap "انضم" first so sound is allowed).
 - TASK-012 · #12 · browser, room T11: prepaid phone counter `data-validity` 2076418 at cut and 2076418 after 10 s (frozen, "❄︎ متوقفة وقت العطل"); after restore 2090817 (+14400 s ≈ +4 ساعات, badge "+4 ساعات"); postpaid bill line "لم تُحتسب فترة الانقطاع (4 ساعات) −2.22", total 396.78 · evidence: .agents/plans/evidence/001/task-011-restore.jpg · deviation: code landed in the TASK-010 commit (see there)
+- Checkpoint Phase 3 · `bun test && bun run build` → 24 pass, 0 fail; build pass · owner check on a real phone pending
+- TASK-013 · #13 · browser `/screen?room=T13` at 1600×900: pressed C → digger crosses, cable C2 turns amber dashed, glow over 3 towers; `[data-off]` dots = 45 = corner count "45 خطًا متأثرًا"; after restore `[data-off]` = 0 (dots relight green) · evidence: .agents/plans/evidence/001/task-013-map-cut.jpg · deviation: added `motion` here (planned for TASK-014) since the digger uses it
 
 ## 10. Review
 
