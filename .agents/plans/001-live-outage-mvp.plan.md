@@ -94,7 +94,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
   - Check: `bun run build` → pass; open `/brand` → logo and all tokens visible
   - Files: `src/styles/**`, `src/brand/**`, `src/app/routes/brand.tsx`
   - Owner: approve the logo and colours before Phase 4
-- [ ] TASK-003 [P] #3: Simulated neighbourhood data
+- [x] TASK-003 [P] #3: Simulated neighbourhood data
   - Done: a fixed seed gives the Demo Operator, one neighbourhood with towers and a cable path, about 120 lines (postpaid and prepaid with validity dates), and 3 persona lines
   - Check: `bun test src/core/sim` → pass (same seed gives same data; 3 personas, both billing types present)
   - Files: `src/core/sim/**`
@@ -231,6 +231,7 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
 - TASK-001 · #1 · `bun run build` → pass (client + worker built); browser on `bun run dev`: /screen, /join, /operator, /verify/abc123 each show their stub title, `/api/health` → `{"ok":true}` · evidence: none · deviation: added `.claude/launch.json`, `.gitignore`, `src/styles/index.css`, `bun.lock` (setup files the task needs); tiny in-house path router instead of a router library (CON-001)
 - TASK-002 · #2 · `bun run build` → pass; browser `/brand` → logo (tilted and level), 7 colour tokens and type scale visible · evidence: .agents/plans/evidence/001/task-002-brand.jpg · deviation: also edited `src/app/App.tsx` to add the route
   - Owner action: approve the logo and colours (asked at the Phase 1 checkpoint)
+- TASK-003 · #3 · `bun test src/core/sim` → pass (4 tests: same seed same world, 120 lines both billing types, 3 personas on the cut cable, demo operator) · evidence: none · deviation: none
 
 ## 10. Review
 
