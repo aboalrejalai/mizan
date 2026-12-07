@@ -1,6 +1,6 @@
 ---
 goal: Build the "Live Outage" hackathon MVP of Mizan, where the judges live one outage on their own phones
-status: Planned
+status: In review
 risk: high
 date_created: 2026-12-07
 branch: feat/001-live-outage-mvp
@@ -273,6 +273,7 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
 - TASK-023 · #23 · `bun run deploy` → `https://mizan.aboalrejal-ai-gmail-com-s-account.workers.dev`; secrets PRESENTER_KEY (random, saved in git-ignored `.secrets/presenter-key.txt`) and CERT_PRIVATE_JWK (new key, `.secrets/cert-key.jwk`) uploaded; `bun scripts/room-smoke.ts --url <live> --cert` → `ok: 2 clients got state after cut (155 ms)` + `ok: cert verified`; the dev key `dev-presenter` is refused on the live link (403) · evidence: none · deviation: smoke script no longer sends an `Upgrade` header on the no-key check (Cloudflare edge answered 400 before the Worker); `.secrets/` added to `.gitignore`
   - Open: Chrome in the agent browser showed a "Safety warning" page for the live link (curl gets 200 and the app). Recorded as RISK-006.
   - Owner action: open the live link on your phone, then do one full rehearsal with three phones (timed under 4 minutes).
+- Checkpoint Phase 7 · `bun test && bun run build` → 40 pass, 0 fail; build pass; live smoke `ok` + `cert verified` · owner rehearsal with three phones pending
 
 ## 10. Review
 
