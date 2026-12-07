@@ -133,7 +133,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
   - Done: the big screen shows a QR to `/join?room=CODE`; each phone gets the next persona (postpaid, prepaid, remote worker) and keeps it on reload
   - Check: open `/join?room=TEST` in three private tabs → three different persona cards
   - Files: `src/app/routes/join.tsx`, `src/app/phone/persona/**`, `src/app/routes/screen.tsx`
-- [ ] TASK-011 #11: Full-screen incoming message with sound and flash
+- [x] TASK-011 #11: Full-screen incoming message with sound and flash
   - Done: notice, update and restore messages take over the phone screen with sound, flash, and vibration where supported; an AR/EN switch
   - Check: with a joined tab, press cut then restore on `/screen` → the tab shows the notice, then the restore message with the hours not charged
   - Files: `src/app/phone/message/**`, `public/sounds/**`
@@ -247,6 +247,8 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
 - TASK-010 · #10 · browser, room T10: three phones (main tab + two iframes with fresh member ids) tapped "انضم" → personas `postpaid | prepaid (kept on reload) | remote (kept on reload)`; big screen shows the join QR and "3 منضم" · evidence: .agents/plans/evidence/001/task-010-screen-qr.jpg, task-010-phone-persona.jpg · deviation: added `uqr` (QR library, planned for TASK-017) and `src/app/ui/Qr.tsx` here because the join QR needs it; `src/app/phone/Phone.tsx` holds the phone layout used by TASK-011/012
   - Note: one desktop browser shares localStorage, so the "three private tabs" check used iframes with a fresh member id each.
   - Deviation: the phone component files for TASK-011/012 (message, sound, prepaid, postpaid, CSS motion) are in this commit too, because `Phone.tsx` imports them and every commit must build; TASK-011/012 commits carry their checks and fixes.
+- TASK-011 · #11 · browser, room T11 (mobile 375×812): presenter cut → phone takeover `notice` with "السبب: قطع كيبل من طرف ثالث. الإصلاح المتوقع بين 12:00 ظهرًا و1:00 ظهرًا. التحديث القادم 11:00 صباحًا."; restore → takeover `restore` "لم نحتسب عليك 4 ساعات في فاتورتك." · evidence: .agents/plans/evidence/001/task-011-notice.jpg, task-011-restore.jpg · deviation: the chime is made with Web Audio, so no `public/sounds/**` file; channel label shows "رسالة نصية" for home lines and "إشعار التطبيق عبر Wi-Fi" for mobile lines (IDEA.md risk: a phone with no service gets no SMS); signal bars set to LTR
+  - Owner action: try it on your own iPhone (tap "انضم" first so sound is allowed).
 
 ## 10. Review
 
