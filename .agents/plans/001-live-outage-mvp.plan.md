@@ -122,7 +122,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
   - Done: screens get live state from the room, reconnect after a dropped socket, and show a small "reconnecting" badge
   - Check: `bun test src/app/room` → pass; in the browser, stop and restart `bun run dev` → the badge shows, then state returns
   - Files: `src/app/room/**`
-- [ ] TASK-009 #9: Presenter controls on the big screen
+- [x] TASK-009 #9: Presenter controls on the big screen
   - Done: keyboard keys and a hidden panel send cut, update, restore and reset with the presenter key from the URL
   - Check: open `/screen?key=...` and `/join` in two tabs; press the cut key → the `/join` tab shows "outage" within 2 seconds
   - Files: `src/app/routes/screen.tsx`, `src/app/presenter/**`
@@ -241,6 +241,8 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
   - Decision: the operator role also needs the presenter key (the dashboard is opened from the presenter laptop and handed to a judge); members can only `join`, and only as themselves.
   - Decision: the smoke script already has a `--cert` mode, used by TASK-016.
 - TASK-008 · #8 · `bun test src/app/room` → pass (3 tests: url with role/key/member, backoff 0.5→5 s, reconnect after a drop with status sequence connecting→open→reconnecting→open) · evidence: none · deviation: the browser half of the check (restart dev server → badge → state returns) needs a screen that uses the hook, so it runs with TASK-009
+- TASK-009 · #9 · browser: `/screen?room=T9&key=…` + `/join?room=T9`; pressed C → join tab h1 = "outage · عطل" within 1 s; key removed from the address bar · evidence: .agents/plans/evidence/001/task-009-screen-cut.jpg · deviation: added `src/app/lib/storage.ts` and a minimal `/join` wiring (full join page is TASK-010)
+  - TASK-008 browser half: stopped the dev server → join tab badge "إعادة الاتصال…"; restarted → badge gone, state "outage" returned (room state survives in Durable Object storage).
 
 ## 10. Review
 
