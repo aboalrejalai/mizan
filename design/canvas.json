@@ -1,0 +1,284 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-07T19:30:00Z"
+ },
+ "title": "ميزان — تصميم النظام",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1236,
+   "title": "لوحة ١ · لوحة التحكم",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "DashboardDark.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1236,
+   "title": "لوحة ١ب · لوحة التحكم (داكن)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Incidents.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1043,
+   "title": "لوحة ٢ · الأعطال",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "IncidentLive.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1673,
+   "title": "لوحة ٣ · تفاصيل العطل (أثناء العطل)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "LiveMap.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 905,
+   "title": "لوحة ٤ · الخريطة الحية",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Messages.dc.html": {
+   "x": 7600,
+   "y": 0,
+   "w": 1440,
+   "h": 1431,
+   "title": "لوحة ٦ · مركز الرسائل",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "IncidentRestored.dc.html": {
+   "x": 0,
+   "y": 2353,
+   "w": 1440,
+   "h": 1673,
+   "title": "لوحة ٣ب · تفاصيل العطل (بعد العودة)",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Lines.dc.html": {
+   "x": 1520,
+   "y": 2353,
+   "w": 1440,
+   "h": 1233,
+   "title": "لوحة ٥ · الخطوط المتأثرة",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Certificates.dc.html": {
+   "x": 3040,
+   "y": 2353,
+   "w": 1440,
+   "h": 1118,
+   "title": "لوحة ٨ · الشهادات",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Compliance.dc.html": {
+   "x": 4560,
+   "y": 2353,
+   "w": 1440,
+   "h": 1437,
+   "title": "لوحة ٩ · السجل والامتثال",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Rules.dc.html": {
+   "x": 0,
+   "y": 4706,
+   "w": 1440,
+   "h": 1625,
+   "title": "لوحة ٧ · قواعد الاستحقاق",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Settings.dc.html": {
+   "x": 1520,
+   "y": 4706,
+   "w": 1440,
+   "h": 1106,
+   "title": "لوحة ١٠ · الإعدادات",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Stage.dc.html": {
+   "x": 3040,
+   "y": 4706,
+   "w": 1440,
+   "h": 900,
+   "title": "وضع العرض · أثناء العطل (المرحلة ٤ من ٧)",
+   "is_interactive": true
+  },
+  "StageDone.dc.html": {
+   "x": 4560,
+   "y": 4706,
+   "w": 1440,
+   "h": 900,
+   "title": "وضع العرض · بعد العودة (المرحلة ٧ من ٧)",
+   "is_interactive": true
+  },
+  "AppPush.dc.html": {
+   "x": 0,
+   "y": 7011,
+   "w": 390,
+   "h": 844,
+   "title": "١ · إشعار العطل · شاشة القفل ٩:٠٥ ص",
+   "radius": 44
+  },
+  "AppStatus.dc.html": {
+   "x": 470,
+   "y": 7011,
+   "w": 390,
+   "h": 844,
+   "title": "٢ · حالة العطل · ١١:٠٥ ص",
+   "radius": 44
+  },
+  "AppFrozen.dc.html": {
+   "x": 940,
+   "y": 7011,
+   "w": 390,
+   "h": 844,
+   "title": "٣ · مسبق الدفع · الصلاحية مجمّدة",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "AppRestored.dc.html": {
+   "x": 1410,
+   "y": 7011,
+   "w": 390,
+   "h": 844,
+   "title": "٤ · عادت الخدمة · لم نحتسب ٤ ساعات",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "AppBill.dc.html": {
+   "x": 1880,
+   "y": 7011,
+   "w": 390,
+   "h": 844,
+   "title": "٥ · الفاتورة وفيها السطر",
+   "radius": 44,
+   "is_interactive": true
+  },
+  "AppCertificate.dc.html": {
+   "x": 2350,
+   "y": 7011,
+   "w": 390,
+   "h": 844,
+   "title": "٦ · شهادة الانقطاع برمز QR",
+   "radius": 44
+  },
+  "AppSms.dc.html": {
+   "x": 2820,
+   "y": 7011,
+   "w": 390,
+   "h": 844,
+   "title": "٧ · رسالة SMS لمن لا تطبيق له",
+   "radius": 44
+  },
+  "VerifyValid.dc.html": {
+   "x": 3450,
+   "y": 7011,
+   "w": 390,
+   "h": 844,
+   "title": "التحقق · موثّقة",
+   "radius": 44
+  },
+  "VerifyInvalid.dc.html": {
+   "x": 3920,
+   "y": 7011,
+   "w": 390,
+   "h": 844,
+   "title": "التحقق · غير صالحة",
+   "radius": 44
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "DashboardDark.dc.html",
+  "Incidents.dc.html",
+  "IncidentLive.dc.html",
+  "LiveMap.dc.html",
+  "Messages.dc.html",
+  "IncidentRestored.dc.html",
+  "Lines.dc.html",
+  "Certificates.dc.html",
+  "Compliance.dc.html",
+  "Rules.dc.html",
+  "Settings.dc.html",
+  "Stage.dc.html",
+  "StageDone.dc.html",
+  "AppPush.dc.html",
+  "AppStatus.dc.html",
+  "AppFrozen.dc.html",
+  "AppRestored.dc.html",
+  "AppBill.dc.html",
+  "AppCertificate.dc.html",
+  "AppSms.dc.html",
+  "VerifyValid.dc.html",
+  "VerifyInvalid.dc.html"
+ ],
+ "notes": {
+  "sec-c1": {
+   "x": 0,
+   "y": -480,
+   "text": "لوحة المشغّل · أثناء العطل (الاثنين ١١:٠٥ ص)",
+   "kind": "title1",
+   "maxW": 9040
+  },
+  "sec-c2": {
+   "x": 0,
+   "y": 1873,
+   "text": "لوحة المشغّل · بعد عودة الخدمة (١:٢٠ م)",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "sec-c3": {
+   "x": 0,
+   "y": 4226,
+   "text": "لوحة المشغّل · الحوكمة والنظام ووضع العرض",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "sec-p": {
+   "x": 0,
+   "y": 6531,
+   "text": "تطبيق العميل · iPhone",
+   "kind": "title1",
+   "maxW": 3210
+  },
+  "sec-v": {
+   "x": 3450,
+   "y": 6531,
+   "text": "صفحة التحقق العامة · ويب الجوال",
+   "kind": "title1",
+   "maxW": 860
+  }
+ },
+ "designSystems": [
+  {
+   "title": "Saudi Soft",
+   "namespace": "saudi-soft",
+   "artifact": "https://claude.ai/artifact/PxbB5dfYZHsLNGN218XNgv",
+   "version": "1796100605-fa07",
+   "copiedAt": "2026-12-07T19:30:00Z"
+  }
+ ]
+}
