@@ -89,7 +89,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
   - Done: `/screen`, `/join`, `/operator` and `/verify/:id` each render a titled stub in RTL with IBM Plex Sans Arabic; the Worker serves the app
   - Check: `bun run build` → pass; `bun run dev` then open each route → its stub title shows
   - Files: `package.json`, `vite.config.ts`, `wrangler.jsonc`, `tsconfig*.json`, `index.html`, `src/main.tsx`, `src/app/**`, `worker/index.ts`
-- [ ] TASK-002 #2: Identity: colour tokens, the Mizan logo, and a `/brand` page
+- [x] TASK-002 #2: Identity: colour tokens, the Mizan logo, and a `/brand` page
   - Done: tokens for navy, amber, balance-green and text in light and dark; SVG logo where the dot of ن is the scale's pivot; `/brand` shows logo, colours, type scale
   - Check: `bun run build` → pass; open `/brand` → logo and all tokens visible
   - Files: `src/styles/**`, `src/brand/**`, `src/app/routes/brand.tsx`
@@ -229,6 +229,8 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
 
 ## 9. Implementation Log
 - TASK-001 · #1 · `bun run build` → pass (client + worker built); browser on `bun run dev`: /screen, /join, /operator, /verify/abc123 each show their stub title, `/api/health` → `{"ok":true}` · evidence: none · deviation: added `.claude/launch.json`, `.gitignore`, `src/styles/index.css`, `bun.lock` (setup files the task needs); tiny in-house path router instead of a router library (CON-001)
+- TASK-002 · #2 · `bun run build` → pass; browser `/brand` → logo (tilted and level), 7 colour tokens and type scale visible · evidence: .agents/plans/evidence/001/task-002-brand.jpg · deviation: also edited `src/app/App.tsx` to add the route
+  - Owner action: approve the logo and colours (asked at the Phase 1 checkpoint)
 
 ## 10. Review
 
