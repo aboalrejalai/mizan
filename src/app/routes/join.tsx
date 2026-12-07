@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { useRoom } from "../room/useRoom";
 import { StatusBadge } from "../room/StatusBadge";
 import { load, save } from "../lib/storage";
+import { Phone } from "../phone/Phone";
 
 export function useMember() {
   return useMemo(() => {
@@ -16,12 +17,13 @@ export function useMember() {
 export function JoinRoute() {
   const { code, id } = useMember();
   const room = useRoom(code ? { code, member: id } : null);
+  if (!code) {
+    return <main className="min-h-dvh grid place-items-center p-6 text-center text-muted">امسح رمز QR من الشاشة الكبيرة للانضمام.</main>;
+  }
   return (
-    <main className="min-h-full grid place-items-center p-6">
+    <main className="min-h-dvh bg-bg text-fg" data-phase={room.state?.phase}>
       <StatusBadge status={room.status} />
-      <h1 className="text-3xl font-semibold" data-phase={room.state?.phase}>
-        {room.state?.phase === "outage" ? "outage · عطل" : "انضم كمشترك"}
-      </h1>
+      {room.state ? <Phone state={room.state} memberId={id} send={room.send} /> : <div className="min-h-dvh grid place-items-center text-muted">جارٍ الاتصال…</div>}
     </main>
   );
 }

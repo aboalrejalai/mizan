@@ -71,3 +71,11 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 .num { font-variant-numeric: tabular-nums; }
+
+/* motion */
+@keyframes mz-flash { 0% { opacity: 0.85; } 100% { opacity: 0; } }
+.mz-flash { animation: mz-flash 900ms ease-out 2 both; }
+@keyframes mz-rise { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+.mz-rise { animation: mz-rise 420ms cubic-bezier(.2,.9,.3,1.2) both; }
+.mz-frost { text-shadow: 0 0 12px color-mix(in srgb, var(--mz-navy) 60%, transparent); }
+@media (prefers-reduced-motion: reduce) { .mz-flash, .mz-rise { animation: none; } }

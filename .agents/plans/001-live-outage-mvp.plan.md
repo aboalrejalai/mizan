@@ -129,7 +129,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
 - Checkpoint: `bun test && bun scripts/room-smoke.ts` pass. Owner: open the big screen and your phone on the dev link, press cut, see your phone change.
 
 ### Phase 3: The judges' phones
-- [ ] TASK-010 #10: Join by QR with a persona
+- [x] TASK-010 #10: Join by QR with a persona
   - Done: the big screen shows a QR to `/join?room=CODE`; each phone gets the next persona (postpaid, prepaid, remote worker) and keeps it on reload
   - Check: open `/join?room=TEST` in three private tabs → three different persona cards
   - Files: `src/app/routes/join.tsx`, `src/app/phone/persona/**`, `src/app/routes/screen.tsx`
@@ -243,6 +243,10 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
 - TASK-008 · #8 · `bun test src/app/room` → pass (3 tests: url with role/key/member, backoff 0.5→5 s, reconnect after a drop with status sequence connecting→open→reconnecting→open) · evidence: none · deviation: the browser half of the check (restart dev server → badge → state returns) needs a screen that uses the hook, so it runs with TASK-009
 - TASK-009 · #9 · browser: `/screen?room=T9&key=…` + `/join?room=T9`; pressed C → join tab h1 = "outage · عطل" within 1 s; key removed from the address bar · evidence: .agents/plans/evidence/001/task-009-screen-cut.jpg · deviation: added `src/app/lib/storage.ts` and a minimal `/join` wiring (full join page is TASK-010)
   - TASK-008 browser half: stopped the dev server → join tab badge "إعادة الاتصال…"; restarted → badge gone, state "outage" returned (room state survives in Durable Object storage).
+- Checkpoint Phase 2 · `bun test && bun scripts/room-smoke.ts` → 24 pass, 0 fail; `ok: 2 clients got state after cut`
+- TASK-010 · #10 · browser, room T10: three phones (main tab + two iframes with fresh member ids) tapped "انضم" → personas `postpaid | prepaid (kept on reload) | remote (kept on reload)`; big screen shows the join QR and "3 منضم" · evidence: .agents/plans/evidence/001/task-010-screen-qr.jpg, task-010-phone-persona.jpg · deviation: added `uqr` (QR library, planned for TASK-017) and `src/app/ui/Qr.tsx` here because the join QR needs it; `src/app/phone/Phone.tsx` holds the phone layout used by TASK-011/012
+  - Note: one desktop browser shares localStorage, so the "three private tabs" check used iframes with a fresh member id each.
+  - Deviation: the phone component files for TASK-011/012 (message, sound, prepaid, postpaid, CSS motion) are in this commit too, because `Phone.tsx` imports them and every commit must build; TASK-011/012 commits carry their checks and fixes.
 
 ## 10. Review
 
