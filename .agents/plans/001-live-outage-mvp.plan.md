@@ -98,7 +98,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
   - Done: a fixed seed gives the Demo Operator, one neighbourhood with towers and a cable path, about 120 lines (postpaid and prepaid with validity dates), and 3 persona lines
   - Check: `bun test src/core/sim` → pass (same seed gives same data; 3 personas, both billing types present)
   - Files: `src/core/sim/**`
-- [ ] TASK-004 [P] #4: Entitlement engine driven by JSON rules
+- [x] TASK-004 [P] #4: Entitlement engine driven by JSON rules
   - Done: `computeEntitlements(outage, lines, rules)` returns, per line, not-charged minutes (postpaid) or validity extension (prepaid); rules support minimum duration, excluded causes, and a 30-day repeat counter
   - Check: `bun test src/core/engine` → pass, including the `IDEA.md` example (4 h cable cut → 4 h not charged; prepaid extended by the outage time) and an excluded cause giving zero
   - Files: `src/core/engine/**`, `src/core/rules/default.json`
@@ -232,6 +232,7 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
 - TASK-002 · #2 · `bun run build` → pass; browser `/brand` → logo (tilted and level), 7 colour tokens and type scale visible · evidence: .agents/plans/evidence/001/task-002-brand.jpg · deviation: also edited `src/app/App.tsx` to add the route
   - Owner action: approve the logo and colours (asked at the Phase 1 checkpoint)
 - TASK-003 · #3 · `bun test src/core/sim` → pass (4 tests: same seed same world, 120 lines both billing types, 3 personas on the cut cable, demo operator) · evidence: none · deviation: none
+- TASK-004 · #4 · `bun test src/core/engine` → pass (7 tests incl. IDEA.md 4 h example, prepaid +240 min, excluded cause → 0, below minimum → 0, repeat counter) · evidence: none · deviation: none
 
 ## 10. Review
 

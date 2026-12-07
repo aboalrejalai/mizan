@@ -1,0 +1,7 @@
+{
+  "minDurationMinutes": 30,
+  "excludedCauses": [],
+  "postpaid": "no_charge",
+  "prepaid": "extend_validity",
+  "repeatWindowDays": 30
+}
