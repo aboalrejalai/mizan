@@ -10,9 +10,9 @@ import { RuleEditor } from "../operator/rules/RuleEditor";
 import { ExportButtons, PrintReport } from "../operator/export/Export";
 
 export function OperatorRoute() {
-  const { code, key } = usePresenterParams();
-  const room = useRoom(key ? { code, role: "operator", key } : null);
-  if (!key) return <main className="min-h-dvh grid place-items-center p-6 text-muted">لوحة المشغّل تُفتح من جهاز العارض (تحتاج مفتاح العرض).</main>;
+  const { code, key, local } = usePresenterParams();
+  const room = useRoom(local ? { code, role: "operator", local } : key ? { code, role: "operator", key } : null);
+  if (!key && !local) return <main className="min-h-dvh grid place-items-center p-6 text-muted">لوحة المشغّل تُفتح من جهاز العارض (تحتاج مفتاح العرض).</main>;
   return (
     <main className="min-h-dvh bg-bg text-fg" data-phase={room.state?.phase}>
       <StatusBadge status={room.status} />

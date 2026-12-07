@@ -11,20 +11,25 @@ import { Timeline } from "../screen/timeline/Timeline";
 import { formatTime } from "../../core/messages";
 import { affectedLines, CAUSES } from "../../core/engine";
 import { worldOf, type RoomState } from "../../core/room";
+import { PhoneMockups } from "../screen/mockups/PhoneMockups";
 
 export function ScreenRoute() {
-  const { code, key } = usePresenterParams();
-  const room = useRoom({ code, role: key ? "presenter" : "member", key });
+  const { code, key, local } = usePresenterParams();
+  const presenter = Boolean(key) || local;
+  const room = useRoom(local ? { code, role: "presenter", local } : { code, role: key ? "presenter" : "member", key });
   const [panel, setPanel] = useState(true);
+  const [mockups, setMockups] = useState(local);
   const toggle = useCallback(() => setPanel((p) => !p), []);
-  usePresenterKeys(room.send, toggle, Boolean(key));
+  const toggleMockups = useCallback(() => setMockups((m) => !m), []);
+  usePresenterKeys(room.send, toggle, presenter, toggleMockups);
   const s = room.state;
 
   return (
     <main data-theme="dark" className="min-h-dvh bg-bg text-fg" data-phase={s?.phase}>
       <StatusBadge status={room.status} />
       {s ? <Stage state={s} code={code} /> : <div className="min-h-dvh grid place-items-center text-muted">جارٍ الاتصال…</div>}
-      {key && panel && s && <PresenterPanel state={s} send={room.send} code={code} />}
+      {presenter && mockups && s && <PhoneMockups state={s} send={room.send} />}
+      {presenter && panel && s && <PresenterPanel state={s} send={room.send} code={code} local={local} offline={room.status === "reconnecting"} />}
       {room.error && <div className="fixed top-3 left-1/2 -translate-x-1/2 text-sm text-amber">{room.error}</div>}
     </main>
   );

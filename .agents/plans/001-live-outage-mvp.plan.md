@@ -192,7 +192,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
 - Checkpoint: `bun test && bun run build` pass. Owner: change a rule live and export the log.
 
 ### Phase 7: Ready for the stage
-- [ ] TASK-022 #22: Offline fallback
+- [x] TASK-022 #22: Offline fallback
   - Done: if the room cannot connect, the presenter switches to local mode; the same reducer runs in the browser and tabs on the laptop sync by BroadcastChannel; on-screen phone mockups stand in for the judges' phones
   - Check: stop the dev server, open `/screen?local=1` and `/operator?local=1` → cut and restore still work in both tabs
   - Files: `src/app/room/**`, `src/app/screen/mockups/**`
@@ -266,6 +266,9 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
 - TASK-019 · #19 · Chrome `/operator?room=T19` (operator role): during outage KPIs 45 lines / 45 messages / entitlements "—"; after update + restore 45 / 135 messages / 45 / 45 paid / 180 h not charged / 23 prepaid extended / 45 certificates / 9 repeat lines; audit log one row per event (6 then 7 rows) · evidence: .agents/plans/evidence/001/task-019-operator.jpg · deviation: added `src/app/operator/metrics.ts` (derived numbers); join audit text now names the persona in Arabic (`src/core/room/index.ts`)
 - TASK-020 · #20 · Chrome: ticked "قطع كيبل من طرف ثالث" during a restored outage → KPI "حقوق أُدّيت" 45/45 → 0/45, hours 180 → 0, prepaid extended 23 → 0; audit row 7 "القاعدة: الحد الأدنى 30 دقيقة · الأسباب المستثناة: قطع كيبل من طرف ثالث"; big screen and phones use the same `set_rule` state · evidence: .agents/plans/evidence/001/task-019-operator.jpg · deviation: none
 - TASK-021 · #21 · `bun test src/app/operator` → 3 pass (audit CSV rows = log entries + header; line CSV 45 rows + header; escaping); Chrome: "السجل CSV" produced 8 lines for 7 log rows; print report holds 45 per-line rows and the full audit log · evidence: none (print dialog not captured) · deviation: added a per-line CSV ("الخطوط CSV") next to the audit CSV; CSV starts with a BOM so Excel shows Arabic
+- Checkpoint Phase 6 · `bun test && bun run build` → 39 pass, 0 fail; build pass · owner to change a rule live and export the log
+- TASK-022 · #22 · `bun test src/app/room` → 4 pass (local room: operator-tab event reaches the screen tab and state comes back); Chrome: opened `/screen?local=1` and `/operator?local=1`, then stopped the dev server (`curl` → no answer); cut → screen "outage", 3 on-screen phones show the notice; restore → "restored", scale balanced, 3 phones show the restore message; operator tab shows 45/45 paid and logged a rule change, all with no server · evidence: .agents/plans/evidence/001/task-022-offline.jpg · deviation: also edited `useRoom.ts`, `usePresenter.ts`, `PresenterPanel.tsx`, `routes/screen.tsx`, `routes/operator.tsx` to switch modes; mockups toggle with M in either mode; the panel offers "انتقل للوضع المحلي" when the live room is reconnecting
+  - Known limit: certificates need the server signing key, so local mode issues none (KPI "شهادات صدرت" stays 0). The certificate moment needs the live link.
 
 ## 10. Review
 
