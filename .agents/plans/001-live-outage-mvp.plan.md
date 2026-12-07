@@ -181,7 +181,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
   - Done: affected lines, messages sent, entitlements paid, and the audit log table, all live from the room
   - Check: run cut → restore → counts match the room state; the log has one row per event
   - Files: `src/app/routes/operator.tsx`, `src/app/operator/**`
-- [ ] TASK-020 #20: Rule editor
+- [x] TASK-020 #20: Rule editor
   - Done: minimum duration and excluded causes can be changed; the change goes out as `set_rule`, recomputes everywhere, and is logged
   - Check: exclude "third-party cut" during an outage → entitlements drop to zero on all screens and the log shows the change
   - Files: `src/app/operator/rules/**`
@@ -264,6 +264,7 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
 - TASK-018 · #18 · Chrome: real id → `data-verify=valid` "موثقة" with the same fields and no phone number on the page; same id with `min` changed to 480 → "غير صالحة" and no fields; made-up id → API `{"valid":false,"reason":"malformed"}` · evidence: .agents/plans/evidence/001/task-018-verify-valid.jpg · deviation: none
 - Checkpoint Phase 5 · `bun test` → 36 pass, 0 fail; `bun scripts/room-smoke.ts --cert` → ok · owner to scan a certificate with a second phone
 - TASK-019 · #19 · Chrome `/operator?room=T19` (operator role): during outage KPIs 45 lines / 45 messages / entitlements "—"; after update + restore 45 / 135 messages / 45 / 45 paid / 180 h not charged / 23 prepaid extended / 45 certificates / 9 repeat lines; audit log one row per event (6 then 7 rows) · evidence: .agents/plans/evidence/001/task-019-operator.jpg · deviation: added `src/app/operator/metrics.ts` (derived numbers); join audit text now names the persona in Arabic (`src/core/room/index.ts`)
+- TASK-020 · #20 · Chrome: ticked "قطع كيبل من طرف ثالث" during a restored outage → KPI "حقوق أُدّيت" 45/45 → 0/45, hours 180 → 0, prepaid extended 23 → 0; audit row 7 "القاعدة: الحد الأدنى 30 دقيقة · الأسباب المستثناة: قطع كيبل من طرف ثالث"; big screen and phones use the same `set_rule` state · evidence: .agents/plans/evidence/001/task-019-operator.jpg · deviation: none
 
 ## 10. Review
 
