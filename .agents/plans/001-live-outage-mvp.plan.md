@@ -138,7 +138,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
   - Check: with a joined tab, press cut then restore on `/screen` → the tab shows the notice, then the restore message with the hours not charged
   - Files: `src/app/phone/message/**`, `public/sounds/**`
   - Owner: try it on your own iPhone and say if it feels like a real message
-- [ ] TASK-012 #12: Prepaid freeze and postpaid bill line
+- [x] TASK-012 #12: Prepaid freeze and postpaid bill line
   - Done: the prepaid persona's validity counter visibly freezes during the outage and shows the extension after restore; the postpaid persona sees the bill line "لم تُحتسب فترة الانقطاع"
   - Check: run cut → wait 10 s → restore; the prepaid tab counter did not move during the outage and then shows `+` the outage time
   - Files: `src/app/phone/prepaid/**`, `src/app/phone/postpaid/**`
@@ -249,6 +249,7 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
   - Deviation: the phone component files for TASK-011/012 (message, sound, prepaid, postpaid, CSS motion) are in this commit too, because `Phone.tsx` imports them and every commit must build; TASK-011/012 commits carry their checks and fixes.
 - TASK-011 · #11 · browser, room T11 (mobile 375×812): presenter cut → phone takeover `notice` with "السبب: قطع كيبل من طرف ثالث. الإصلاح المتوقع بين 12:00 ظهرًا و1:00 ظهرًا. التحديث القادم 11:00 صباحًا."; restore → takeover `restore` "لم نحتسب عليك 4 ساعات في فاتورتك." · evidence: .agents/plans/evidence/001/task-011-notice.jpg, task-011-restore.jpg · deviation: the chime is made with Web Audio, so no `public/sounds/**` file; channel label shows "رسالة نصية" for home lines and "إشعار التطبيق عبر Wi-Fi" for mobile lines (IDEA.md risk: a phone with no service gets no SMS); signal bars set to LTR
   - Owner action: try it on your own iPhone (tap "انضم" first so sound is allowed).
+- TASK-012 · #12 · browser, room T11: prepaid phone counter `data-validity` 2076418 at cut and 2076418 after 10 s (frozen, "❄︎ متوقفة وقت العطل"); after restore 2090817 (+14400 s ≈ +4 ساعات, badge "+4 ساعات"); postpaid bill line "لم تُحتسب فترة الانقطاع (4 ساعات) −2.22", total 396.78 · evidence: .agents/plans/evidence/001/task-011-restore.jpg · deviation: code landed in the TASK-010 commit (see there)
 
 ## 10. Review
 
