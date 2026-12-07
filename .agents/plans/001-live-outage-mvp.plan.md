@@ -196,7 +196,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
   - Done: if the room cannot connect, the presenter switches to local mode; the same reducer runs in the browser and tabs on the laptop sync by BroadcastChannel; on-screen phone mockups stand in for the judges' phones
   - Check: stop the dev server, open `/screen?local=1` and `/operator?local=1` → cut and restore still work in both tabs
   - Files: `src/app/room/**`, `src/app/screen/mockups/**`
-- [ ] TASK-023 (high) #23: Deploy to Cloudflare and write the demo script
+- [x] TASK-023 (high) #23: Deploy to Cloudflare and write the demo script
   - Done: the app is live on a workers.dev link with the presenter key and signing key set as secrets; `docs/demo-script.md` gives the 4-minute run second by second; README has run and deploy steps
   - Check: `bunx wrangler deploy` → URL printed; `bun scripts/room-smoke.ts --url <deployed>` → `ok`
   - Files: `wrangler.jsonc`, `docs/demo-script.md`, `README.md`
@@ -212,6 +212,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
 | RISK-003 | A judge expects real network data | Med | Screens and script say "simulated data" up front, as `IDEA.md` does |
 | RISK-004 | Secrets leak into the repo | High | Only `.dev.vars.example` is committed; `.dev.vars` is in `.gitignore` |
 | RISK-005 | Vite re-optimizes dependencies while running and loads two copies of React (blank page) | High | `optimizeDeps.include` pins react, motion, uqr; start the demo from a fresh `bun run dev` or the deployed link |
+| RISK-006 | The new `workers.dev` link showed a "Safety warning" page in Chrome (agent browser) although the server answers 200 | High | Owner opens the link on his own phone before the demo; if phones warn too, put the Worker on a custom domain |
 | ASM-001 | Judges will scan a QR with their phones | | Mockups on screen cover judges who do not join |
 
 ### Non-Functional Requirements
@@ -269,6 +270,9 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
 - Checkpoint Phase 6 · `bun test && bun run build` → 39 pass, 0 fail; build pass · owner to change a rule live and export the log
 - TASK-022 · #22 · `bun test src/app/room` → 4 pass (local room: operator-tab event reaches the screen tab and state comes back); Chrome: opened `/screen?local=1` and `/operator?local=1`, then stopped the dev server (`curl` → no answer); cut → screen "outage", 3 on-screen phones show the notice; restore → "restored", scale balanced, 3 phones show the restore message; operator tab shows 45/45 paid and logged a rule change, all with no server · evidence: .agents/plans/evidence/001/task-022-offline.jpg · deviation: also edited `useRoom.ts`, `usePresenter.ts`, `PresenterPanel.tsx`, `routes/screen.tsx`, `routes/operator.tsx` to switch modes; mockups toggle with M in either mode; the panel offers "انتقل للوضع المحلي" when the live room is reconnecting
   - Known limit: certificates need the server signing key, so local mode issues none (KPI "شهادات صدرت" stays 0). The certificate moment needs the live link.
+- TASK-023 · #23 · `bun run deploy` → `https://mizan.aboalrejal-ai-gmail-com-s-account.workers.dev`; secrets PRESENTER_KEY (random, saved in git-ignored `.secrets/presenter-key.txt`) and CERT_PRIVATE_JWK (new key, `.secrets/cert-key.jwk`) uploaded; `bun scripts/room-smoke.ts --url <live> --cert` → `ok: 2 clients got state after cut (155 ms)` + `ok: cert verified`; the dev key `dev-presenter` is refused on the live link (403) · evidence: none · deviation: smoke script no longer sends an `Upgrade` header on the no-key check (Cloudflare edge answered 400 before the Worker); `.secrets/` added to `.gitignore`
+  - Open: Chrome in the agent browser showed a "Safety warning" page for the live link (curl gets 200 and the app). Recorded as RISK-006.
+  - Owner action: open the live link on your phone, then do one full rehearsal with three phones (timed under 4 minutes).
 
 ## 10. Review
 

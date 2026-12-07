@@ -50,7 +50,7 @@ send(a.ws, { type: "cut" });
 await a.next((m) => m.type === "error" && /not allowed/.test(m.message ?? ""));
 
 // 2. presenter without the key is refused at the door
-const denied = await fetch(`${base}/api/room/${code}/ws?role=presenter`, { headers: { Upgrade: "websocket" } });
+const denied = await fetch(`${base}/api/room/${code}/ws?role=presenter`);
 if (denied.status !== 403) throw new Error(`expected 403 without key, got ${denied.status}`);
 
 // 3. presenter with the key cuts; both members get the new state
