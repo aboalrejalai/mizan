@@ -113,7 +113,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
   - Done: events `join`, `cut`, `update`, `restore`, `set_rule`, `reset` fold into one room state (outage, lines, entitlements, messages sent, audit log); every event adds an audit entry
   - Check: `bun test src/core/room` → pass (replaying the demo script gives the expected final state; `set_rule` recomputes entitlements)
   - Files: `src/core/room/**`
-- [ ] TASK-007 (high) #7: Durable Object room with WebSocket and the presenter key
+- [x] TASK-007 (high) #7: Durable Object room with WebSocket and the presenter key
   - Done: `/api/room/:code/ws` joins a room; the object applies events and broadcasts state to every socket; `cut`, `update`, `restore`, `reset` are refused without the presenter key; `set_rule` only from the operator role
   - Check: `bun run dev` then `bun scripts/room-smoke.ts` → `ok: 2 clients got state after cut; event without key refused`
   - Files: `worker/room.ts`, `worker/index.ts`, `wrangler.jsonc`, `scripts/room-smoke.ts`
@@ -237,6 +237,9 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
 - Checkpoint Phase 1 · `bun test && bun run build` → 16 pass, 0 fail; build pass · owner check of `/brand` pending (logo and colours)
 - TASK-006 · #6 · `bun test src/core/room` → pass (5 tests: demo script replay → restored, personas postpaid/prepaid/remote, 45 lines, 240 min each; audit per applied event; set_rule recomputes; reset keeps members) · evidence: none · deviation: none
   - Decision: entitlements are derived from (outage, rules, story clock), never stored in room state, so a rule change recomputes everywhere.
+- TASK-007 · #7 · `bun run dev` + `bun scripts/room-smoke.ts` → `ok: 2 clients got state after cut (5 ms); event without key refused` · evidence: none · deviation: added `worker/env.ts` (shared Env type) and `.dev.vars.example` early (planned in TASK-016); `.dev.vars` is git-ignored
+  - Decision: the operator role also needs the presenter key (the dashboard is opened from the presenter laptop and handed to a judge); members can only `join`, and only as themselves.
+  - Decision: the smoke script already has a `--cert` mode, used by TASK-016.
 
 ## 10. Review
 
