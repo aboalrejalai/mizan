@@ -9,7 +9,7 @@ export function Qr({ value, size = 180, label }: { value: string; size?: number;
       role="img"
       aria-label={label ?? value}
       data-qr={value}
-      className="rounded-lg overflow-hidden bg-white [&>svg]:block [&>svg]:w-full [&>svg]:h-full"
+      className="shrink-0 rounded-lg overflow-hidden bg-white [&>svg]:block [&>svg]:w-full [&>svg]:h-full"
       style={{ width: size, height: size }}
       dangerouslySetInnerHTML={{ __html: svg }}
     />

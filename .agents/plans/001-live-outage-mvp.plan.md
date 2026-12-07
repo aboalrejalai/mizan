@@ -166,7 +166,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
   - Check: `bun test src/core/cert` → pass (valid signature verifies; one changed field fails); `bun scripts/room-smoke.ts --cert` → `ok: cert verified`
   - Files: `src/core/cert/**`, `worker/cert.ts`, `worker/index.ts`, `scripts/room-smoke.ts`, `.dev.vars.example`
   - Risk: a leaked or committed key lets anyone forge "verified" certificates, which breaks the main trust claim in front of the judges
-- [ ] TASK-017 #17: Certificate view with QR on the phone
+- [x] TASK-017 #17: Certificate view with QR on the phone
   - Done: the remote-worker persona opens its certificate after restore, with a QR pointing to `/verify/:id`, printable
   - Check: after restore, open the certificate in the remote-worker tab → QR shows and decodes to the verify link
   - Files: `src/app/phone/certificate/**`
@@ -258,6 +258,8 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
 - Checkpoint Phase 4 · `bun run build` → pass; `bun test` → 32 pass, 0 fail · owner to watch one full outage on the big screen
 - TASK-016 · #16 · `bun test src/core/cert` → 4 pass (valid signature verifies; one changed field fails; other key fails; junk rejected); `bun scripts/room-smoke.ts --cert` → `ok: cert verified` (and a changed id does not verify) · evidence: none · deviation: certificates are self-contained (id = payload + signature), so the server stores nothing and `GET /api/cert/:id` verifies statelessly; added `scripts/gen-cert-key.ts`; `RoomState.certificates` added to `src/core/room` (set by the server on restore, cleared on cut)
   - Risk handled: the private key is only in `.dev.vars` (git-ignored, checked with `git check-ignore`) and later in a Cloudflare secret; `.dev.vars.example` has a placeholder.
+- TASK-017 · #17 · Chrome, room T18 (2 simulated phones + this one = remote persona): cut + restore → restore message has "شهادة الانقطاع" → certificate shows case O-2026-4 · L076, home internet, حي الريحان, 8 ديسمبر 2026, 9:00 صباحًا → 1:00 ظهرًا, 4 ساعات; QR 128×128 decodes to `http://localhost:5173/verify/<id>` (398 chars); print button uses the browser print/PDF · evidence: .agents/plans/evidence/001/task-017-certificate.jpg · deviation: QR fixed to not shrink in flex rows (`src/app/ui/Qr.tsx`); `vite.config.ts` now pre-bundles react, motion and uqr
+  - Incident: the dev server re-optimized dependencies mid-session (new libraries), which loaded two copies of React and left pages blank in both browsers. Fixed by clearing `node_modules/.vite` and pinning `optimizeDeps.include`. Recorded under Risks.
 
 ## 10. Review
 

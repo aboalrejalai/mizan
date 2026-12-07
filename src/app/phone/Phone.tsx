@@ -10,8 +10,9 @@ import { ValidityCounter } from "./prepaid/ValidityCounter";
 import { BillCard } from "./postpaid/BillCard";
 import { audioReady, unlockAudio } from "./sound";
 import { load, save } from "../lib/storage";
+import { CertificateView } from "./certificate/CertificateView";
 
-export function Phone({ state, memberId, send, onCertificate }: { state: RoomState; memberId: string; send: (e: RoomEvent) => boolean; onCertificate?: () => void }) {
+export function Phone({ state, memberId, send }: { state: RoomState; memberId: string; send: (e: RoomEvent) => boolean }) {
   const persona = personaOf(state, memberId);
   const [lang, setLang] = useState<Lang>(() => (load("mz.lang") as Lang) ?? "ar");
   const [seen, setSeen] = useState(() => load(`mz.seen.${memberId}`) ?? "");
@@ -40,14 +41,14 @@ export function Phone({ state, memberId, send, onCertificate }: { state: RoomSta
     );
   }
 
-  return <Joined {...{ state, persona, lang, setLang, seen, setSeen, sound, setSound, memberId, onCertificate }} />;
+  return <Joined {...{ state, persona, lang, setLang, seen, setSeen, sound, setSound, memberId }} />;
 }
 
 function Joined({
-  state, persona, lang, setLang, seen, setSeen, sound, setSound, memberId, onCertificate,
+  state, persona, lang, setLang, seen, setSeen, sound, setSound, memberId,
 }: {
   state: RoomState; persona: NonNullable<ReturnType<typeof personaOf>>; lang: Lang; setLang: (l: Lang) => void;
-  seen: string; setSeen: (s: string) => void; sound: boolean; setSound: (b: boolean) => void; memberId: string; onCertificate?: () => void;
+  seen: string; setSeen: (s: string) => void; sound: boolean; setSound: (b: boolean) => void; memberId: string;
 }) {
   const world = worldOf(state);
   const line = personaLine(world, persona);
@@ -57,6 +58,9 @@ function Joined({
   const down = state.phase === "outage" && affected;
   const latest = inbox.at(-1);
   const [open, setOpen] = useState<string | null>(null);
+  const [certOpen, setCertOpen] = useState(false);
+  const cert = state.phase === "restored" ? state.certificates?.find((c) => c.lineId === line.id) : undefined;
+  const onCertificate = cert && persona === "remote" ? () => { setOpen(null); setCertOpen(true); } : undefined;
   const channel = line.service === "mobile" ? (lang === "ar" ? "إشعار التطبيق عبر Wi-Fi" : "App notice via Wi-Fi") : lang === "ar" ? "رسالة نصية" : "SMS";
 
   // A new message takes over the screen once.
@@ -106,6 +110,16 @@ function Joined({
       )}
       {persona !== "prepaid" && <BillCard fee={line.monthlyFee} ent={ent} restored={state.phase === "restored"} />}
 
+      {onCertificate && (
+        <button data-open-certificate onClick={onCertificate} className="w-full rounded-2xl bg-balance-soft text-balance p-4 flex items-center justify-between mz-rise">
+          <span className="text-start">
+            <span className="block font-semibold">شهادة الانقطاع جاهزة</span>
+            <span className="block text-sm opacity-80">أرسلها لجهة عملك، وتتحقق منها بمسح الرمز</span>
+          </span>
+          <span aria-hidden className="text-2xl">📄</span>
+        </button>
+      )}
+
       {inbox.length > 0 && (
         <section className="rounded-2xl bg-surface border border-line divide-y divide-line">
           {[...inbox].reverse().map((m) => (
@@ -121,6 +135,7 @@ function Joined({
         </section>
       )}
 
+      {certOpen && cert && <CertificateView id={cert.id} onClose={() => setCertOpen(false)} />}
       {shown && <Takeover item={shown} channel={channel} onClose={() => setOpen(null)} onCertificate={onCertificate} />}
     </div>
   );
