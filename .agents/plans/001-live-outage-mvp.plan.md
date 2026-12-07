@@ -276,6 +276,38 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
 - Checkpoint Phase 7 · `bun test && bun run build` → 40 pass, 0 fail; build pass; live smoke `ok` + `cert verified` · owner rehearsal with three phones pending
 
 ## 10. Review
+- Date: 2026-12-07 · Reviewer: fresh agent (kickoff-review), proportionate to the owner's "MVP, minimum process" rule (CON-001)
+- Review risk: high (plan risk high; diff touches `package.json` (sensitive) and 91 files). No raise needed.
+- Diff: 26 commits, 91 files, +4271 / −2 against `main`.
+
+### Plan check (all 23 tasks)
+- Acceptance: every Done line is met by the code or by logged evidence (screenshots in `.agents/plans/evidence/001/`); deviations are all logged in §9.
+- Checks reproduced: `bun test` → 40 pass, 0 fail; `bun run build` → pass; `bun run dev` + `bun scripts/room-smoke.ts --cert` → `ok: 2 clients got state after cut (3 ms); event without key refused` + `ok: cert verified`; `/api/cert/<junk>` → `{"valid":false,"reason":"malformed"}`. Browser-only checks were not re-run; their logged evidence was accepted.
+- Checks that can fail: `room-smoke.ts` throws on a missing 403, a missing broadcast, a missing certificate, an invalid signature, or a tampered id that verifies. No flag is ignored and no development-only shortcut was found.
+- Scope: every changed file maps to a task's Files or a logged deviation, except the `.claude/plans` and `.cursor/plans` symlinks (N1). The plan has no No-Touch Zones.
+- Tests kept honest: every test file is new on this branch; no `.skip`, `.only`, `xit` or `todo`.
+- Requirements spot-checked: REQ-003 (verify page shows case, line ref, service, area, times, duration; no name or phone), REQ-004 ("مثال توضيحي" on the timeline call counters), CON-002 (no real operator brand in `src/`), RISK-004 (`.dev.vars` and `.secrets/` git-ignored; no key in history).
+- GitHub issues: spot-checked #1, #7, #16, #23; each has the progress comment.
+
+### Reviewers
+| Reviewer | Result |
+|---|---|
+| Plan check (this agent) | All Done lines met; all reproducible checks pass |
+| `/security-review` | The command could not start (`origin/HEAD` is missing in this clone). This agent ran the same security pass by hand on `worker/*`, `src/core/room`, `src/core/cert`, `usePresenter.ts` and `Qr.tsx`. Results: roles are set by the Worker; the presenter key is compared in constant time and removed before forwarding; members can only `join` as themselves; certificates are Ed25519 and checked without state; the only `innerHTML` is uqr's own SVG; no secret is in the repo. One LOW finding (S1). |
+| `kickoff-goldfish` (result mode) | Skipped: the plan review was not run (§8.5, owner rule), so it counts as tier 0 |
+| `clean-code-guard`, `test-guard`, `/code-review` | Skipped: owner rule "MVP with minimum process" |
+| `security-audit` | Not run (manual only). Suggested to the owner because the branch is high risk |
+
+### Findings
+| ID | Severity | File | Finding | Source |
+|---|---|---|---|---|
+| S1 | Should fix | worker/room.ts | A room accepts any number of members. Anyone with the join link can script many sockets with new `member` ids, which inflates the "منضم" count, grows `members` and the audit log, and grows the single stored `state` value without limit. Cap members per room (for example 200) and the length of `memberId`. LOW: demo availability only, no data exposure. | security pass |
+| N1 | Note | .claude/plans, .cursor/plans | Setup symlinks to `.agents/plans` are not in any task's Files and are not logged as deviations. They are harmless. | plan check |
+| N2 | Note | worker/index.ts | The presenter key travels in the WebSocket URL query, so it can appear in Cloudflare request logs. Acceptable for a demo link; rotate `PRESENTER_KEY` after the event. | security pass |
+| N3 | Note | plan §9 | Owner checks are still pending: approve the logo and colours, try the iPhone takeover, run the three-phone rehearsal under 4 minutes, and confirm that RISK-006 (Chrome "Safety warning" on workers.dev) does not show on real phones. | plan check |
+| N4 | Note | worker/cert.ts | If `CERT_PRIVATE_JWK` is missing, `/api/cert/:id` and restore throw (HTTP 500) instead of returning a clear error. The live smoke run shows the secret is set. | security pass |
+
+Verdict: READY
 
 ## 11. Approval
 - Plan: approved (2026-12-07)
