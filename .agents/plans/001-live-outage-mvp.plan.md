@@ -154,7 +154,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
   - Check: run cut → restore → the scale ends level and green; `bun test src/app/screen/scale` → pass (tilt is 0 when returned equals lost)
   - Files: `src/app/screen/scale/**`
   - Owner: judge the motion: does it feel like a real scale?
-- [ ] TASK-015 #15: Timeline scrubber with "today" vs "with Mizan"
+- [x] TASK-015 #15: Timeline scrubber with "today" vs "with Mizan"
   - Done: dragging from 9:00 to 13:00 replays the outage; a split shows "today" (silence, rising calls and complaints) against "with Mizan"; illustrative numbers carry the label "مثال توضيحي"
   - Check: drag the scrubber to 11:00 → the update message shows on the Mizan side; the label is visible on every unmeasured number
   - Files: `src/app/screen/timeline/**`, `src/app/routes/screen.tsx`
@@ -254,6 +254,7 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
 - TASK-013 · #13 · browser `/screen?room=T13` at 1600×900: pressed C → digger crosses, cable C2 turns amber dashed, glow over 3 towers; `[data-off]` dots = 45 = corner count "45 خطًا متأثرًا"; after restore `[data-off]` = 0 (dots relight green) · evidence: .agents/plans/evidence/001/task-013-map-cut.jpg · deviation: added `motion` here (planned for TASK-014) since the digger uses it
 - TASK-014 · #14 · `bun test src/app/screen/scale` → 5 pass (tilt 0 when returned = lost, full tilt when nothing returned); browser: during outage `data-tilt`=14 toward the lost pan; after restore returned hours count up and the scale ends `data-tilt`=0, `data-balanced`=true, green, caption "اعتدل الميزان: أُدّي الحق قبل أن يُطلب" · evidence: .agents/plans/evidence/001/task-014-scale-balanced.jpg · deviation: none
   - Owner action: judge the motion on the big screen (does it feel like a real scale?).
+- TASK-015 · #15 · `bun test src/app/screen/timeline` → 3 pass; browser: dragged scrubber to 660 (11:00) → Mizan column shows "رسالة التحديث في موعدها", Today column has no restore yet; both call counters carry "مثال توضيحي"; whole stage now fits one 16:9 screen · evidence: .agents/plans/evidence/001/task-014-scale-balanced.jpg · deviation: added `timeline.test.ts` for the feeds; screen layout (`src/app/routes/screen.tsx`) committed here because it wires map, scale and timeline together; scale digits switched to Western numerals for consistency
 
 ## 10. Review
 
