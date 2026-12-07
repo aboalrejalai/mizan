@@ -8,7 +8,7 @@ export function ConsoleLayout() {
   return (
     <SidebarProvider dir="rtl">
       <AppSidebar />
-      <SidebarInset>
+      <SidebarInset className="min-w-0">
         <SiteHeader />
         <main className="flex flex-1 flex-col gap-6 p-4 md:p-6">
           <Outlet />

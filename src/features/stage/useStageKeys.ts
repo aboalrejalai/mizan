@@ -1,0 +1,45 @@
+import { useEffect } from "react"
+import { useNavigate } from "react-router-dom"
+import { useStory } from "@/story/story"
+
+export function toggleFullscreen() {
+  if (document.fullscreenElement) void document.exitFullscreen()
+  else void document.documentElement.requestFullscreen?.().catch(() => {})
+}
+
+/**
+ * The presenter's remote: → or Space next, ← previous, 0 reset, F fullscreen, Esc back to the console.
+ * The story is shared across tabs, so every open console and phone follows.
+ */
+export function useStageKeys() {
+  const { next, prev, setStep } = useStory()
+  const navigate = useNavigate()
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return
+      const t = e.target as HTMLElement | null
+      if (t?.closest("input, textarea, select, [contenteditable=true]")) return
+      switch (true) {
+        case e.key === "ArrowRight" || e.code === "Space" || e.key === "PageDown":
+          e.preventDefault()
+          next()
+          break
+        case e.key === "ArrowLeft" || e.key === "PageUp":
+          e.preventDefault()
+          prev()
+          break
+        case e.key === "0" || e.code === "Digit0" || e.code === "Numpad0":
+          setStep(0)
+          break
+        case e.code === "KeyF" || e.key === "f" || e.key === "F":
+          toggleFullscreen()
+          break
+        case e.key === "Escape" && !document.fullscreenElement:
+          navigate("/console")
+          break
+      }
+    }
+    window.addEventListener("keydown", onKey)
+    return () => window.removeEventListener("keydown", onKey)
+  }, [next, prev, setStep, navigate])
+}

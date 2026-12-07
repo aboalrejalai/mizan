@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react"
-import { Map as MapLibreMap, setWorkerUrl, type StyleSpecification } from "maplibre-gl"
-import { Cable, RadioTower, Scissors } from "lucide-react"
+import { Map as MapLibreMap, NavigationControl, setWorkerUrl, type StyleSpecification } from "maplibre-gl"
+import { Cable, RadioTower, Scissors, Wrench } from "lucide-react"
 import { cn } from "@/lib/utils"
 import geo from "@/data/geo.json"
 
@@ -36,6 +36,7 @@ export function IncidentMap({
   layers = { towers: true, area: true, cable: true, maintenance: false },
   pins = "full",
   interactive = true,
+  controls = false,
   className,
   children,
   label = "خريطة العطل · حي الياسمين",
@@ -47,6 +48,8 @@ export function IncidentMap({
   /** full: labelled tower pills; compact: icon-only pins (dashboard, phone). */
   pins?: "full" | "compact" | "none"
   interactive?: boolean
+  /** zoom +/- buttons (detail and live map) */
+  controls?: boolean
   className?: string
   children?: ReactNode
   label?: string
@@ -70,6 +73,7 @@ export function IncidentMap({
       pitchWithRotate: false,
       interactive,
     })
+    if (controls) instance.addControl(new NavigationControl({ showCompass: false }), "top-left")
     instance.on("style.load", () => {
       localizeLabels(instance)
       addIncidentLayers(instance)
@@ -153,6 +157,17 @@ export function IncidentMap({
                 </div>
               )
             })}
+          {layers.cable && restored && !dark && pins === "full" && (() => {
+            const pt = project(geo.cut)
+            if (!pt) return null
+            return (
+              <div className="absolute top-0" style={place(pt, "bottom")}>
+                <PillPin tone="border-primary text-primary" icon={<Wrench className="size-3.5" aria-hidden />}>
+                  لُحم الكيبل · ١٢:٥٢ م
+                </PillPin>
+              </div>
+            )
+          })()}
           {layers.cable && !restored && (() => {
             const pt = project(geo.cut)
             if (!pt) return null
