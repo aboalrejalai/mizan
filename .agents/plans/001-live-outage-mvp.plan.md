@@ -185,7 +185,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
   - Done: minimum duration and excluded causes can be changed; the change goes out as `set_rule`, recomputes everywhere, and is logged
   - Check: exclude "third-party cut" during an outage → entitlements drop to zero on all screens and the log shows the change
   - Files: `src/app/operator/rules/**`
-- [ ] TASK-021 #21: Export the audit log
+- [x] TASK-021 #21: Export the audit log
   - Done: a "ready for the regulator" print view (save as PDF) and a CSV download of the log
   - Check: click export → the print view opens with all rows; the CSV row count equals the log rows
   - Files: `src/app/operator/export/**`
@@ -265,6 +265,7 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
 - Checkpoint Phase 5 · `bun test` → 36 pass, 0 fail; `bun scripts/room-smoke.ts --cert` → ok · owner to scan a certificate with a second phone
 - TASK-019 · #19 · Chrome `/operator?room=T19` (operator role): during outage KPIs 45 lines / 45 messages / entitlements "—"; after update + restore 45 / 135 messages / 45 / 45 paid / 180 h not charged / 23 prepaid extended / 45 certificates / 9 repeat lines; audit log one row per event (6 then 7 rows) · evidence: .agents/plans/evidence/001/task-019-operator.jpg · deviation: added `src/app/operator/metrics.ts` (derived numbers); join audit text now names the persona in Arabic (`src/core/room/index.ts`)
 - TASK-020 · #20 · Chrome: ticked "قطع كيبل من طرف ثالث" during a restored outage → KPI "حقوق أُدّيت" 45/45 → 0/45, hours 180 → 0, prepaid extended 23 → 0; audit row 7 "القاعدة: الحد الأدنى 30 دقيقة · الأسباب المستثناة: قطع كيبل من طرف ثالث"; big screen and phones use the same `set_rule` state · evidence: .agents/plans/evidence/001/task-019-operator.jpg · deviation: none
+- TASK-021 · #21 · `bun test src/app/operator` → 3 pass (audit CSV rows = log entries + header; line CSV 45 rows + header; escaping); Chrome: "السجل CSV" produced 8 lines for 7 log rows; print report holds 45 per-line rows and the full audit log · evidence: none (print dialog not captured) · deviation: added a per-line CSV ("الخطوط CSV") next to the audit CSV; CSV starts with a BOM so Excel shows Arabic
 
 ## 10. Review
 
