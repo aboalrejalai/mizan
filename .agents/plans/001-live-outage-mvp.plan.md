@@ -102,7 +102,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
   - Done: `computeEntitlements(outage, lines, rules)` returns, per line, not-charged minutes (postpaid) or validity extension (prepaid); rules support minimum duration, excluded causes, and a 30-day repeat counter
   - Check: `bun test src/core/engine` → pass, including the `IDEA.md` example (4 h cable cut → 4 h not charged; prepaid extended by the outage time) and an excluded cause giving zero
   - Files: `src/core/engine/**`, `src/core/rules/default.json`
-- [ ] TASK-005 [P] #5: Customer messages in Arabic and English
+- [x] TASK-005 [P] #5: Customer messages in Arabic and English
   - Done: notice, scheduled update and restore messages built from the outage and each line's entitlement, matching the tone in `IDEA.md`
   - Check: `bun test src/core/messages` → pass (restore text names the hours not charged; English and Arabic both produced)
   - Files: `src/core/messages/**`
@@ -233,6 +233,7 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
   - Owner action: approve the logo and colours (asked at the Phase 1 checkpoint)
 - TASK-003 · #3 · `bun test src/core/sim` → pass (4 tests: same seed same world, 120 lines both billing types, 3 personas on the cut cable, demo operator) · evidence: none · deviation: none
 - TASK-004 · #4 · `bun test src/core/engine` → pass (7 tests incl. IDEA.md 4 h example, prepaid +240 min, excluded cause → 0, below minimum → 0, repeat counter) · evidence: none · deviation: none
+- TASK-005 · #5 · `bun test src/core/messages` → pass (5 tests: Arabic/English times and durations, notice has cause + window + next update, restore names "4 ساعات", ineligible makes no promise) · evidence: none · deviation: none
 
 ## 10. Review
 
