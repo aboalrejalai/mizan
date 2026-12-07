@@ -211,6 +211,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
 | RISK-002 | iPhone blocks sound until a tap and has no vibration | Med | "Join" button tap unlocks audio; flash is the main signal |
 | RISK-003 | A judge expects real network data | Med | Screens and script say "simulated data" up front, as `IDEA.md` does |
 | RISK-004 | Secrets leak into the repo | High | Only `.dev.vars.example` is committed; `.dev.vars` is in `.gitignore` |
+| RISK-005 | Vite re-optimizes dependencies while running and loads two copies of React (blank page) | High | `optimizeDeps.include` pins react, motion, uqr; start the demo from a fresh `bun run dev` or the deployed link |
 | ASM-001 | Judges will scan a QR with their phones | | Mockups on screen cover judges who do not join |
 
 ### Non-Functional Requirements
@@ -261,6 +262,7 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
 - TASK-017 · #17 · Chrome, room T18 (2 simulated phones + this one = remote persona): cut + restore → restore message has "شهادة الانقطاع" → certificate shows case O-2026-4 · L076, home internet, حي الريحان, 8 ديسمبر 2026, 9:00 صباحًا → 1:00 ظهرًا, 4 ساعات; QR 128×128 decodes to `http://localhost:5173/verify/<id>` (398 chars); print button uses the browser print/PDF · evidence: .agents/plans/evidence/001/task-017-certificate.jpg · deviation: QR fixed to not shrink in flex rows (`src/app/ui/Qr.tsx`); `vite.config.ts` now pre-bundles react, motion and uqr
   - Incident: the dev server re-optimized dependencies mid-session (new libraries), which loaded two copies of React and left pages blank in both browsers. Fixed by clearing `node_modules/.vite` and pinning `optimizeDeps.include`. Recorded under Risks.
 - TASK-018 · #18 · Chrome: real id → `data-verify=valid` "موثقة" with the same fields and no phone number on the page; same id with `min` changed to 480 → "غير صالحة" and no fields; made-up id → API `{"valid":false,"reason":"malformed"}` · evidence: .agents/plans/evidence/001/task-018-verify-valid.jpg · deviation: none
+- Checkpoint Phase 5 · `bun test` → 36 pass, 0 fail; `bun scripts/room-smoke.ts --cert` → ok · owner to scan a certificate with a second phone
 
 ## 10. Review
 
