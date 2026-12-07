@@ -149,7 +149,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
   - Done: towers and line dots from the sim data; on cut, a digger crosses the cable, the area turns amber and the dots go out one by one; on restore they come back
   - Check: open `/screen`, press cut → animation plays and the dark-dot count equals the affected-lines count shown in the corner
   - Files: `src/app/screen/map/**`
-- [ ] TASK-014 #14: The scale (الميزان)
+- [x] TASK-014 #14: The scale (الميزان)
   - Done: two pans, "what was lost" and "what was returned"; each entitlement paid tilts it with spring motion; it settles level and turns balance-green on restore
   - Check: run cut → restore → the scale ends level and green; `bun test src/app/screen/scale` → pass (tilt is 0 when returned equals lost)
   - Files: `src/app/screen/scale/**`
@@ -252,6 +252,8 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
 - TASK-012 · #12 · browser, room T11: prepaid phone counter `data-validity` 2076418 at cut and 2076418 after 10 s (frozen, "❄︎ متوقفة وقت العطل"); after restore 2090817 (+14400 s ≈ +4 ساعات, badge "+4 ساعات"); postpaid bill line "لم تُحتسب فترة الانقطاع (4 ساعات) −2.22", total 396.78 · evidence: .agents/plans/evidence/001/task-011-restore.jpg · deviation: code landed in the TASK-010 commit (see there)
 - Checkpoint Phase 3 · `bun test && bun run build` → 24 pass, 0 fail; build pass · owner check on a real phone pending
 - TASK-013 · #13 · browser `/screen?room=T13` at 1600×900: pressed C → digger crosses, cable C2 turns amber dashed, glow over 3 towers; `[data-off]` dots = 45 = corner count "45 خطًا متأثرًا"; after restore `[data-off]` = 0 (dots relight green) · evidence: .agents/plans/evidence/001/task-013-map-cut.jpg · deviation: added `motion` here (planned for TASK-014) since the digger uses it
+- TASK-014 · #14 · `bun test src/app/screen/scale` → 5 pass (tilt 0 when returned = lost, full tilt when nothing returned); browser: during outage `data-tilt`=14 toward the lost pan; after restore returned hours count up and the scale ends `data-tilt`=0, `data-balanced`=true, green, caption "اعتدل الميزان: أُدّي الحق قبل أن يُطلب" · evidence: .agents/plans/evidence/001/task-014-scale-balanced.jpg · deviation: none
+  - Owner action: judge the motion on the big screen (does it feel like a real scale?).
 
 ## 10. Review
 
