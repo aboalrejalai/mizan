@@ -170,7 +170,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
   - Done: the remote-worker persona opens its certificate after restore, with a QR pointing to `/verify/:id`, printable
   - Check: after restore, open the certificate in the remote-worker tab → QR shows and decodes to the verify link
   - Files: `src/app/phone/certificate/**`
-- [ ] TASK-018 #18: Verify page
+- [x] TASK-018 #18: Verify page
   - Done: `/verify/:id` shows the certificate fields and "موثقة" when the signature is valid, or "غير صالحة" when not; no name or phone number shown
   - Check: open a real id → "موثقة"; open a made-up id → "غير صالحة"
   - Files: `src/app/routes/verify.tsx`
@@ -260,6 +260,7 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
   - Risk handled: the private key is only in `.dev.vars` (git-ignored, checked with `git check-ignore`) and later in a Cloudflare secret; `.dev.vars.example` has a placeholder.
 - TASK-017 · #17 · Chrome, room T18 (2 simulated phones + this one = remote persona): cut + restore → restore message has "شهادة الانقطاع" → certificate shows case O-2026-4 · L076, home internet, حي الريحان, 8 ديسمبر 2026, 9:00 صباحًا → 1:00 ظهرًا, 4 ساعات; QR 128×128 decodes to `http://localhost:5173/verify/<id>` (398 chars); print button uses the browser print/PDF · evidence: .agents/plans/evidence/001/task-017-certificate.jpg · deviation: QR fixed to not shrink in flex rows (`src/app/ui/Qr.tsx`); `vite.config.ts` now pre-bundles react, motion and uqr
   - Incident: the dev server re-optimized dependencies mid-session (new libraries), which loaded two copies of React and left pages blank in both browsers. Fixed by clearing `node_modules/.vite` and pinning `optimizeDeps.include`. Recorded under Risks.
+- TASK-018 · #18 · Chrome: real id → `data-verify=valid` "موثقة" with the same fields and no phone number on the page; same id with `min` changed to 480 → "غير صالحة" and no fields; made-up id → API `{"valid":false,"reason":"malformed"}` · evidence: .agents/plans/evidence/001/task-018-verify-valid.jpg · deviation: none
 
 ## 10. Review
 
