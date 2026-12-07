@@ -118,7 +118,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
   - Check: `bun run dev` then `bun scripts/room-smoke.ts` → `ok: 2 clients got state after cut; event without key refused`
   - Files: `worker/room.ts`, `worker/index.ts`, `wrangler.jsonc`, `scripts/room-smoke.ts`
   - Risk: without the key check, anyone in the hall with the link could cut or reset the demo on stage
-- [ ] TASK-008 #8: `useRoom` hook with reconnect
+- [x] TASK-008 #8: `useRoom` hook with reconnect
   - Done: screens get live state from the room, reconnect after a dropped socket, and show a small "reconnecting" badge
   - Check: `bun test src/app/room` → pass; in the browser, stop and restart `bun run dev` → the badge shows, then state returns
   - Files: `src/app/room/**`
@@ -240,6 +240,7 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
 - TASK-007 · #7 · `bun run dev` + `bun scripts/room-smoke.ts` → `ok: 2 clients got state after cut (5 ms); event without key refused` · evidence: none · deviation: added `worker/env.ts` (shared Env type) and `.dev.vars.example` early (planned in TASK-016); `.dev.vars` is git-ignored
   - Decision: the operator role also needs the presenter key (the dashboard is opened from the presenter laptop and handed to a judge); members can only `join`, and only as themselves.
   - Decision: the smoke script already has a `--cert` mode, used by TASK-016.
+- TASK-008 · #8 · `bun test src/app/room` → pass (3 tests: url with role/key/member, backoff 0.5→5 s, reconnect after a drop with status sequence connecting→open→reconnecting→open) · evidence: none · deviation: the browser half of the check (restart dev server → badge → state returns) needs a screen that uses the hook, so it runs with TASK-009
 
 ## 10. Review
 
