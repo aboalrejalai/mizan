@@ -2,6 +2,7 @@ import { CUT_CABLE, makeWorld, towersOnCable } from "../sim";
 import type { PersonaKind, World } from "../sim/types";
 import { affectedLines, CAUSES, computeEntitlements, DEFAULT_RULES, totals, type Cause, type Entitlement, type Outage, type Rules } from "../engine";
 import type { MessageKind } from "../messages";
+import type { Cert } from "../cert";
 
 export const PERSONA_ORDER: PersonaKind[] = ["postpaid", "prepaid", "remote"];
 
@@ -47,6 +48,8 @@ export interface RoomState {
   members: Member[];
   sent: SentBatch[];
   audit: AuditEntry[];
+  /** signed outage certificates, added by the server on restore (not by the reducer) */
+  certificates?: Cert[];
 }
 
 export function initialState(seed = 2026): RoomState {
@@ -96,7 +99,7 @@ function reduceInner(s: RoomState, e: RoomEvent): RoomState {
         nextUpdateMin: STORY.update,
       };
       const n = affectedLines(world, outage).length;
-      const next: RoomState = { ...s, phase: "outage", outage, nowMin: STORY.start, sent: [] };
+      const next: RoomState = { ...s, phase: "outage", outage, nowMin: STORY.start, sent: [], certificates: undefined };
       const cut = audit(next, "cut", `رُصد عطل: ${CAUSES[outage.cause].ar} · ${outage.towers.length} أبراج · ${n} خطًا متأثرًا`);
       return audit({ ...cut, nowMin: STORY.start + 5, sent: [{ kind: "notice", atMin: STORY.start + 5, lines: n }] }, "cut", `أُرسلت رسالة الإبلاغ إلى ${n} خطًا`);
     }

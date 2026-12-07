@@ -161,7 +161,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
 - Checkpoint: `bun run build` passes. Owner: watch the big screen run one full outage.
 
 ### Phase 5: The outage certificate
-- [ ] TASK-016 (high) #16: Sign and serve certificates
+- [x] TASK-016 (high) #16: Sign and serve certificates
   - Done: on restore, each affected line gets a certificate (case id, service, area, start, end, duration) signed with an Ed25519 key kept as a Worker secret; `GET /api/cert/:id` returns it with its signature check
   - Check: `bun test src/core/cert` → pass (valid signature verifies; one changed field fails); `bun scripts/room-smoke.ts --cert` → `ok: cert verified`
   - Files: `src/core/cert/**`, `worker/cert.ts`, `worker/index.ts`, `scripts/room-smoke.ts`, `.dev.vars.example`
@@ -255,6 +255,9 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
 - TASK-014 · #14 · `bun test src/app/screen/scale` → 5 pass (tilt 0 when returned = lost, full tilt when nothing returned); browser: during outage `data-tilt`=14 toward the lost pan; after restore returned hours count up and the scale ends `data-tilt`=0, `data-balanced`=true, green, caption "اعتدل الميزان: أُدّي الحق قبل أن يُطلب" · evidence: .agents/plans/evidence/001/task-014-scale-balanced.jpg · deviation: none
   - Owner action: judge the motion on the big screen (does it feel like a real scale?).
 - TASK-015 · #15 · `bun test src/app/screen/timeline` → 3 pass; browser: dragged scrubber to 660 (11:00) → Mizan column shows "رسالة التحديث في موعدها", Today column has no restore yet; both call counters carry "مثال توضيحي"; whole stage now fits one 16:9 screen · evidence: .agents/plans/evidence/001/task-014-scale-balanced.jpg · deviation: added `timeline.test.ts` for the feeds; screen layout (`src/app/routes/screen.tsx`) committed here because it wires map, scale and timeline together; scale digits switched to Western numerals for consistency
+- Checkpoint Phase 4 · `bun run build` → pass; `bun test` → 32 pass, 0 fail · owner to watch one full outage on the big screen
+- TASK-016 · #16 · `bun test src/core/cert` → 4 pass (valid signature verifies; one changed field fails; other key fails; junk rejected); `bun scripts/room-smoke.ts --cert` → `ok: cert verified` (and a changed id does not verify) · evidence: none · deviation: certificates are self-contained (id = payload + signature), so the server stores nothing and `GET /api/cert/:id` verifies statelessly; added `scripts/gen-cert-key.ts`; `RoomState.certificates` added to `src/core/room` (set by the server on restore, cleared on cut)
+  - Risk handled: the private key is only in `.dev.vars` (git-ignored, checked with `git check-ignore`) and later in a Cloudflare secret; `.dev.vars.example` has a placeholder.
 
 ## 10. Review
 

@@ -1,6 +1,7 @@
 import type { Env } from "./env";
 import type { Role } from "./room";
 export { Room } from "./room";
+import { handleCert } from "./cert";
 
 const enc = new TextEncoder();
 
@@ -36,6 +37,9 @@ export default {
       fwd.searchParams.set("role", role);
       return stub.fetch(new Request(fwd, request));
     }
+
+    const cert = url.pathname.match(/^\/api\/cert\/([A-Za-z0-9_.-]{10,2000})$/);
+    if (cert) return handleCert(env, cert[1]);
 
     if (url.pathname.startsWith("/api/")) return Response.json({ error: "not found" }, { status: 404 });
     return env.ASSETS.fetch(request);

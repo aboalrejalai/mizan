@@ -1,6 +1,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { initialState, isRoomEvent, reduce, ROLE_EVENTS, type RoomState } from "../src/core/room";
 import type { Env } from "./env";
+import { issueCertificates } from "./cert";
 
 export type Role = keyof typeof ROLE_EVENTS;
 
@@ -74,7 +75,10 @@ export class Room extends DurableObject<Env> {
     // A member can only join as itself.
     const safe = event.type === "join" && att.role === "member" ? { ...event, memberId: att.memberId ?? "" } : event;
     const current = await this.load();
-    const next = reduce(current, safe);
+    let next = reduce(current, safe);
+    if (next !== current && next.phase === "restored" && current.phase !== "restored") {
+      next = { ...next, certificates: await issueCertificates(this.env, next) };
+    }
     if (next !== current) {
       await this.save(next);
       this.broadcast(next);
