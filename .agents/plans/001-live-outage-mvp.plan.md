@@ -207,7 +207,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
 ## 6. Risks
 | ID | Risk | Impact | Mitigation |
 |----|------|--------|------------|
-| RISK-001 | Venue internet fails during the demo | High | Offline mode (TASK-022), rehearsed |
+| RISK-001 | Venue internet fails during the demo | High | Offline mode (TASK-022), rehearsed. Local mode issues no certificates (key is server-side): if offline, show the certificate from a phone hotspot or skip that moment |
 | RISK-002 | iPhone blocks sound until a tap and has no vibration | Med | "Join" button tap unlocks audio; flash is the main signal |
 | RISK-003 | A judge expects real network data | Med | Screens and script say "simulated data" up front, as `IDEA.md` does |
 | RISK-004 | Secrets leak into the repo | High | Only `.dev.vars.example` is committed; `.dev.vars` is in `.gitignore` |
