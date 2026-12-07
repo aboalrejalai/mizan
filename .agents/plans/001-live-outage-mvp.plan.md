@@ -109,7 +109,7 @@ State owner: the Durable Object. Screens never keep their own copy beyond the la
 - Checkpoint: `bun test && bun run build` pass. Owner: open `/brand` and approve the identity.
 
 ### Phase 2: The live room (backbone)
-- [ ] TASK-006 #6: Room reducer and event types
+- [x] TASK-006 #6: Room reducer and event types
   - Done: events `join`, `cut`, `update`, `restore`, `set_rule`, `reset` fold into one room state (outage, lines, entitlements, messages sent, audit log); every event adds an audit entry
   - Check: `bun test src/core/room` → pass (replaying the demo script gives the expected final state; `set_rule` recomputes entitlements)
   - Files: `src/core/room/**`
@@ -234,6 +234,9 @@ Plan review: not run (owner asked for the MVP with the minimum process; 2026-12-
 - TASK-003 · #3 · `bun test src/core/sim` → pass (4 tests: same seed same world, 120 lines both billing types, 3 personas on the cut cable, demo operator) · evidence: none · deviation: none
 - TASK-004 · #4 · `bun test src/core/engine` → pass (7 tests incl. IDEA.md 4 h example, prepaid +240 min, excluded cause → 0, below minimum → 0, repeat counter) · evidence: none · deviation: none
 - TASK-005 · #5 · `bun test src/core/messages` → pass (5 tests: Arabic/English times and durations, notice has cause + window + next update, restore names "4 ساعات", ineligible makes no promise) · evidence: none · deviation: none
+- Checkpoint Phase 1 · `bun test && bun run build` → 16 pass, 0 fail; build pass · owner check of `/brand` pending (logo and colours)
+- TASK-006 · #6 · `bun test src/core/room` → pass (5 tests: demo script replay → restored, personas postpaid/prepaid/remote, 45 lines, 240 min each; audit per applied event; set_rule recomputes; reset keeps members) · evidence: none · deviation: none
+  - Decision: entitlements are derived from (outage, rules, story clock), never stored in room state, so a rule change recomputes everywhere.
 
 ## 10. Review
 
