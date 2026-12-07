@@ -84,7 +84,8 @@ function reduceInner(s: RoomState, e: RoomEvent): RoomState {
     case "join": {
       if (!e.memberId || s.members.some((m) => m.id === e.memberId)) return s;
       const persona = PERSONA_ORDER[s.members.length % PERSONA_ORDER.length];
-      return audit({ ...s, members: [...s.members, { id: e.memberId, persona }] }, "join", `انضم مشترك (${persona})`);
+      const label = { postpaid: "مفوتر", prepaid: "مسبق الدفع", remote: "موظف عن بُعد" }[persona];
+      return audit({ ...s, members: [...s.members, { id: e.memberId, persona }] }, "join", `انضم مشترك (${label})`);
     }
     case "cut": {
       if (s.phase === "outage") return s;
