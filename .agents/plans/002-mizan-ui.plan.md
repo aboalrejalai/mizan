@@ -55,73 +55,73 @@ milestone: https://github.com/aboalrejalai/mizan/milestone/2
 <!-- Task ids continue from plan 001 (TASK-001 to TASK-023). -->
 
 ### Phase 1: Foundation
-- [x] TASK-024: UI foundation: shadcn/ui, Saudi Soft theme, router, RTL and the font
+- [x] TASK-024 #24: UI foundation: shadcn/ui, Saudi Soft theme, router, RTL and the font
   - Done: shadcn components in `src/components/ui/`; Saudi Soft tokens in `src/styles/index.css`; routes for console, stage, app and verify
   - Check: `bunx tsc -b` → pass; `bun run dev` then open each route → it renders in RTL with IBM Plex Sans Arabic
   - Files: `components.json`, `src/components/ui/**`, `src/styles/index.css`, `src/App.tsx`, `src/main.tsx`
-- [x] TASK-025: Console shell
+- [x] TASK-025 #25: Console shell
   - Done: sidebar with grouped navigation, header with breadcrumb, search command (⌘K), notifications menu, user menu, page header and KPI card recipes
   - Check: open `/console` → shell matches `design/_shots/Main.png` around the content area
   - Files: `src/components/shell/**`
-- [x] TASK-026: Live map component
+- [x] TASK-026 #26: Live map component
   - Done: `IncidentMap` on MapLibre and OpenFreeMap tiles: outage area, stopped and working towers, cut cable, line pins, live and restored states
   - Check: open `/console/map` → tiles load, outage area and towers show; switch to the restored step → area clears
   - Files: `src/components/map/IncidentMap.tsx`, `src/data/geo.json`
-- [x] TASK-027: Story clock shared across tabs
+- [x] TASK-027 #27: Story clock shared across tabs
   - Done: `useStory()` gives step, phase and clock; a change in one tab reaches the others
   - Check: open `/stage` and `/console` in two tabs, press `→` on the stage → the console follows
   - Files: `src/story/story.tsx`, `src/data/demo.ts`
 
 ### Phase 2: Operator console
-- [x] TASK-028: Dashboard
+- [x] TASK-028 #28: Dashboard
   - Done: KPIs, live incidents table, outage map card, affected lines and rights chart, "needs attention" list
   - Check: open `/console` → matches `design/_shots/Main.png`
   - Files: `src/pages/console/Dashboard.tsx`, `src/features/incident/dashboard/**`
-- [x] TASK-029: Incidents list and incident detail
+- [x] TASK-029 #29: Incidents list and incident detail
   - Done: incidents table with cause and status; incident detail with KPI strip, live map, timeline, messages, billing and balance cards, in live and restored variants
   - Check: open `/console/incidents` and `/console/incidents/:id` at steps 4 and 7 → match `Incidents.png`, `IncidentLive.png`, `IncidentRestored.png`
   - Files: `src/pages/console/Incidents.tsx`, `src/pages/console/IncidentDetail.tsx`, `src/features/incident/**`
-- [x] TASK-030: Live map page
+- [x] TASK-030 #30: Live map page
   - Done: full-screen map with layers panel, incident panel and legend
   - Check: open `/console/map` → matches `LiveMap.png`
   - Files: `src/pages/console/LiveMap.tsx`, `src/features/incident/live-map/**`
-- [x] TASK-031: Affected lines, messages and templates, certificates
+- [x] TASK-031 #31: Affected lines, messages and templates, certificates
   - Done: affected lines table; message centre with template editor and preview; certificates list with preview and QR
   - Check: open `/console/lines`, `/console/messages`, `/console/certificates` → match `Lines.png`, `Messages.png`, `Certificates.png`
   - Files: `src/pages/console/{Lines,Messages,Certificates}.tsx`, `src/features/ops/**`
-- [x] TASK-032: Rules engine with what-if simulation
+- [x] TASK-032 #32: Rules engine with what-if simulation
   - Done: rule settings (when a line qualifies, repeat counter, covered causes, treatment by line type, bill line, certificate options, version history) with a what-if preview of the effect before applying
   - Check: open `/console/rules`, move the minimum duration → the what-if numbers change; matches `Rules.png`
   - Files: `src/pages/console/Rules.tsx`, `src/features/ops/{WhatIf.tsx,rules-model.ts,Slider.tsx}`
-- [x] TASK-033: Compliance and audit log with regulator report export
+- [x] TASK-033 #33: Compliance and audit log with regulator report export
   - Done: audit log table and a report ready for CST
   - Check: open `/console/compliance` → matches `Compliance.png`; export opens the report
   - Files: `src/pages/console/Compliance.tsx`, `src/features/ops/{audit-data.ts,report.ts}`
-- [x] TASK-034: Settings
+- [x] TASK-034 #34: Settings
   - Done: operator, data sources and channels, members and roles, data and privacy (line masking, second approval for rule changes, log retention), notifications
   - Check: open `/console/settings` → matches `Settings.png`
   - Files: `src/pages/console/Settings.tsx`
 
 ### Phase 3: Customer, stage and verify
-- [x] TASK-035: Customer web app (`/app`)
+- [x] TASK-035 #35: Customer web app (`/app`)
   - Done: mobile app with a bottom tab bar: lock-screen notice, SMS, live status, bill line, frozen validity, restore, certificate
   - Check: open `/app` at 390×844 through the steps → matches `AppPush.png`, `AppSms.png`, `AppStatus.png`, `AppBill.png`, `AppFrozen.png`, `AppRestored.png`, `AppCertificate.png`
   - Files: `src/pages/app/PhoneApp.tsx`, `src/features/phone/**`
-- [x] TASK-036: Presentation stage (`/stage`)
+- [x] TASK-036 #36: Presentation stage (`/stage`)
   - Done: header, map, numbers, three customers, join QR and the step bar; keys `→`/`Space`, `←`, `0`, `F`, `Esc`
   - Check: open `/stage` at 1440×900, step through → matches `Stage.png` and `StageDone.png`
   - Files: `src/pages/stage/Stage.tsx`, `src/features/stage/**`
-- [x] TASK-037: Verify page
+- [x] TASK-037 #37: Verify page
   - Done: valid and invalid certificate states, no name or phone number shown
   - Check: open `/verify/:id` → matches `VerifyValid.png` and `VerifyInvalid.png`
   - Files: `src/pages/verify/Verify.tsx`, `src/features/verify/**`
 
 ### Phase 4: Owner review fixes
-- [x] TASK-038: Light mode only
+- [x] TASK-038 #38: Light mode only
   - Done: no theme toggle and no `dark:` classes in the console, app and verify screens (the stage keeps its approved dark look until plan 003)
   - Check: `grep -rl "dark:" src/pages src/features src/components` → none
   - Files: `src/**`
-- [x] TASK-039: English digits everywhere
+- [x] TASK-039 #39: English digits everywhere
   - Done: number and date formatters use `ar-SA-u-nu-latn`; hard-coded Arabic-Indic digits, decimals and percent signs replaced
   - Check: open every route → no Arabic-Indic digits
   - Files: `src/data/demo.ts`, `src/components/**`, `src/features/**`, `src/pages/**`

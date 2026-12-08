@@ -43,32 +43,32 @@ milestone: https://github.com/aboalrejalai/mizan/milestone/3
 ## 4. Tasks
 <!-- Task ids continue from plan 002 (TASK-024 to TASK-039). -->
 
-- [x] TASK-040: Remove dark mode; make the stage light
+- [x] TASK-040 #40: Remove dark mode; make the stage light
   - Done: the stage uses the light Saudi Soft theme; no dark variant remains anywhere
   - Check: `grep -rl "dark" src/features/stage src/pages/stage` → no dark theme; open `/stage` → light
   - Files: `src/features/stage/**`, `src/pages/stage/**`, `src/components/map/IncidentMap.tsx`
-- [x] TASK-041 (high): Live Durable Object room with the real clock
+- [x] TASK-041 (high) #46: Live Durable Object room with the real clock
   - Done: the stage drives the room; cut, update and restore carry real timestamps; every connected screen gets the new state
   - Check: `bun run dev`, open `/stage` and `/join` in two tabs, start the outage → the join tab shows the outage with the current time within 2 seconds
   - Files: `worker/**`, `wrangler.jsonc`, `src/live/**`, `src/story/story.tsx`, `scripts/live-smoke.ts`
   - Risk: without the presenter key check, anyone in the hall with the link could control the demo
-- [x] TASK-042: One QR join with rotating personas
+- [x] TASK-042 #41: One QR join with rotating personas
   - Done: the stage QR opens `/join`; each phone gets the next persona with a generated name and masked line number, kept on reload
   - Check: open `/join` in three fresh browser profiles → postpaid, prepaid, remote worker, each with a different name
   - Files: `src/App.tsx` (join route), `src/pages/join/**`, `src/features/stage/StageQr.tsx`, `src/live/model.ts`
-- [x] TASK-043: The phone follows the live outage
+- [x] TASK-043 #42: The phone follows the live outage
   - Done: notice, live status, restore with credit (postpaid) or validity extension (prepaid) from the real duration, and a certificate that verifies
   - Check: run an outage for 2 minutes → the restore message names about 2 minutes; the certificate QR opens `/verify/:id` → verified
   - Files: `src/pages/app/**`, `src/features/phone/**`
-- [x] TASK-044: Phone access over LAN or a tunnel
+- [x] TASK-044 #43: Phone access over LAN or a tunnel
   - Done: the QR uses an address phones can reach (LAN IP or tunnel URL); the runbook explains both
   - Check: a real phone on the same Wi-Fi scans the stage QR → `/join` loads
   - Files: `vite.config.ts`, `docs/demo-runbook.md`
-- [x] TASK-045: Presentation deck
+- [x] TASK-045 #44: Presentation deck
   - Done: a short deck for the pitch: problem with evidence, the live demo, business model, risks
   - Check: owner reviews the deck end to end
   - Files: `docs/pitch/**`
-- [x] TASK-046: Repository documentation
+- [x] TASK-046 #45: Repository documentation
   - Done: README, LICENSE, SECURITY, CONTRIBUTING, CODE_OF_CONDUCT, CHANGELOG, architecture, demo runbook, research notes split from `IDEA.md`, issue and pull request templates, CI workflow, plans 002 and 003
   - Check: every relative link in the docs points to a file that exists
   - Files: `README.md`, `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`, `docs/**`, `.github/**`, `.agents/plans/00{2,3}-*.plan.md`, `.gitignore`
