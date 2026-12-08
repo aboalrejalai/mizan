@@ -43,28 +43,28 @@ milestone: https://github.com/aboalrejalai/mizan/milestone/3
 ## 4. Tasks
 <!-- Task ids continue from plan 002 (TASK-024 to TASK-039). -->
 
-- [ ] TASK-040: Remove dark mode; make the stage light
+- [x] TASK-040: Remove dark mode; make the stage light
   - Done: the stage uses the light Saudi Soft theme; no dark variant remains anywhere
   - Check: `grep -rl "dark" src/features/stage src/pages/stage` → no dark theme; open `/stage` → light
   - Files: `src/features/stage/**`, `src/pages/stage/**`, `src/components/map/IncidentMap.tsx`
-- [ ] TASK-041 (high): Live Durable Object room with the real clock
+- [x] TASK-041 (high): Live Durable Object room with the real clock
   - Done: the stage drives the room; cut, update and restore carry real timestamps; every connected screen gets the new state
   - Check: `bun run dev`, open `/stage` and `/join` in two tabs, start the outage → the join tab shows the outage with the current time within 2 seconds
-  - Files: `worker/**`, `src/core/room/**`, `src/app/room/**`
+  - Files: `worker/**`, `wrangler.jsonc`, `src/live/**`, `src/story/story.tsx`, `scripts/live-smoke.ts`
   - Risk: without the presenter key check, anyone in the hall with the link could control the demo
-- [ ] TASK-042: One QR join with rotating personas
+- [x] TASK-042: One QR join with rotating personas
   - Done: the stage QR opens `/join`; each phone gets the next persona with a generated name and masked line number, kept on reload
   - Check: open `/join` in three fresh browser profiles → postpaid, prepaid, remote worker, each with a different name
-  - Files: `src/App.tsx` (join route), `src/pages/**`, `src/features/stage/StageQr.tsx`, `src/core/room/**`
-- [ ] TASK-043: The phone follows the live outage
+  - Files: `src/App.tsx` (join route), `src/pages/join/**`, `src/features/stage/StageQr.tsx`, `src/live/model.ts`
+- [x] TASK-043: The phone follows the live outage
   - Done: notice, live status, restore with credit (postpaid) or validity extension (prepaid) from the real duration, and a certificate that verifies
   - Check: run an outage for 2 minutes → the restore message names about 2 minutes; the certificate QR opens `/verify/:id` → verified
   - Files: `src/pages/app/**`, `src/features/phone/**`
-- [ ] TASK-044: Phone access over LAN or a tunnel
+- [x] TASK-044: Phone access over LAN or a tunnel
   - Done: the QR uses an address phones can reach (LAN IP or tunnel URL); the runbook explains both
   - Check: a real phone on the same Wi-Fi scans the stage QR → `/join` loads
   - Files: `vite.config.ts`, `docs/demo-runbook.md`
-- [ ] TASK-045: Presentation deck
+- [x] TASK-045: Presentation deck
   - Done: a short deck for the pitch: problem with evidence, the live demo, business model, risks
   - Check: owner reviews the deck end to end
   - Files: `docs/pitch/**`
@@ -84,3 +84,10 @@ milestone: https://github.com/aboalrejalai/mizan/milestone/3
 
 ## 9. Implementation Log
 - TASK-046 · docs written and every relative link checked to exist · evidence: none · deviation: `docs/demo-script.md` now points to `docs/demo-runbook.md`
+- TASK-040 · `grep -rn "dark:" src` → no matches; `/stage` checked in the browser → light · deviation: dark mode removed from the whole site at the owner's request (2026-12-08), not only the stage: `.dark` tokens, every `dark:` class in `components/ui`, the dark map style and the `stage-dark` map views
+- TASK-041 · `bun scripts/live-smoke.ts` → all live checks passed (phone followed the presenter in 3 ms with the real start time; a phone socket gets "presenter only") · deviation: the room is a new `Live` Durable Object (`worker/live.ts`) and the shared model is `src/live/`; the presenter is any socket opened from this laptop (localhost) or holding the presenter key
+- TASK-042 · `/join` opened in fresh tabs → postpaid, prepaid, remote in turn, each with its own name and masked line, kept on reload · deviation: certificate numbers for joined phones start at MZC-2026-007001 so they never collide with the Yasmin line certificates
+- TASK-043 · browser walk at 375×812: join → stage steps 1–7 → the phone got the notice, the restore screen with the real duration and credit, and certificate MZC-2026-007003, which `/verify/MZC-2026-007003` shows as valid · deviation: stage, console, ops and verify screens also moved to the real clock (`heroFacts` in `src/features/incident/data.ts`) so no screen contradicts the phones
+- TASK-044 · the stage QR shows `10.228.246.101:5173/join` (LAN IP from `vite.config.ts`); `PUBLIC_URL` overrides it for a tunnel; runbook steps 5–7 updated · real-phone scan left for the owner's rehearsal
+- TASK-045 · `docs/pitch/Mizan-Telethon-2026.pptx` and `docs/pitch/slides-content.md`; the Google Slides deck filled with the same content · team name and members left for the owner
+- Checkpoint · `bun test` → 46 pass; `bunx tsc -b` → pass; `bun run build` → built · owner rehearsal with three real phones still to do
