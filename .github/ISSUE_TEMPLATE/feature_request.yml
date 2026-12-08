@@ -1,0 +1,30 @@
+name: Feature request
+description: Suggest a change or a new capability.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: Who has this problem (customer, operator, regulator) and what happens today? Link evidence if you have it.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: What should Mizan do instead?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: Any number in this request carries its source, or is marked as an assumption.
+        - label: It does not need real customer data in the demo.

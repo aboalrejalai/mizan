@@ -1,6 +1,12 @@
+# dependencies and build output
 node_modules
 dist
 .wrangler
+
+# secrets: never commit
 .dev.vars
-.DS_Store
 .secrets/
+
+# local files
+*.local
+.DS_Store
