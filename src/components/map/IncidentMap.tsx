@@ -10,7 +10,8 @@ import { useStory } from "@/story/story"
  * Arabic labels, Soft HTML pill pins re-projected on every camera frame, and the incident drawn as
  * real layers under the labels: the affected area, the healthy fibre (blue) and the cut fibre (red dashed).
  */
-setWorkerUrl("/maplibre-gl-worker.mjs")
+// .js, not .mjs: the host serves .mjs as text/plain and the browser then refuses the module worker.
+setWorkerUrl("/maplibre-gl-worker.js")
 
 /** Light mode only (owner rule): one OpenFreeMap style. */
 const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty"
