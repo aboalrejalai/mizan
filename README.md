@@ -54,21 +54,25 @@ The operator console shows the affected lines, delivered messages, rights applie
 
 ## Screens
 
-The screens follow the approved design boards in [`design/`](design/). Images below are the board captures.
+Captured from the running app (`bun run dev`) during a live outage, in light mode with English digits. Times are the real clock of the run.
 
-| Operator dashboard | Incident detail with live map |
-| --- | --- |
-| ![Operator dashboard](design/_shots/Main.png) | ![Incident detail](design/_shots/IncidentLive.png) |
-
-| Presentation stage (`/stage`) |
+| Presentation stage, outage live (`/stage`) |
 | --- |
-| ![Stage](design/_shots/Stage.png) |
+| ![Stage during the outage](docs/screenshots/stage-live.png) |
 
-| Outage notice | Customer app: certificate | Verify page |
-| --- | --- | --- |
-| ![Notice on the lock screen](design/_shots/AppPush.png) | ![Certificate](design/_shots/AppCertificate.png) | ![Verify page](design/_shots/VerifyValid.png) |
+| Presentation stage, service back |
+| --- |
+| ![Stage after restore](docs/screenshots/stage-restored.png) |
 
-The app ships with English digits throughout and, from v0.3.0, a light stage.
+| Operator dashboard | Incident detail |
+| --- | --- |
+| ![Operator dashboard](docs/screenshots/console-dashboard.png) | ![Incident detail](docs/screenshots/incident-live.png) |
+
+| Phone: outage live | Phone: service back | Phone: certificate | Verify page |
+| --- | --- | --- | --- |
+| ![Phone during the outage](docs/screenshots/phone-live.png) | ![Phone after restore](docs/screenshots/phone-restored.png) | ![Certificate](docs/screenshots/phone-certificate.png) | ![Verify page](docs/screenshots/verify-valid.png) |
+
+The approved design boards stay in [`design/`](design/).
 
 ## What is in the app
 
