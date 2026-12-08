@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>html,body{margin:0}#map{position:absolute;inset:0}.maplibregl-control-container{display:none}</style></head>
+<body><div id="map"></div>
+<script>
+const q = JSON.parse(decodeURIComponent(location.hash.slice(1)));
+maplibregl.setRTLTextPlugin('https://unpkg.com/@mapbox/mapbox-gl-rtl-text@0.2.3/mapbox-gl-rtl-text.min.js', false);
+const map = new maplibregl.Map({container:'map', style:'https://tiles.openfreemap.org/styles/'+q.style, center:q.center, zoom:q.zoom, attributionControl:false, interactive:false, fadeDuration:0, preserveDrawingBuffer:true});
+map.on('style.load', () => {
+  const layers = map.getStyle().layers;
+  for (const l of layers) {
+    if (l.type !== 'symbol') continue;
+    const f = JSON.stringify((l.layout||{})['text-field'] ?? '');
+    if (!f.includes('name')) continue;
+    map.setLayoutProperty(l.id, 'text-field', ['coalesce', ['get','name:ar'], ['get','name']]);
+  }
+  const syms = layers.filter(l => l.type === 'symbol').map(l => l.id);
+  (q.fills||[]).forEach((f,i) => {
+    map.addSource('fill'+i, {type:'geojson', data:{type:'Feature', properties:{}, geometry:{type:'Polygon', coordinates:[f.ring]}}});
+    map.addLayer({id:'fill'+i, type:'fill', source:'fill'+i, paint:{'fill-color':f.color, 'fill-opacity':f.opacity ?? 0.18}});
+    map.addLayer({id:'fillline'+i, type:'line', source:'fill'+i, layout:{'line-join':'round'}, paint:{'line-color':f.stroke || f.color, 'line-width':f.width ?? 2, 'line-opacity':f.strokeOpacity ?? 0.9, ...(f.dash?{'line-dasharray':f.dash}:{})}});
+  });
+  (q.lines||[]).forEach((f,i) => {
+    map.addSource('line'+i, {type:'geojson', data:{type:'Feature', properties:{}, geometry:{type:'LineString', coordinates:f.path}}});
+    if (f.casing) map.addLayer({id:'linec'+i, type:'line', source:'line'+i, layout:{'line-cap':'round','line-join':'round'}, paint:{'line-color':f.casing, 'line-width':(f.width ?? 3)+3, 'line-opacity':f.casingOpacity ?? 0.95}});
+    map.addLayer({id:'line'+i, type:'line', source:'line'+i, layout:{'line-cap':f.dash?'butt':'round','line-join':'round'}, paint:{'line-color':f.color, 'line-width':f.width ?? 3, 'line-opacity':f.opacity ?? 1, ...(f.dash?{'line-dasharray':f.dash}:{})}});
+  });
+  for (const id of syms) map.moveLayer(id);
+});
+map.once('idle', () => {
+  const pts = {};
+  for (const [k,v] of Object.entries(q.points||{})) { const p = map.project(v); pts[k] = [Math.round(p.x*10)/10, Math.round(p.y*10)/10]; }
+  window.__pts = pts;
+  setTimeout(() => { window.__done = true; }, 1200);
+});
+</script></body></html>
