@@ -58,6 +58,8 @@ export function IncidentMap({
   const weldAt = times.stepTime(5)
   const containerRef = useRef<HTMLDivElement>(null)
   const [map, setMap] = useState<MapLibreMap | null>(null)
+  /** MapLibre could not start here (no WebGL2, GPUInitializationError): show a note, keep the page alive. */
+  const [failed, setFailed] = useState(false)
   const [, setFrame] = useState(0)
   const stateRef = useRef({ restored, layers })
   stateRef.current = { restored, layers }
@@ -65,16 +67,25 @@ export function IncidentMap({
   useEffect(() => {
     if (!containerRef.current) return
     const v = geo.views[view]
-    const instance = new MapLibreMap({
-      container: containerRef.current,
-      style: STYLE_URL,
-      center: v.center as LngLat,
-      zoom: v.zoom,
-      attributionControl: { compact: true },
-      dragRotate: false,
-      pitchWithRotate: false,
-      interactive,
-    })
+    let instance: MapLibreMap
+    try {
+      instance = new MapLibreMap({
+        container: containerRef.current,
+        style: STYLE_URL,
+        center: v.center as LngLat,
+        zoom: v.zoom,
+        attributionControl: { compact: true },
+        dragRotate: false,
+        pitchWithRotate: false,
+        interactive,
+      })
+    } catch (e) {
+      // Only a failed start lands here. A tile or style error later is an "error" event that MapLibre logs,
+      // so a running map stays on screen.
+      console.error("Mizan map could not start", e)
+      setFailed(true)
+      return
+    }
     if (controls) instance.addControl(new NavigationControl({ showCompass: false }), "top-left")
     instance.on("style.load", () => {
       localizeLabels(instance)
@@ -119,6 +130,11 @@ export function IncidentMap({
       <div className="absolute inset-0">
         <div ref={containerRef} className="size-full" />
       </div>
+      {failed ? (
+        <div className="absolute inset-0 flex items-center justify-center p-4 text-center text-sm text-muted-foreground">
+          تعذّر عرض الخريطة على هذا الجهاز؛ تقدر تكمّل العرض
+        </div>
+      ) : null}
       {map && pins !== "none" ? (
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
           {layers.towers &&

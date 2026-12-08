@@ -26,6 +26,10 @@ export default function VerifyPage() {
           <VerifyHeader />
         </div>
         <main className="flex flex-col gap-3 p-4 pb-[calc(env(safe-area-inset-bottom)+24px)]">
+          {/* The fingerprint in features/verify/data.ts is simulated, not a real signature: say so above every result. */}
+          <p className="self-center rounded-full border border-(--status-warning-border) bg-(--status-warning-bg) px-3 py-1 text-xs font-medium text-warning">
+            نموذج تحقق — بيانات محاكاة
+          </p>
           {result.status === "valid" ? (
             <ValidCert cert={result.cert} now={now} />
           ) : !ready ? (
