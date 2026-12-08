@@ -1,6 +1,7 @@
 import type { Env } from "./env";
 import type { Role } from "./room";
 export { Room } from "./room";
+export { Live } from "./live";
 import { handleCert } from "./cert";
 
 const enc = new TextEncoder();
@@ -18,6 +19,18 @@ export default {
   async fetch(request, env): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname === "/api/health") return Response.json({ ok: true, name: "mizan" });
+
+    // Live demo room (one per server). Presenter = a socket opened on this machine, or with the presenter key.
+    const live = url.pathname.match(/^\/api\/live\/(ws|state|join)$/);
+    if (live) {
+      const stub = env.LIVE.get(env.LIVE.idFromName("demo"));
+      const fwd = new URL(request.url);
+      const local = ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
+      const presenter = live[1] === "ws" && url.searchParams.get("role") === "presenter" && (local || keyMatches(url.searchParams.get("key"), env.PRESENTER_KEY));
+      fwd.searchParams.delete("key");
+      fwd.searchParams.set("presenter", presenter ? "1" : "0");
+      return stub.fetch(new Request(fwd, request));
+    }
 
     const room = url.pathname.match(/^\/api\/room\/([A-Za-z0-9_-]{1,32})\/(ws|state)$/);
     if (room) {
