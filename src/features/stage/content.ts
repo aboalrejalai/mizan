@@ -10,13 +10,13 @@ import type { Tone } from "./theme"
 
 /** Short stepper labels and times, as on the boards' footer (steps 1–7). */
 export const STEPPER = [
-  { id: 1, label: "الرصد", time: "٩:٠٠ ص" },
-  { id: 2, label: "المتأثرون", time: "٩:٠٢ ص" },
-  { id: 3, label: "الإبلاغ", time: "٩:٠٥ ص" },
-  { id: 4, label: "التحديث", time: "١١:٠٠ ص" },
-  { id: 5, label: "عودة الخدمة", time: "١:٠٠ م" },
-  { id: 6, label: "الحقوق", time: "١:٠١ م" },
-  { id: 7, label: "الشهادات", time: "١:٠٢ م" },
+  { id: 1, label: "الرصد", time: "9:00 ص" },
+  { id: 2, label: "المتأثرون", time: "9:02 ص" },
+  { id: 3, label: "الإبلاغ", time: "9:05 ص" },
+  { id: 4, label: "التحديث", time: "11:00 ص" },
+  { id: 5, label: "عودة الخدمة", time: "1:00 م" },
+  { id: 6, label: "الحقوق", time: "1:01 م" },
+  { id: 7, label: "الشهادات", time: "1:02 م" },
 ] as const
 
 export type Kpi = { label: string; value: string; sub: string; tone?: "danger" | "success" }
@@ -36,13 +36,13 @@ export type StageContent = {
 const N = (n: number) => fmt(n)
 const LINES = N(INCIDENT.lines)
 const SPLIT = `${N(INCIDENT.postpaid)} مفوترًا و${N(INCIDENT.prepaid)} مسبق الدفع`
-const ETA = "١٢:٠٠–١:٠٠"
+const ETA = "12:00–1:00"
 const LIVE: StatusPill = { text: "العطل قائم", tone: "danger" }
 const DONE: StatusPill = { text: `عادت الخدمة · دام العطل ${N(INCIDENT.durationHours)} ساعات`, tone: "success" }
 
 const settledKpis = (certs: Kpi): StageContent["kpis"] => [
   { label: "خطًا أُبلغ وسُوّي", value: LINES, sub: "لا شكوى ولا اتصال", tone: "success" },
-  { label: "ساعات لم تُحتسب", value: N(INCIDENT.durationHours), sub: "من ٩:٠٠ ص إلى ١:٠٠ م" },
+  { label: "ساعات لم تُحتسب", value: N(INCIDENT.durationHours), sub: "من 9:00 ص إلى 1:00 م" },
   {
     label: "ساعة خطّ أُعيدت",
     value: N(INCIDENT.lineHours),
@@ -54,13 +54,13 @@ const settledKpis = (certs: Kpi): StageContent["kpis"] => [
 
 const settledCustomers = (reem: CustomerState): StageContent["customers"] => ({
   noura: { sub: "سطر في فاتورة ديسمبر", badge: `خصم ${fmt(BILL.credit, 2)} ر.س`, tone: "success" },
-  sultan: { sub: "تنتهي الباقة ٢٢ ديسمبر ٦:٣٠ م", badge: `+${N(INCIDENT.durationHours)} ساعات صلاحية`, tone: "info" },
+  sultan: { sub: "تنتهي الباقة 22 ديسمبر 6:30 م", badge: `+${N(INCIDENT.durationHours)} ساعات صلاحية`, tone: "info" },
   reem,
 })
 
 export const STAGE: Record<number, StageContent> = {
   0: {
-    eyebrow: "قبل العطل · ٨:٥٥ ص",
+    eyebrow: "قبل العطل · 8:55 ص",
     headline: "الشبكة تعمل كالمعتاد. ميزان يراقب الأبراج قبل أن يشعر بها أحد.",
     status: { text: "الشبكة تعمل", tone: "success" },
     kpis: [
@@ -71,106 +71,106 @@ export const STAGE: Record<number, StageContent> = {
     ],
     customers: {
       noura: { sub: "الخدمة تعمل", badge: "طبيعي", tone: "neutral" },
-      sultan: { sub: "باقة ٣٠ يومًا", badge: "طبيعي", tone: "neutral" },
-      reem: { sub: "اجتماع عن بُعد ١٠:٠٠", badge: "طبيعي", tone: "neutral" },
+      sultan: { sub: "باقة 30 يومًا", badge: "طبيعي", tone: "neutral" },
+      reem: { sub: "اجتماع عن بُعد 10:00", badge: "طبيعي", tone: "neutral" },
     },
     qr: "app",
   },
   1: {
-    eyebrow: "المرحلة ١ من ٧ · رصد العطل",
+    eyebrow: "المرحلة 1 من 7 · رصد العطل",
     headline: "توقفت ثلاثة أبراج. ميزان رصد العطل قبل أن يتصل أحد.",
     status: { ...LIVE, text: "العطل قائم · بدأ الآن" },
     kpis: [
-      { label: "برجًا متوقفًا", value: N(INCIDENT.towers.length), sub: "رصدها نظام المراقبة ٩:٠٠ ص", tone: "danger" },
+      { label: "برجًا متوقفًا", value: N(INCIDENT.towers.length), sub: "رصدها نظام المراقبة 9:00 ص", tone: "danger" },
       { label: "وصلهم الإبلاغ", value: "—", sub: "يبدأ بعد تحديد الخطوط" },
-      { label: "ساعة منذ الانقطاع", value: "—", sub: "بدأ العطل ٩:٠٠ ص" },
+      { label: "ساعة منذ الانقطاع", value: "—", sub: "بدأ العطل 9:00 ص" },
       { label: "العودة المتوقعة", value: "—", sub: "قيد التقدير" },
     ],
     customers: {
-      noura: { sub: "انقطعت الخدمة ٩:٠٠", badge: "متأثرة", tone: "danger" },
-      sultan: { sub: "انقطعت الخدمة ٩:٠٠", badge: "متأثر", tone: "danger" },
-      reem: { sub: "اجتماع ١٠:٠٠ بعد ساعة", badge: "متأثرة", tone: "danger" },
+      noura: { sub: "انقطعت الخدمة 9:00", badge: "متأثرة", tone: "danger" },
+      sultan: { sub: "انقطعت الخدمة 9:00", badge: "متأثر", tone: "danger" },
+      reem: { sub: "اجتماع 10:00 بعد ساعة", badge: "متأثرة", tone: "danger" },
     },
     qr: "app",
   },
   2: {
-    eyebrow: "المرحلة ٢ من ٧ · تحديد الخطوط",
+    eyebrow: "المرحلة 2 من 7 · تحديد الخطوط",
     headline: `${LINES} خطًا متأثرًا، وفُتحت حالة لكل خط دون أن يطلبها أحد.`,
     status: { ...LIVE, text: "العطل قائم · دقيقتان" },
     kpis: [
       { label: "خطًا متأثرًا", value: LINES, sub: SPLIT, tone: "danger" },
       { label: "وصلهم الإبلاغ", value: "—", sub: `${LINES} حالة فُتحت · الإبلاغ يبدأ الآن` },
-      { label: "ساعة منذ الانقطاع", value: "٠:٠٢", sub: "العدّاد متوقف عن كل الخطوط" },
+      { label: "ساعة منذ الانقطاع", value: "0:02", sub: "العدّاد متوقف عن كل الخطوط" },
       { label: "العودة المتوقعة", value: ETA, sub: "قدّرها فريق الألياف" },
     ],
     customers: {
-      noura: { sub: "فُتحت حالة لخطها ٩:٠٢", badge: "لا تُحتسب الآن", tone: "success" },
-      sultan: { sub: "باقة ٣٠ يومًا", badge: "الصلاحية مجمّدة", tone: "info" },
-      reem: { sub: "اجتماع ١٠:٠٠ بعد ساعة", badge: "شهادة عند العودة", tone: "warning" },
+      noura: { sub: "فُتحت حالة لخطها 9:02", badge: "لا تُحتسب الآن", tone: "success" },
+      sultan: { sub: "باقة 30 يومًا", badge: "الصلاحية مجمّدة", tone: "info" },
+      reem: { sub: "اجتماع 10:00 بعد ساعة", badge: "شهادة عند العودة", tone: "warning" },
     },
     qr: "app",
   },
   3: {
-    eyebrow: "المرحلة ٣ من ٧ · الإبلاغ",
-    headline: `في ٥ دقائق عرف ${N(INCIDENT.notified)} خطًا السبب وموعد العودة.`,
-    status: { ...LIVE, text: "العطل قائم · ٥ دقائق" },
+    eyebrow: "المرحلة 3 من 7 · الإبلاغ",
+    headline: `في 5 دقائق عرف ${N(INCIDENT.notified)} خطًا السبب وموعد العودة.`,
+    status: { ...LIVE, text: "العطل قائم · 5 دقائق" },
     kpis: [
       { label: "خطًا متأثرًا", value: LINES, sub: SPLIT, tone: "danger" },
-      { label: "وصلهم الإبلاغ", value: N(INCIDENT.notified), sub: `في ٥ دقائق · ${N(INCIDENT.unreached)} يصلهم عند العودة` },
-      { label: "ساعة منذ الانقطاع", value: "٠:٠٥", sub: "العدّاد متوقف عن كل الخطوط" },
-      { label: "العودة المتوقعة", value: ETA, sub: "التحديث القادم ١١:٠٠ ص" },
+      { label: "وصلهم الإبلاغ", value: N(INCIDENT.notified), sub: `في 5 دقائق · ${N(INCIDENT.unreached)} يصلهم عند العودة` },
+      { label: "ساعة منذ الانقطاع", value: "0:05", sub: "العدّاد متوقف عن كل الخطوط" },
+      { label: "العودة المتوقعة", value: ETA, sub: "التحديث القادم 11:00 ص" },
     ],
     customers: {
-      noura: { sub: "وصلها الإبلاغ ٩:٠٥", badge: "لا تُحتسب الآن", tone: "success" },
-      sultan: { sub: "باقة ٣٠ يومًا", badge: "الصلاحية مجمّدة", tone: "info" },
-      reem: { sub: "وصلها الإبلاغ · اجتماع ١٠:٠٠", badge: "شهادة عند العودة", tone: "warning" },
+      noura: { sub: "وصلها الإبلاغ 9:05", badge: "لا تُحتسب الآن", tone: "success" },
+      sultan: { sub: "باقة 30 يومًا", badge: "الصلاحية مجمّدة", tone: "info" },
+      reem: { sub: "وصلها الإبلاغ · اجتماع 10:00", badge: "شهادة عند العودة", tone: "warning" },
     },
     qr: "app",
   },
   4: {
-    eyebrow: "المرحلة ٤ من ٧ · التحديث الدوري",
+    eyebrow: "المرحلة 4 من 7 · التحديث الدوري",
     headline: `انقطع الكيبل. ${LINES} خطًا عرفت السبب وموعد العودة قبل أن تتصل.`,
-    status: { ...LIVE, text: "العطل قائم · ساعتان و٥ دقائق" },
+    status: { ...LIVE, text: "العطل قائم · ساعتان و5 دقائق" },
     kpis: [
       { label: "خطًا متأثرًا", value: LINES, sub: SPLIT, tone: "danger" },
-      { label: "وصلهم الإبلاغ", value: N(INCIDENT.notified), sub: `في ٥ دقائق · ${N(INCIDENT.unreached)} يصلهم عند العودة` },
-      { label: "ساعة منذ الانقطاع", value: "٢:٠٥", sub: "العدّاد متوقف عن كل الخطوط" },
-      { label: "العودة المتوقعة", value: ETA, sub: "التحديث القادم ١٢:٠٠ م" },
+      { label: "وصلهم الإبلاغ", value: N(INCIDENT.notified), sub: `في 5 دقائق · ${N(INCIDENT.unreached)} يصلهم عند العودة` },
+      { label: "ساعة منذ الانقطاع", value: "2:05", sub: "العدّاد متوقف عن كل الخطوط" },
+      { label: "العودة المتوقعة", value: ETA, sub: "التحديث القادم 12:00 م" },
     ],
     customers: {
-      noura: { sub: "وصلها الإبلاغ ٩:٠٥", badge: "لا تُحتسب الآن", tone: "success" },
-      sultan: { sub: "باقة ٣٠ يومًا", badge: "الصلاحية مجمّدة", tone: "info" },
-      reem: { sub: "اجتماع ١٠:٠٠ فاتها", badge: "شهادة عند العودة", tone: "warning" },
+      noura: { sub: "وصلها الإبلاغ 9:05", badge: "لا تُحتسب الآن", tone: "success" },
+      sultan: { sub: "باقة 30 يومًا", badge: "الصلاحية مجمّدة", tone: "info" },
+      reem: { sub: "اجتماع 10:00 فاتها", badge: "شهادة عند العودة", tone: "warning" },
     },
     qr: "app",
   },
   5: {
-    eyebrow: "المرحلة ٥ من ٧ · عودة الخدمة",
-    headline: "لُحم الكيبل وعادت الأبراج الثلاثة. العدّاد توقف عند ٤ ساعات.",
+    eyebrow: "المرحلة 5 من 7 · عودة الخدمة",
+    headline: "لُحم الكيبل وعادت الأبراج الثلاثة. العدّاد توقف عند 4 ساعات.",
     status: DONE,
     kpis: [
       { label: "خطًا عادت إليه الخدمة", value: LINES, sub: "الأبراج الثلاثة تعمل", tone: "success" },
       { label: "وصلهم الإبلاغ", value: LINES, sub: `بلغ الـ${N(INCIDENT.unreached)} فور العودة` },
-      { label: "ساعات لم تُحتسب", value: N(INCIDENT.durationHours), sub: "من ٩:٠٠ ص إلى ١:٠٠ م" },
-      { label: "عادت الخدمة", value: "١:٠٠", sub: "ضمن الموعد المتوقع" },
+      { label: "ساعات لم تُحتسب", value: N(INCIDENT.durationHours), sub: "من 9:00 ص إلى 1:00 م" },
+      { label: "عادت الخدمة", value: "1:00", sub: "ضمن الموعد المتوقع" },
     ],
     customers: {
-      noura: { sub: "وصلها إشعار العودة ١:٠٠", badge: "عادت الخدمة", tone: "success" },
-      sultan: { sub: "وصله إشعار العودة ١:٠٠", badge: "التمديد قيد الحساب", tone: "info" },
-      reem: { sub: "وصلها إشعار العودة ١:٠٠", badge: "شهادة قيد الإصدار", tone: "warning" },
+      noura: { sub: "وصلها إشعار العودة 1:00", badge: "عادت الخدمة", tone: "success" },
+      sultan: { sub: "وصله إشعار العودة 1:00", badge: "التمديد قيد الحساب", tone: "info" },
+      reem: { sub: "وصلها إشعار العودة 1:00", badge: "شهادة قيد الإصدار", tone: "warning" },
     },
     qr: "app",
   },
   6: {
-    eyebrow: "المرحلة ٦ من ٧ · أداء الحقوق",
+    eyebrow: "المرحلة 6 من 7 · أداء الحقوق",
     headline: `لم تُحتسب المدة على ${N(INCIDENT.postpaid)} خطًا مفوترًا، ومُدّدت ${N(INCIDENT.prepaid)} باقة.`,
     status: DONE,
     kpis: settledKpis({ label: "شهادة انقطاع", value: "—", sub: "تصدر خلال دقيقة" }),
-    customers: settledCustomers({ sub: "وصلها إشعار العودة ١:٠٠", badge: "شهادة قيد الإصدار", tone: "warning" }),
+    customers: settledCustomers({ sub: "وصلها إشعار العودة 1:00", badge: "شهادة قيد الإصدار", tone: "warning" }),
     qr: "app",
   },
   7: {
-    eyebrow: "المرحلة ٧ من ٧ · الشهادات",
+    eyebrow: "المرحلة 7 من 7 · الشهادات",
     headline: "عادت الخدمة. وصل كل خطّ حقُّه دون أن يطلبه.",
     status: DONE,
     kpis: settledKpis({ label: "شهادة انقطاع", value: N(INCIDENT.certificates), sub: "صدرت في دقيقتين من العودة" }),
@@ -179,7 +179,7 @@ export const STAGE: Record<number, StageContent> = {
   },
 }
 
-/** "نورة · مفوتر ١٥٠" — the small tag after each customer's name. */
+/** "نورة · مفوتر 150" — the small tag after each customer's name. */
 export const CUSTOMER_TAG: Record<(typeof CUSTOMERS)[number]["id"], string> = {
   noura: `مفوتر ${fmt(BILL.plan)}`,
   sultan: "مسبق الدفع",

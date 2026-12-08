@@ -22,7 +22,7 @@ export function DashboardKpis() {
         className={KPI}
         icon={BellRing}
         label="نسبة الإبلاغ"
-        value={`${fmt(96.4, 1)}٪`}
+        value={`${fmt(96.4, 1)}%`}
         footer={
           <div className="grid justify-items-start gap-2">
             <Pill tone="success" icon={<TrendingUp />}>+{fmt(2.1, 1)}</Pill>
@@ -48,13 +48,13 @@ export function DashboardKpis() {
         label="شكاوى مصعّدة للهيئة"
         value={
           <>
-            {fmt(9)} <span className="text-sm font-medium text-muted-foreground">لكل ١٠٠ ألف</span>
+            {fmt(9)} <span className="text-sm font-medium text-muted-foreground">لكل 100 ألف</span>
           </>
         }
         footer={
           <div className="grid justify-items-start gap-2">
             <Pill tone="outline">مثال توضيحي</Pill>
-            <span>نطاق القطاع ٢–٢٣١</span>
+            <span>نطاق القطاع 2–231</span>
           </div>
         }
       />

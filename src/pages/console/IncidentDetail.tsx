@@ -58,7 +58,7 @@ export default function IncidentDetailPage() {
                 </Link>
               </Button>
             ) : (
-              <Button variant="outline" className="rounded-lg" onClick={() => toast.success("أُرسل التحديث إلى ٣٧ خطًا عبر التطبيق والبريد")}>
+              <Button variant="outline" className="rounded-lg" onClick={() => toast.success("أُرسل التحديث إلى 37 خطًا عبر التطبيق والبريد")}>
                 <Send data-icon="inline-start" />
                 أرسل تحديثًا الآن
               </Button>

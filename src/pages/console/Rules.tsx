@@ -23,9 +23,9 @@ const SEG =
 type Version = { n: number; title: string; meta: string; status?: "live" | "pending" }
 
 const VERSIONS: Version[] = [
-  { n: 3, title: "شمول قطع كيبل الطرف الثالث", meta: "١ ديسمبر ٢٠٢٦ · سارة القحطاني، واعتمدتها نوف الشمري", status: "live" },
-  { n: 2, title: "الحد الأدنى من ٦٠ إلى ٣٠ دقيقة", meta: "١ نوفمبر ٢٠٢٦ · سارة القحطاني، واعتمدتها نوف الشمري" },
-  { n: 1, title: "القاعدة الأولى مع بدء التجربة", meta: "١ أكتوبر ٢٠٢٦ · فيصل العنزي" },
+  { n: 3, title: "شمول قطع كيبل الطرف الثالث", meta: "1 ديسمبر 2026 · سارة القحطاني، واعتمدتها نوف الشمري", status: "live" },
+  { n: 2, title: "الحد الأدنى من 60 إلى 30 دقيقة", meta: "1 نوفمبر 2026 · سارة القحطاني، واعتمدتها نوف الشمري" },
+  { n: 1, title: "القاعدة الأولى مع بدء التجربة", meta: "1 أكتوبر 2026 · فيصل العنزي" },
 ]
 
 export default function RulesPage() {
@@ -58,7 +58,7 @@ export default function RulesPage() {
         actions={
           <>
             <Pill tone="success" dot>
-              الإصدار ٣ · سارٍ منذ ١ ديسمبر
+              الإصدار 3 · سارٍ منذ 1 ديسمبر
             </Pill>
             <Button
               variant="outline"
@@ -76,7 +76,7 @@ export default function RulesPage() {
         <Landmark className="text-info" />
         <AlertTitle className="font-semibold text-info">الأساس النظامي</AlertTitle>
         <AlertDescription className="text-foreground/80">
-          البند ١٤-١: لا تُحتسب رسوم خلال فترة العطل. البند ٢٩-٢: تسوية المقابل المالي عند الانقطاع. التنظيمات لا تحدد معادلة
+          البند 14-1: لا تُحتسب رسوم خلال فترة العطل. البند 29-2: تسوية المقابل المالي عند الانقطاع. التنظيمات لا تحدد معادلة
           ولا حدًّا أدنى للمدة، فالقاعدة قرار المشغّل.
         </AlertDescription>
       </Alert>
@@ -99,10 +99,10 @@ export default function RulesPage() {
                   />
                   <div className="mt-3 flex justify-between text-xs text-muted-foreground">
                     <span>بلا حد</span>
-                    <span>٣٠</span>
-                    <span>٦٠</span>
-                    <span>٩٠</span>
-                    <span>١٢٠ دقيقة</span>
+                    <span>30</span>
+                    <span>60</span>
+                    <span>90</span>
+                    <span>120 دقيقة</span>
                   </div>
                 </div>
                 <span className="mb-6 flex h-10 min-w-26 items-center justify-center gap-1 rounded-lg border px-4 font-bold">
@@ -139,7 +139,7 @@ export default function RulesPage() {
 
             <SettingRow
               title="عدّاد التكرار"
-              hint="إذا تكرر الانقطاع على الخط خلال ٣٠ يومًا تُجمع المدد ولو كانت كلٌّ منها دون الحد الأدنى."
+              hint="إذا تكرر الانقطاع على الخط خلال 30 يومًا تُجمع المدد ولو كانت كلٌّ منها دون الحد الأدنى."
             >
               <Switch checked={draft.repeat} onCheckedChange={(v) => set("repeat", v)} aria-label="عدّاد التكرار" />
             </SettingRow>

@@ -15,9 +15,9 @@ import { useStory } from "@/story/story"
 type Note = { id: string; icon: LucideIcon; title: string; body: string; time: string; link: string; minStep: number }
 
 const NOTES: Note[] = [
-  { id: "n1", icon: TriangleAlert, title: "عطل جديد عالي الخطورة", body: "قطع كيبل ألياف في حي الياسمين · ٤٥ خطًا", time: "٩:٠٠ ص", link: "/console/incidents/INC-1207-004", minStep: 1 },
-  { id: "n2", icon: MessageSquareWarning, title: "٨ خطوط لم يصلها الإبلاغ", body: "بلا Wi-Fi ولا بريد. تُرسل رسالة نصية عند العودة.", time: "٩:٠٥ ص", link: "/console/messages", minStep: 3 },
-  { id: "n3", icon: CircleCheck, title: "عادت الخدمة وأُدّيت الحقوق", body: "١٨٠ ساعة-خط أُعيدت تلقائيًا · ٤٥ شهادة", time: "١:٢٠ م", link: "/console/certificates", minStep: 6 },
+  { id: "n1", icon: TriangleAlert, title: "عطل جديد عالي الخطورة", body: "قطع كيبل ألياف في حي الياسمين · 45 خطًا", time: "9:00 ص", link: "/console/incidents/INC-1207-004", minStep: 1 },
+  { id: "n2", icon: MessageSquareWarning, title: "8 خطوط لم يصلها الإبلاغ", body: "بلا Wi-Fi ولا بريد. تُرسل رسالة نصية عند العودة.", time: "9:05 ص", link: "/console/messages", minStep: 3 },
+  { id: "n3", icon: CircleCheck, title: "عادت الخدمة وأُدّيت الحقوق", body: "180 ساعة-خط أُعيدت تلقائيًا · 45 شهادة", time: "1:20 م", link: "/console/certificates", minStep: 6 },
 ]
 
 // Takwin's header bell, fed by the demo story.

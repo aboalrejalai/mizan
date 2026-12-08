@@ -77,8 +77,8 @@ export function NotifyMeter({
   return (
     <div className={cn("grid gap-1", className)}>
       <div className="flex items-center gap-2">
-        <Progress value={pct} aria-label={`${fmt(pct)}٪`} className={cn("h-1.5 w-20", barClassName)} />
-        <span className="text-xs tabular-nums text-muted-foreground">{fmt(pct)}٪</span>
+        <Progress value={pct} aria-label={`${fmt(pct)}%`} className={cn("h-1.5 w-20", barClassName)} />
+        <span className="text-xs tabular-nums text-muted-foreground">{fmt(pct)}%</span>
       </div>
       {showCount && (
         <span className="text-xs text-muted-foreground">

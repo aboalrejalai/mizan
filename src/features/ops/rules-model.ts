@@ -37,7 +37,7 @@ export const CAUSES: { id: CauseId; label: string; icon: LucideIcon; contract?: 
   { id: "power", label: "انقطاع الكهرباء العامة", icon: Zap, incidents: 9, lines: 1240 },
   { id: "equipment", label: "عطل معدات أو برمجيات", icon: Cpu, incidents: 7, lines: 820 },
   { id: "emergency", label: "صيانة طارئة", icon: Wrench, incidents: 4, lines: 407 },
-  { id: "scheduled", label: "صيانة مجدولة أُبلغ عنها قبل ٢٤ ساعة", icon: CalendarClock, incidents: 1, lines: 96 },
+  { id: "scheduled", label: "صيانة مجدولة أُبلغ عنها قبل 24 ساعة", icon: CalendarClock, incidents: 1, lines: 96 },
 ]
 
 export const CURRENT: Rule = {

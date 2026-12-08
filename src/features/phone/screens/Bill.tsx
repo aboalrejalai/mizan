@@ -9,7 +9,7 @@ import { BellLink, Chip, ListRow, Ltr, PhoneCard, ScreenTitle, TopBar } from "..
 
 const demoOnly = () => toast("عرض تجريبي: لا يتم سداد أو تنزيل شيء.")
 
-/** Board AppBill: the December bill with the line «فترة انقطاع غير محتسبة · ٤ ساعات». */
+/** Board AppBill: the December bill with the line «فترة انقطاع غير محتسبة · 4 ساعات». */
 export function BillScreen({ customer }: { customer: PhoneCustomer }) {
   if (customer.prepaid) return <PrepaidBills />
   return <PostpaidBill customer={customer} />
@@ -41,7 +41,7 @@ function PostpaidBill({ customer }: { customer: PhoneCustomer }) {
             <span className="text-[13px] leading-[18px] text-muted-foreground">المبلغ المستحق</span>
             <span className="inline-flex h-[22px] items-center gap-1 rounded-full border bg-muted/60 px-2 text-xs font-medium text-label">
               <CalendarClock className="size-3" aria-hidden />
-              تستحق ١ يناير
+              تستحق 1 يناير
             </span>
           </div>
           <div className="mt-1 flex items-baseline gap-2 tabular-nums">
@@ -49,7 +49,7 @@ function PostpaidBill({ customer }: { customer: PhoneCustomer }) {
             <span className="text-[15px] text-muted-foreground">ر.س</span>
           </div>
           <p className="mt-0.5 text-[13px] leading-[18px] text-muted-foreground">
-            {customer.plan} · <Ltr>{customer.line}</Ltr> · ١–٣١ ديسمبر ٢٠٢٦
+            {customer.plan} · <Ltr>{customer.line}</Ltr> · 1–31 ديسمبر 2026
           </p>
         </PhoneCard>
 
@@ -61,20 +61,20 @@ function PostpaidBill({ customer }: { customer: PhoneCustomer }) {
               <div className="flex items-start justify-between gap-2">
                 <span className="flex items-center gap-1.5 text-[15px] leading-[22px] font-semibold text-primary-active">
                   <Scale className="size-4 shrink-0" aria-hidden />
-                  فترة انقطاع غير محتسبة · ٤ ساعات
+                  فترة انقطاع غير محتسبة · 4 ساعات
                 </span>
                 <span className="font-semibold whitespace-nowrap text-primary-active tabular-nums">{fmt(b.credit, 2)} −</span>
               </div>
-              <p className="ms-[22px] text-xs leading-4 text-primary-active/70">٧ ديسمبر، ٩:٠٠ ص – ١:٠٠ م · حي الياسمين</p>
+              <p className="ms-[22px] text-xs leading-4 text-primary-active/70">7 ديسمبر، 9:00 ص – 1:00 م · حي الياسمين</p>
             </div>
           ) : step >= 1 ? (
             <div className="my-1.5 flex items-start gap-2 rounded-xl bg-(--status-info-bg) px-3 py-2.5 text-[13px] leading-[19px] text-label">
               <Info className="mt-0.5 size-4 shrink-0 text-info" aria-hidden />
-              <span>انقطاع قائم في حيّك منذ ٩:٠٠ ص. لن نحتسب مدته، ويظهر خصمها هنا تلقائيًا عند عودة الخدمة.</span>
+              <span>انقطاع قائم في حيّك منذ 9:00 ص. لن نحتسب مدته، ويظهر خصمها هنا تلقائيًا عند عودة الخدمة.</span>
             </div>
           ) : null}
           <Line label="المجموع قبل الضريبة" value={fmt(b.sub, 2)} />
-          <Line label="ضريبة القيمة المضافة ١٥٪" value={fmt(b.vat, 2)} />
+          <Line label="ضريبة القيمة المضافة 15%" value={fmt(b.vat, 2)} />
           <div className="flex items-center justify-between pt-3 pb-1 text-base font-bold">
             <span>الإجمالي</span>
             <span className="tabular-nums">{fmt(b.total, 2)} ر.س</span>
@@ -89,7 +89,7 @@ function PostpaidBill({ customer }: { customer: PhoneCustomer }) {
             <div className="min-w-0 flex-1">
               <p className="text-[15px] leading-[22px] font-semibold">كيف حُسب الخصم؟</p>
               <p className="text-[13px] leading-[19px] text-muted-foreground">
-                ١٥٠ ر.س ÷ ٧٢٠ ساعة في الشهر × ٤ ساعات انقطاع = ٠٫٨٣ ر.س. قُيّد تلقائيًا عند عودة الخدمة.
+                150 ر.س ÷ 720 ساعة في الشهر × 4 ساعات انقطاع = 0.83 ر.س. قُيّد تلقائيًا عند عودة الخدمة.
               </p>
               {step >= 7 ? (
                 <Link to="/app/certificate" className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary">
@@ -136,12 +136,12 @@ function PrepaidBills() {
             {phase === "restored" ? (
               <ListRow
                 icon={<Snowflake aria-hidden />}
-                title="تمديد الصلاحية · ٤ ساعات"
-                sub="٧ ديسمبر · مدة الانقطاع، دون طلب منك"
+                title="تمديد الصلاحية · 4 ساعات"
+                sub="7 ديسمبر · مدة الانقطاع، دون طلب منك"
                 trailing={<Chip tone="success">مجانًا</Chip>}
               />
             ) : null}
-            <ListRow tone="muted" icon={<CreditCard aria-hidden />} title="تجديد باقة ٣٠ يومًا · ٢٠ جيجا" sub="٢٢ نوفمبر ٢٠٢٦" last />
+            <ListRow tone="muted" icon={<CreditCard aria-hidden />} title="تجديد باقة 30 يومًا · 20 جيجا" sub="22 نوفمبر 2026" last />
           </ul>
         </PhoneCard>
         <Button asChild variant="outline" className="h-[50px] w-full rounded-[14px] bg-card text-base font-semibold">

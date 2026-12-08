@@ -13,10 +13,10 @@ export const INCIDENT = {
   cause: "مقاول حفر قطع كيبل التغذية على طريق الملك عبدالعزيز",
   causeTag: "قطع كيبل · طرف ثالث",
   severity: "high" as const,
-  date: "الاثنين ٧ ديسمبر ٢٠٢٦",
-  start: "٩:٠٠ ص",
-  eta: "١٢:٠٠–١:٠٠ م",
-  restoredAt: "١:٠٠ م",
+  date: "الاثنين 7 ديسمبر 2026",
+  start: "9:00 ص",
+  eta: "12:00–1:00 م",
+  restoredAt: "1:00 م",
   towers: [
     { id: "t1", code: "YSM-014", lines: 17 },
     { id: "t2", code: "YSM-017", lines: 16 },
@@ -34,14 +34,14 @@ export const INCIDENT = {
 
 /** The three demo customers that appear on the stage and in the phone app. */
 export const CUSTOMERS = [
-  { id: "noura", name: "نورة", kind: "postpaid", label: "مفوتر", phone: "05•• ••• 412", plan: "باقة منزلية ١٥٠ ر.س" },
-  { id: "sultan", name: "سلطان", kind: "prepaid", label: "مسبق الدفع", phone: "05•• ••• 087", plan: "باقة ٣٠ يومًا" },
+  { id: "noura", name: "نورة", kind: "postpaid", label: "مفوتر", phone: "05•• ••• 412", plan: "باقة منزلية 150 ر.س" },
+  { id: "sultan", name: "سلطان", kind: "prepaid", label: "مسبق الدفع", phone: "05•• ••• 087", plan: "باقة 30 يومًا" },
   { id: "reem", name: "ريم", kind: "remote", label: "تعمل عن بُعد", phone: "05•• ••• 230", plan: "باقة أعمال" },
 ] as const
 
 /** Postpaid bill line (board AppBill): 150 ÷ 720 h × 4 h. */
 export const BILL = {
-  month: "ديسمبر ٢٠٢٦",
+  month: "ديسمبر 2026",
   plan: 150,
   credit: 0.83,
   vatRate: 0.15,
@@ -50,6 +50,6 @@ export const BILL = {
 
 export const CERT = { id: "MZC-2026-004171", verifyPath: "/verify/MZC-2026-004171" } as const
 
-export const AR = new Intl.NumberFormat("ar-SA")
+export const AR = new Intl.NumberFormat("ar-SA-u-nu-latn")
 export const fmt = (n: number, digits = 0) =>
-  new Intl.NumberFormat("ar-SA", { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n)
+  new Intl.NumberFormat("ar-SA-u-nu-latn", { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(n)

@@ -57,7 +57,7 @@ export function StageHeader({ step, clock, status }: { step: number; clock: stri
           </motion.span>
         </AnimatePresence>
         <span className="text-sm text-muted-foreground">
-          {rest.join(" ")} · الاثنين ٧ ديسمبر
+          {rest.join(" ")} · الاثنين 7 ديسمبر
         </span>
       </div>
       <Button asChild variant="outline" className="h-9 rounded-lg bg-card px-4 shadow-e1 hover:bg-muted">

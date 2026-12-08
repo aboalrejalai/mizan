@@ -12,9 +12,9 @@ const config = {
 } satisfies ChartConfig
 
 const RANGES = [
-  { days: 7, label: "٧ أيام" },
-  { days: 30, label: "٣٠ يومًا" },
-  { days: 90, label: "٩٠ يومًا" },
+  { days: 7, label: "7 أيام" },
+  { days: 30, label: "30 يومًا" },
+  { days: 90, label: "90 يومًا" },
 ] as const
 
 /** «الخطوط المتأثرة وأداء الحقوق»: daily affected lines vs lines settled automatically. */

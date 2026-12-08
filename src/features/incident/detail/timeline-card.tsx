@@ -11,28 +11,28 @@ import { Pill } from "../status"
  */
 type Copy = { time: string; desc: string }
 const DONE: Record<number, { live: Copy; restored?: Copy }> = {
-  1: { live: { time: "٩:٠٠ ص", desc: STEPS[1].desc } },
-  2: { live: { time: "٩:٠٢ ص", desc: STEPS[2].desc } },
+  1: { live: { time: "9:00 ص", desc: STEPS[1].desc } },
+  2: { live: { time: "9:02 ص", desc: STEPS[2].desc } },
   3: {
-    live: { time: "٩:٠٥ ص", desc: STEPS[3].desc },
-    restored: { time: "٩:٠٥ ص", desc: "وصل ٣٧ خطًا عبر التطبيق والبريد، وجُمّدت صلاحية ١٧ باقة." },
+    live: { time: "9:05 ص", desc: STEPS[3].desc },
+    restored: { time: "9:05 ص", desc: "وصل 37 خطًا عبر التطبيق والبريد، وجُمّدت صلاحية 17 باقة." },
   },
   4: {
-    live: { time: "١١:٠٠ ص", desc: STEPS[4].desc },
-    restored: { time: "١١:٠٠ ص", desc: "أُرسل في موعده، حتى دون تغيّر في الموعد." },
+    live: { time: "11:00 ص", desc: STEPS[4].desc },
+    restored: { time: "11:00 ص", desc: "أُرسل في موعده، حتى دون تغيّر في الموعد." },
   },
-  5: { live: { time: "١:٠٠ م", desc: "رسالة العودة وصلت ٤٥ خطًا، ومنها ٨ لم يصلها الإبلاغ الأول." } },
-  6: { live: { time: "١:٠١ م", desc: "١١٢ ساعة لم تُحتسب، و٦٨ ساعة تمديد صلاحية." } },
-  7: { live: { time: "١:٠٢ م", desc: "صدرت ٤٥ شهادة موثقة. تحققت جهة واحدة من شهادة حتى الآن." } },
+  5: { live: { time: "1:00 م", desc: "رسالة العودة وصلت 45 خطًا، ومنها 8 لم يصلها الإبلاغ الأول." } },
+  6: { live: { time: "1:01 م", desc: "112 ساعة لم تُحتسب، و68 ساعة تمديد صلاحية." } },
+  7: { live: { time: "1:02 م", desc: "صدرت 45 شهادة موثقة. تحققت جهة واحدة من شهادة حتى الآن." } },
 }
 const PENDING: Record<number, Copy> = {
   1: { time: "—", desc: "يرصد نظام مراقبة الشبكة توقف المواقع الخلوية." },
   2: { time: "—", desc: "تُحدَّد الخطوط المتأثرة وتُفتح حالة لكل خط." },
-  3: { time: "خلال ٥ دقائق", desc: "يُبلَّغ كل خط عبر التطبيق والبريد." },
-  4: { time: "١١:٠٠ ص", desc: "تحديث في موعده حتى لو لم يتغير الموعد المتوقع." },
-  5: { time: "١٢:٠٠–١:٠٠ م", desc: "فريق الألياف في الموقع منذ ٩:٤٠ ص ويلحم الكيبل." },
-  6: { time: "عند العودة", desc: "عدم احتساب المدة لـ ٢٨ خطًا مفوترًا، وتمديد صلاحية ١٧ باقة." },
-  7: { time: "عند العودة", desc: "٤٥ شهادة انقطاع موثقة برمز QR." },
+  3: { time: "خلال 5 دقائق", desc: "يُبلَّغ كل خط عبر التطبيق والبريد." },
+  4: { time: "11:00 ص", desc: "تحديث في موعده حتى لو لم يتغير الموعد المتوقع." },
+  5: { time: "12:00–1:00 م", desc: "فريق الألياف في الموقع منذ 9:40 ص ويلحم الكيبل." },
+  6: { time: "عند العودة", desc: "عدم احتساب المدة لـ 28 خطًا مفوترًا، وتمديد صلاحية 17 باقة." },
+  7: { time: "عند العودة", desc: "45 شهادة انقطاع موثقة برمز QR." },
 }
 
 export function TimelineCard({ step }: { step: number }) {
@@ -42,7 +42,7 @@ export function TimelineCard({ step }: { step: number }) {
   return (
     <SectionCard
       title="مسار العطل"
-      description={complete ? "اكتملت الخطوات السبع في ٤ ساعات ودقيقتين" : `${fmt(step)} من ٧ خطوات اكتملت`}
+      description={complete ? "اكتملت الخطوات السبع في 4 ساعات ودقيقتين" : `${fmt(step)} من 7 خطوات اكتملت`}
       action={
         complete ? (
           <Pill tone="success" icon={<CircleCheck />}>مكتمل</Pill>
@@ -86,7 +86,7 @@ export function TimelineCard({ step }: { step: number }) {
                 <p className="mt-0.5 text-sm text-muted-foreground">{copy.desc}</p>
                 {s.id === 3 && state === "done" && !restored && (
                   <Pill tone="info" icon={<Snowflake />} className="mt-2 h-7 rounded-lg">
-                    صلاحية ١٧ باقة مسبقة الدفع مجمّدة منذ ٩:٠٠ ص
+                    صلاحية 17 باقة مسبقة الدفع مجمّدة منذ 9:00 ص
                   </Pill>
                 )}
               </div>

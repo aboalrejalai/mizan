@@ -119,7 +119,7 @@ export function IncidentsTable({ rows, total }: { rows: IncidentRow[]; total: nu
       </Table>
       <div className="flex flex-wrap items-center justify-between gap-3 border-t px-5 py-3">
         <span className="text-sm text-muted-foreground">
-          {rows.length ? `عرض ${fmt(1)}–${fmt(rows.length)}` : "لا نتائج"} من {fmt(total)} عطلًا في آخر ٣٠ يومًا
+          {rows.length ? `عرض ${fmt(1)}–${fmt(rows.length)}` : "لا نتائج"} من {fmt(total)} عطلًا في آخر 30 يومًا
         </span>
         <nav aria-label="الصفحات" className="flex items-center gap-1">
           <Button variant="ghost" size="sm" className="rounded-lg" disabled>

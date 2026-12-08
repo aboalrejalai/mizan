@@ -28,13 +28,13 @@ export const TEMPLATES: Template[] = [
     id: "first",
     icon: Bell,
     title: "الإبلاغ الأول",
-    hint: "بعد التحقق من العطل، خلال ٥ دقائق",
+    hint: "بعد التحقق من العطل، خلال 5 دقائق",
     lead: "يُرسل من الرقم الرسمي للمشغّل لكل خط متأثر.",
     ar: "نعلم بوجود عطل في حيّك. السبب: {السبب}. الإصلاح المتوقع بين {من} و{إلى}. التحديث القادم {التحديث القادم}. بدائل الاتصال: {رابط البدائل}",
     en: "We know there is an outage in your area. Cause: {cause}. Expected fix between {from} and {to}. Next update at {next update}. Ways to stay connected: {link}",
     vars: ["السبب", "من", "إلى", "التحديث القادم", "رابط البدائل", "اسم الحي"],
-    at: "٩:٠٥ ص",
-    counts: ["١٣٨ حرفًا · رسالتان", "١٥٢ حرفًا · رسالة واحدة"],
+    at: "9:05 ص",
+    counts: ["138 حرفًا · رسالتان", "152 حرفًا · رسالة واحدة"],
   },
   {
     id: "update",
@@ -45,7 +45,7 @@ export const TEMPLATES: Template[] = [
     ar: "تحديث عن العطل في {اسم الحي}: الإصلاح جارٍ والموعد المتوقع بين {من} و{إلى} لم يتغير. التحديث القادم {التحديث القادم}.",
     en: "Update on the outage in {area}: repair is under way and the expected fix between {from} and {to} is unchanged. Next update at {next update}.",
     vars: ["اسم الحي", "من", "إلى", "التحديث القادم"],
-    at: "١١:٠٠ ص",
+    at: "11:00 ص",
   },
   {
     id: "restore",
@@ -56,7 +56,7 @@ export const TEMPLATES: Template[] = [
     ar: "عادت الخدمة في {اسم الحي}. مدة الانقطاع {المدة}. {الاستحقاق}. شهادة الانقطاع: {رابط الشهادة}",
     en: "Service is back in {area}. The outage lasted {duration}. {entitlement}. Outage certificate: {certificate link}",
     vars: ["اسم الحي", "المدة", "الاستحقاق", "رابط الشهادة"],
-    at: "١:٠٠ م",
+    at: "1:00 م",
   },
   {
     id: "deferred",
@@ -67,7 +67,7 @@ export const TEMPLATES: Template[] = [
     ar: "انقطعت الخدمة في حيّك من {من} إلى {إلى}، ولم تصلك رسالتنا أثناء العطل. {الاستحقاق}. الشهادة: {رابط الشهادة}",
     en: "Service in your area was down from {from} to {to}, and our message could not reach you. {entitlement}. Certificate: {certificate link}",
     vars: ["من", "إلى", "الاستحقاق", "رابط الشهادة"],
-    at: "١:٠٠ م",
+    at: "1:00 م",
   },
   {
     id: "maintenance",
@@ -78,33 +78,33 @@ export const TEMPLATES: Template[] = [
     ar: "صيانة مجدولة في {اسم الحي} يوم {اليوم} من {من} إلى {إلى}. قد تنقطع الخدمة خلالها. بدائل الاتصال: {رابط البدائل}",
     en: "Planned maintenance in {area} on {day} from {from} to {to}. Service may be interrupted. Ways to stay connected: {link}",
     vars: ["اسم الحي", "اليوم", "من", "إلى", "رابط البدائل"],
-    at: "٧:٠٠ ص",
+    at: "7:00 ص",
   },
   {
     id: "correction",
     icon: Undo2,
     title: "تصحيح تنبيه خاطئ",
-    hint: "اعتذار وتوضيح خلال ١٠ دقائق",
-    lead: "يُرسل لمن وصله تنبيه خاطئ، خلال ١٠ دقائق من اكتشافه.",
+    hint: "اعتذار وتوضيح خلال 10 دقائق",
+    lead: "يُرسل لمن وصله تنبيه خاطئ، خلال 10 دقائق من اكتشافه.",
     ar: "نعتذر: رسالتنا السابقة عن عطل في {اسم الحي} أُرسلت بالخطأ. الخدمة تعمل بشكل طبيعي ولا يلزمك شيء.",
     en: "Our apologies: the earlier outage message for {area} was sent in error. Service is working normally.",
     vars: ["اسم الحي"],
-    at: "٩:١٥ ص",
+    at: "9:15 ص",
   },
 ]
 
 /** Values for the Yasmin outage, keyed by the token names used in the bodies. */
 export const VALUES: Record<string, string> = {
   السبب: "قطع كيبل",
-  من: "١٢:٠٠",
-  إلى: "١:٠٠ ظهرًا",
-  "التحديث القادم": "١١:٠٠",
+  من: "12:00",
+  إلى: "1:00 ظهرًا",
+  "التحديث القادم": "11:00",
   "رابط البدائل": "op.example/alt",
   "اسم الحي": "حي الياسمين",
-  المدة: "٤ ساعات",
+  المدة: "4 ساعات",
   الاستحقاق: "لن تُحتسب مدة الانقطاع في فاتورتك",
   "رابط الشهادة": "op.example/c/4171",
-  اليوم: "الخميس ١٠ ديسمبر",
+  اليوم: "الخميس 10 ديسمبر",
   cause: "fiber cable cut",
   from: "12:00",
   to: "1:00 pm",
@@ -130,6 +130,6 @@ export function countLabel(body: string, arabic: boolean): string {
   const n = fill(body).length
   const [single, multi] = arabic ? [70, 67] : [160, 153]
   const seg = n <= single ? 1 : Math.ceil(n / multi)
-  const ar = new Intl.NumberFormat("ar-SA").format
+  const ar = new Intl.NumberFormat("ar-SA-u-nu-latn").format
   return `${ar(n)} حرفًا · ${seg === 1 ? "رسالة واحدة" : seg === 2 ? "رسالتان" : `${ar(seg)} رسائل`}`
 }

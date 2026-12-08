@@ -10,7 +10,7 @@ import { KpiCard } from "@/components/shell/kpi-card"
 import { fmt } from "@/data/demo"
 
 /** Two-digit Arabic-Indic number (minutes on a clock). */
-export const two = (n: number) => new Intl.NumberFormat("ar-SA", { minimumIntegerDigits: 2, useGrouping: false }).format(n)
+export const two = (n: number) => new Intl.NumberFormat("ar-SA-u-nu-latn", { minimumIntegerDigits: 2, useGrouping: false }).format(n)
 
 /** Latin span for IDs, masked numbers and URLs inside Arabic copy. */
 export function Ltr({ children, className }: { children: React.ReactNode; className?: string }) {
@@ -118,7 +118,7 @@ export function Pill({
   )
 }
 
-/** Table footer: "عرض ١–١٠ من ٤٥" and the pager. Pages past `loaded` are not in the simulation. */
+/** Table footer: "عرض 1–10 من 45" and the pager. Pages past `loaded` are not in the simulation. */
 export function Pager({
   summary,
   page,

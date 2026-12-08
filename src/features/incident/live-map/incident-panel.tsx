@@ -21,13 +21,13 @@ export function IncidentPanel({ step, onClose }: { step: number; onClose: () => 
   const stats = [
     { value: fmt(INCIDENT.lines), label: f.restored ? "خطًا عادت" : "خطًا متأثرًا" },
     { value: shortDuration(f.elapsed), label: f.restored ? "مدة الانقطاع" : "منذ الرصد" },
-    { value: `${fmt(f.notifyPct)}٪`, label: "وصلهم الإبلاغ" },
+    { value: `${fmt(f.notifyPct)}%`, label: "وصلهم الإبلاغ" },
   ]
   const facts = [
     { k: "السبب", v: "قطع كيبل · مقاول حفر" },
     { k: "بدأ", v: `اليوم ${INCIDENT.start}` },
     f.restored ? { k: "عادت الخدمة", v: INCIDENT.restoredAt } : { k: "العودة المتوقعة", v: INCIDENT.eta },
-    { k: "الفريق الميداني", v: f.restored ? "لُحم الكيبل ١٢:٥٢ م" : "في الموقع منذ ٩:٤٠ ص" },
+    { k: "الفريق الميداني", v: f.restored ? "لُحم الكيبل 12:52 م" : "في الموقع منذ 9:40 ص" },
     { k: f.restored ? "الحقوق" : "التحديث القادم", v: f.restored ? (f.settled ? "أُدّيت تلقائيًا" : "تُؤدّى خلال دقيقتين") : "عند عودة الخدمة" },
   ]
   return (
@@ -110,7 +110,7 @@ export function IncidentPanel({ step, onClose }: { step: number; onClose: () => 
             variant="outline"
             className="h-10 rounded-lg"
             disabled={f.restored}
-            onClick={() => toast.success("أُرسل التحديث إلى ٣٧ خطًا عبر التطبيق والبريد")}
+            onClick={() => toast.success("أُرسل التحديث إلى 37 خطًا عبر التطبيق والبريد")}
           >
             <Send data-icon="inline-start" />
             أرسل تحديثًا

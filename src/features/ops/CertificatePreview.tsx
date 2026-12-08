@@ -59,7 +59,7 @@ export function CertificateDoc({ cert }: { cert: Cert }) {
         </div>
       </div>
       <p className="text-[11px] leading-relaxed text-muted-foreground">
-        تثبت هذه الشهادة انقطاع الخدمة عن الخط، ولا تثبت ما كان يفعله صاحبه. صدرت آليًا في {cert.today ? "٧" : "٦"} ديسمبر ٢٠٢٦ ·{" "}
+        تثبت هذه الشهادة انقطاع الخدمة عن الخط، ولا تثبت ما كان يفعله صاحبه. صدرت آليًا في {cert.today ? "7" : "6"} ديسمبر 2026 ·{" "}
         {cert.issued.replace(/^(اليوم|أمس) /, "")}. التوقيع الرقمي: <Ltr>{cert.signature}</Ltr>
       </p>
     </article>

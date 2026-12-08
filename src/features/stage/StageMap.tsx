@@ -78,7 +78,7 @@ export function StageMap({ step }: { step: number }) {
               style={{ left: weld.left, top: weld.top }}
             >
               <span className="flex min-h-8 items-center gap-1.5 rounded-full bg-primary px-2.5 py-1.5 text-xs font-bold whitespace-nowrap text-white shadow-md">
-                لُحم الكيبل · ١٢:٥٢ م
+                لُحم الكيبل · 12:52 م
                 <Cable className="size-3.5" aria-hidden />
               </span>
               <span aria-hidden className="-mt-1.5 size-2.5 rotate-45 bg-primary" />

@@ -20,10 +20,10 @@ export function KpiStrip({ step }: { step: number }) {
       label: "وصلهم الإبلاغ",
       value: `${fmt(f.notified)} من ${fmt(INCIDENT.lines)}`,
       note: f.restored
-        ? `${fmt(100)}٪ بعد رسالة العودة`
+        ? `${fmt(100)}% بعد رسالة العودة`
         : f.notified
-          ? `${fmt(f.notifyPct)}٪ · ${fmt(INCIDENT.lines - f.notified)} خطوط عند العودة`
-          : "يبدأ الإبلاغ خلال ٥ دقائق",
+          ? `${fmt(f.notifyPct)}% · ${fmt(INCIDENT.lines - f.notified)} خطوط عند العودة`
+          : "يبدأ الإبلاغ خلال 5 دقائق",
     },
     f.settled
       ? { icon: Scale, label: "الحقوق والشهادات", value: `${fmt(INCIDENT.lines)} + ${fmt(f.certified ? INCIDENT.certificates : 0)}`, note: "أُدّيت تلقائيًا خلال دقيقتين" }

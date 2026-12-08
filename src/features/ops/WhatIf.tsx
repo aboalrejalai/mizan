@@ -49,7 +49,7 @@ export function WhatIf({
     <Section
       icon={BarChart3}
       title="ماذا لو؟"
-      description="أثر المسودة على أعطال آخر ٣٠ يومًا"
+      description="أثر المسودة على أعطال آخر 30 يومًا"
       action={
         <Pill tone="muted" className="bg-card text-foreground">
           مثال توضيحي
@@ -118,7 +118,7 @@ export function WhatIf({
       </div>
 
       <div className={cn("rounded-lg border px-3 py-3 text-sm leading-relaxed", cableOut ? "border-destructive/30 bg-destructive/10" : "bg-muted/40")}>
-        عطل حي الياسمين اليوم سببه مقاول. لو استُثني قطع الطرف الثالث لما وصل شيء إلى <b>٤٥ خطًا</b>.
+        عطل حي الياسمين اليوم سببه مقاول. لو استُثني قطع الطرف الثالث لما وصل شيء إلى <b>45 خطًا</b>.
       </div>
 
       <div className="flex flex-col gap-2">

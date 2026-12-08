@@ -22,7 +22,7 @@ export const NAV_GROUPS: NavGroup[] = [
     title: "المتابعة",
     items: [
       { path: "/console", title: "لوحة التحكم", icon: LayoutDashboard },
-      { path: "/console/incidents", title: "الأعطال", icon: TriangleAlert, badge: "٣" },
+      { path: "/console/incidents", title: "الأعطال", icon: TriangleAlert, badge: "3" },
       { path: "/console/map", title: "الخريطة الحية", icon: Map },
     ],
   },

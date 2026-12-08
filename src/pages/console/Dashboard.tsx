@@ -20,7 +20,7 @@ export default function DashboardPage() {
       <PageHeader
         icon={LayoutDashboard}
         title="لوحة التحكم"
-        description={`${INCIDENT.date} · آخر تحديث ${clock} · المؤشرات لآخر ٣٠ يومًا`}
+        description={`${INCIDENT.date} · آخر تحديث ${clock} · المؤشرات لآخر 30 يومًا`}
         actions={
           <>
             <Select dir="rtl" defaultValue="30">
@@ -29,9 +29,9 @@ export default function DashboardPage() {
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="7">آخر ٧ أيام</SelectItem>
-                <SelectItem value="30">آخر ٣٠ يومًا</SelectItem>
-                <SelectItem value="90">آخر ٩٠ يومًا</SelectItem>
+                <SelectItem value="7">آخر 7 أيام</SelectItem>
+                <SelectItem value="30">آخر 30 يومًا</SelectItem>
+                <SelectItem value="90">آخر 90 يومًا</SelectItem>
               </SelectContent>
             </Select>
             <Button variant="outline" className="rounded-lg" onClick={() => toast.success("جُهّز ملف المؤشرات للتصدير")}>

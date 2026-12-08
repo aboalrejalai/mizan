@@ -50,8 +50,8 @@ export default function MessagesPage() {
   let priority = 0
 
   const status = (id: TemplateId) => {
-    if (id === "restore") return restored ? { tone: "success" as const, text: "أُرسلت ١:٠٠ م" } : { tone: "warning" as const, text: "مجدولة" }
-    if (id === "update" && step >= 1 && step < 4) return { tone: "warning" as const, text: "مجدولة ١١:٠٠ ص" }
+    if (id === "restore") return restored ? { tone: "success" as const, text: "أُرسلت 1:00 م" } : { tone: "warning" as const, text: "مجدولة" }
+    if (id === "update" && step >= 1 && step < 4) return { tone: "warning" as const, text: "مجدولة 11:00 ص" }
     return { tone: "success" as const, text: "مفعّل" }
   }
   const st = status(selected)
@@ -80,15 +80,15 @@ export default function MessagesPage() {
 
       <StatStrip
         items={[
-          { label: "رسائل أُرسلت", value: "١٧٬٤٢٠", footer: "آخر ٣٠ يومًا · ٣٨ عطلًا" },
-          { label: "وصلت", value: "٩٨٫٢٪", footer: "١٧٬١٠٦ رسائل" },
-          { label: "خلال ٥ دقائق من الرصد", value: "٩٦٫٤٪", footer: "للإبلاغ الأول" },
+          { label: "رسائل أُرسلت", value: "17,420", footer: "آخر 30 يومًا · 38 عطلًا" },
+          { label: "وصلت", value: "98.2%", footer: "17,106 رسائل" },
+          { label: "خلال 5 دقائق من الرصد", value: "96.4%", footer: "للإبلاغ الأول" },
           {
             label: "اتصلوا بالدعم بعد الإبلاغ",
-            value: "٤٪",
+            value: "4%",
             footer: (
               <>
-                مقابل ٣٣٪ دون إبلاغ
+                مقابل 33% دون إبلاغ
                 <Pill tone="muted" className="h-5 bg-card text-foreground">
                   مثال توضيحي
                 </Pill>
@@ -99,7 +99,7 @@ export default function MessagesPage() {
       />
 
       <div className="grid items-start gap-4 lg:grid-cols-[264px_minmax(0,1fr)] xl:grid-cols-[264px_minmax(0,1fr)_316px]">
-        <Section title="القوالب" description="٦ قوالب · بالعربية والإنجليزية" contentClassName="px-3">
+        <Section title="القوالب" description="6 قوالب · بالعربية والإنجليزية" contentClassName="px-3">
           <ul className="flex flex-col gap-1">
             {TEMPLATES.map((x) => {
               const Icon = x.icon
@@ -251,15 +251,15 @@ export default function MessagesPage() {
 function Delivery({ step }: { step: number }) {
   const notified = step >= 3
   const segs = [
-    { n: 31, label: "التطبيق عبر Wi-Fi · ٣١ خطًا", cls: "bg-primary" },
-    { n: 6, label: "البريد · ٦ خطوط", cls: "bg-primary/60" },
-    { n: 8, label: step >= 5 ? "رسالة نصية عند العودة · ٨ خطوط" : "بانتظار عودة الخدمة · ٨ خطوط", cls: step >= 5 ? "bg-info" : "bg-muted-foreground/25" },
+    { n: 31, label: "التطبيق عبر Wi-Fi · 31 خطًا", cls: "bg-primary" },
+    { n: 6, label: "البريد · 6 خطوط", cls: "bg-primary/60" },
+    { n: 8, label: step >= 5 ? "رسالة نصية عند العودة · 8 خطوط" : "بانتظار عودة الخدمة · 8 خطوط", cls: step >= 5 ? "bg-info" : "bg-muted-foreground/25" },
   ]
   return (
     <Section
       title={`وصول الإبلاغ الأول · عطل ${INCIDENT.place}`}
       description={
-        notified ? "٣٧ من ٤٥ خطًا وصلهم الإبلاغ والخدمة منقطعة" : "لم يُرسل الإبلاغ الأول بعد. يُرسل بعد تأكيد العطل من مصدرين."
+        notified ? "37 من 45 خطًا وصلهم الإبلاغ والخدمة منقطعة" : "لم يُرسل الإبلاغ الأول بعد. يُرسل بعد تأكيد العطل من مصدرين."
       }
       action={
         <Button asChild variant="ghost" size="sm">
@@ -290,16 +290,16 @@ function Delivery({ step }: { step: number }) {
           {step >= 5 ? (
             <>
               <Pill tone="success" dot>
-                أُرسلت ١:٠٠ م
+                أُرسلت 1:00 م
               </Pill>
-              <span className="text-muted-foreground">وصلت ٤٥ من ٤٥، منها ٨ خطوط بلغها الإبلاغ الأول متأخرًا برسالة نصية.</span>
+              <span className="text-muted-foreground">وصلت 45 من 45، منها 8 خطوط بلغها الإبلاغ الأول متأخرًا برسالة نصية.</span>
             </>
           ) : (
             <>
               <Pill tone="warning" dot>
                 مجدولة
               </Pill>
-              <span className="text-muted-foreground">تُرسل تلقائيًا لكل الخطوط الـ٤٥ لحظة عودة الخدمة، مع الاستحقاق ورابط الشهادة.</span>
+              <span className="text-muted-foreground">تُرسل تلقائيًا لكل الخطوط الـ45 لحظة عودة الخدمة، مع الاستحقاق ورابط الشهادة.</span>
             </>
           )}
         </p>

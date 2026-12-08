@@ -37,7 +37,7 @@ const PAGE = 10
 type Filter = "all" | "postpaid" | "prepaid" | "repeat"
 
 /** Minutes since the 9:00 detection at each story step (live moments only). */
-const ELAPSED: Record<number, string> = { 2: "٢ د", 3: "٥ د", 4: "٢ س ٥ د" }
+const ELAPSED: Record<number, string> = { 2: "2 د", 3: "5 د", 4: "2 س 5 د" }
 
 const CHANNEL_ICON: Record<Channel, typeof Mail> = { app: Smartphone, email: Mail, sms: MessageSquare }
 
@@ -82,7 +82,7 @@ export default function LinesPage() {
           l.plan,
           l.tower,
           CHANNEL_LABEL[l.channel],
-          step >= 5 ? (l.kind === "postpaid" ? "٤ ساعات غير محتسبة" : "تمديد ٤ ساعات") : "جارٍ",
+          step >= 5 ? (l.kind === "postpaid" ? "4 ساعات غير محتسبة" : "تمديد 4 ساعات") : "جارٍ",
           settled ? (l.kind === "postpaid" ? "فاتورة ديسمبر" : l.until ?? "") : "",
           l.repeats,
           step >= 7 ? l.cert : "",
@@ -125,13 +125,13 @@ export default function LinesPage() {
             icon: ReceiptText,
             label: "مفوتر",
             value: fmt(step >= 2 ? INCIDENT.postpaid : 0),
-            footer: settled ? "١١٢ ساعة لم تُحتسب" : "تُحتسب المدة عند عودة الخدمة",
+            footer: settled ? "112 ساعة لم تُحتسب" : "تُحتسب المدة عند عودة الخدمة",
           },
           {
             icon: Wallet,
             label: "مسبق الدفع",
             value: fmt(step >= 2 ? INCIDENT.prepaid : 0),
-            footer: settled ? "٦٨ ساعة تمديد صلاحية" : "الصلاحية مجمّدة أثناء العطل",
+            footer: settled ? "68 ساعة تمديد صلاحية" : "الصلاحية مجمّدة أثناء العطل",
           },
           {
             icon: Scale,
@@ -139,7 +139,7 @@ export default function LinesPage() {
             value: `${fmt(settled ? INCIDENT.lines : 0)} من ${fmt(INCIDENT.lines)}`,
             footer: settled ? "تلقائيًا، دون شكوى" : "تُقيَّد تلقائيًا عند عودة الخدمة",
           },
-          { icon: Repeat2, label: "تكرر عليها الانقطاع", value: fmt(step >= 2 ? repeatCount : 0), footer: "خلال ٣٠ يومًا" },
+          { icon: Repeat2, label: "تكرر عليها الانقطاع", value: fmt(step >= 2 ? repeatCount : 0), footer: "خلال 30 يومًا" },
         ]}
       />
 
@@ -184,7 +184,7 @@ export default function LinesPage() {
               <Input
                 value={q}
                 onChange={(e) => reset(setQ)(e.target.value.replace(/\D/g, "").slice(0, 4))}
-                placeholder="ابحث بآخر ٤ أرقام"
+                placeholder="ابحث بآخر 4 أرقام"
                 inputMode="numeric"
                 className="h-10 rounded-lg bg-card ps-9"
                 aria-label="ابحث بآخر أربعة أرقام"
@@ -303,14 +303,14 @@ function LineRow({ line: l, step }: { line: Line; step: number }) {
               {CHANNEL_LABEL[l.channel]}
             </span>
             <span className="text-xs text-muted-foreground">
-              {l.channel !== "sms" ? "٩:٠٥ ص" : step >= 5 ? "١:٠٠ م" : "بانتظار العودة"}
+              {l.channel !== "sms" ? "9:05 ص" : step >= 5 ? "1:00 م" : "بانتظار العودة"}
             </span>
           </div>
         )}
       </TableCell>
       <TableCell className={cell}>
         {step >= 5 ? (
-          <span className="font-semibold">{postpaid ? "٤ ساعات غير محتسبة" : "تمديد ٤ ساعات"}</span>
+          <span className="font-semibold">{postpaid ? "4 ساعات غير محتسبة" : "تمديد 4 ساعات"}</span>
         ) : postpaid ? (
           <span className="text-muted-foreground">الانقطاع جارٍ · {ELAPSED[step]}</span>
         ) : (
@@ -335,11 +335,11 @@ function LineRow({ line: l, step }: { line: Line; step: number }) {
           <span className="text-muted-foreground">مرة واحدة</span>
         ) : l.repeats === 2 ? (
           <Pill tone="warning" icon={Repeat2}>
-            انقطاعان · ٣٠ يومًا
+            انقطاعان · 30 يومًا
           </Pill>
         ) : (
           <Pill tone="destructive" icon={Repeat2}>
-            ٣ انقطاعات · ٣٠ يومًا
+            3 انقطاعات · 30 يومًا
           </Pill>
         )}
       </TableCell>

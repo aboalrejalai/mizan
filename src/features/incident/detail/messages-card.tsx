@@ -29,32 +29,32 @@ function messages(step: number): Msg[] {
   return [
     {
       title: "الإبلاغ الأول",
-      body: "«نعلم بوجود عطل في حيّك. السبب: قطع كيبل. الإصلاح المتوقع بين ١٢:٠٠ و١:٠٠ ظهرًا…»",
-      time: "٩:٠٥ ص",
+      body: "«نعلم بوجود عطل في حيّك. السبب: قطع كيبل. الإصلاح المتوقع بين 12:00 و1:00 ظهرًا…»",
+      time: "9:05 ص",
       channels: ["app", "mail"],
-      recipients: "٤٥",
-      reached: step >= 3 ? { count: "٣٧", split: "٣١ تطبيق · ٦ بريد" } : undefined,
-      status: step >= 3 ? { sent: true, label: "وصلت ٨٢٪" } : { sent: false, label: "مجدولة" },
+      recipients: "45",
+      reached: step >= 3 ? { count: "37", split: "31 تطبيق · 6 بريد" } : undefined,
+      status: step >= 3 ? { sent: true, label: "وصلت 82%" } : { sent: false, label: "مجدولة" },
     },
     {
       title: "التحديث",
       body: "«الإصلاح جارٍ والموعد المتوقع لم يتغير. التحديث القادم عند عودة الخدمة.»",
-      time: "١١:٠٠ ص",
+      time: "11:00 ص",
       channels: ["app", "mail"],
-      recipients: "٤٥",
-      reached: step >= 4 ? { count: "٣٧", split: "٣١ تطبيق · ٦ بريد" } : undefined,
+      recipients: "45",
+      reached: step >= 4 ? { count: "37", split: "31 تطبيق · 6 بريد" } : undefined,
       status: step >= 4 ? { sent: true, label: "في موعدها" } : { sent: false, label: "مجدولة" },
     },
     {
       title: "رسالة العودة",
       body: back
-        ? "«عادت الخدمة. لم نحتسب عليك ٤ ساعات، ومددنا صلاحية باقتك. شهادة الانقطاع: [رابط]»"
+        ? "«عادت الخدمة. لم نحتسب عليك 4 ساعات، ومددنا صلاحية باقتك. شهادة الانقطاع: [رابط]»"
         : "«عادت الخدمة. لم نحتسب عليك مدة الانقطاع، ومددنا صلاحية باقتك. شهادة الانقطاع: [رابط]»",
-      time: back ? "١:٠٠ م" : "عند العودة",
+      time: back ? "1:00 م" : "عند العودة",
       channels: ["sms", "app"],
-      recipients: "٤٥",
-      reached: back ? { count: "٤٥", split: "٤٥ SMS · ٣٣ تطبيق" } : undefined,
-      status: back ? { sent: true, label: "وصلت ١٠٠٪" } : { sent: false, label: "مجدولة" },
+      recipients: "45",
+      reached: back ? { count: "45", split: "45 SMS · 33 تطبيق" } : undefined,
+      status: back ? { sent: true, label: "وصلت 100%" } : { sent: false, label: "مجدولة" },
     },
   ]
 }

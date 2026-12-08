@@ -29,7 +29,7 @@ import { AUDIT, AUDIT_TABS, AUDIT_TODAY_TOTAL, RANKING, REPORT, type AuditCatego
 import { auditCsv, downloadReport, type ReportFormat } from "@/features/ops/report"
 import { Ltr, Pager, Pill, Section, download } from "@/features/ops/shared"
 
-const PERIODS = ["١–٧ ديسمبر ٢٠٢٦", "نوفمبر ٢٠٢٦", "آخر ٣٠ يومًا"]
+const PERIODS = ["1–7 ديسمبر 2026", "نوفمبر 2026", "آخر 30 يومًا"]
 
 const TILE: Record<Tone, string> = {
   info: "bg-info/10 text-info",
@@ -69,7 +69,7 @@ export default function CompliancePage() {
           description="كل عطل مع خطوطه ورسائله واستحقاقاته، قابل للتقديم كما هو"
           action={
             <Pill tone="success" icon={Check}>
-              الأدلة مكتملة ١٠٠٪
+              الأدلة مكتملة 100%
             </Pill>
           }
           contentClassName="flex flex-col gap-4"
@@ -147,7 +147,7 @@ export default function CompliancePage() {
             </Button>
           </div>
           <p className="text-xs text-muted-foreground">
-            ٣ أعطال نشطة تدخل التقرير عند إغلاقها. آخر تصدير: ١ ديسمبر، نوف الشمري.
+            3 أعطال نشطة تدخل التقرير عند إغلاقها. آخر تصدير: 1 ديسمبر، نوف الشمري.
           </p>
         </Section>
 
@@ -195,13 +195,13 @@ function Ranking() {
         ))}
       </ol>
       <p className="text-xs leading-relaxed text-muted-foreground">
-        شكاوى مصعّدة لكل ١٠٠ ألف اشتراك. القيم توضيحية داخل النطاق الذي تنشره الهيئة (٢ إلى ٢٣١، وأغلب المشغّلين بين ٢ و٣٣).
+        شكاوى مصعّدة لكل 100 ألف اشتراك. القيم توضيحية داخل النطاق الذي تنشره الهيئة (2 إلى 231، وأغلب المشغّلين بين 2 و33).
         الشريط الأخير مقطوع لأنه خارج المقياس.
       </p>
       <div className="flex items-center gap-2 rounded-lg border px-3 py-3 text-sm">
         <TrendingDown className="size-4 text-success" />
         <span className="flex-1">
-          قبل تشغيل ميزان: <b>٢١</b> · الآن: <b>٩</b>
+          قبل تشغيل ميزان: <b>21</b> · الآن: <b>9</b>
         </span>
         <Pill tone="muted" className="bg-card text-foreground">
           مثال توضيحي
@@ -271,7 +271,7 @@ function AuditLog({ step }: { step: number }) {
           <SelectContent>
             <SelectItem value="today">اليوم</SelectItem>
             <SelectItem value="yesterday">أمس</SelectItem>
-            <SelectItem value="week">آخر ٧ أيام</SelectItem>
+            <SelectItem value="week">آخر 7 أيام</SelectItem>
           </SelectContent>
         </Select>
         <Button
@@ -346,7 +346,7 @@ function AuditLog({ step }: { step: number }) {
         </TableBody>
       </Table>
       <Pager
-        summary={rows.length ? `عرض ١–${fmt(rows.length)} من ${fmt(total)} حدثًا اليوم` : "لا نتائج"}
+        summary={rows.length ? `عرض 1–${fmt(rows.length)} من ${fmt(total)} حدثًا اليوم` : "لا نتائج"}
         page={1}
         pages={Math.max(1, Math.ceil(total / 11))}
         loaded={1}

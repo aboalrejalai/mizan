@@ -99,12 +99,12 @@ export default function CertificatesPage() {
 
       <StatStrip
         items={[
-          { icon: FileBadge, label: "شهادات صادرة", value: fmt(total30), footer: "آخر ٣٠ يومًا" },
+          { icon: FileBadge, label: "شهادات صادرة", value: fmt(total30), footer: "آخر 30 يومًا" },
           {
             icon: CalendarDays,
             label: "صدرت اليوم",
             value: fmt(todayTotal),
-            footer: issued ? "٤٥ الياسمين · ٣٨ الدمام" : "٣٨ الدمام · الياسمين عند عودة الخدمة",
+            footer: issued ? "45 الياسمين · 38 الدمام" : "38 الدمام · الياسمين عند عودة الخدمة",
           },
           { icon: ScanLine, label: "عمليات تحقق", value: fmt(issued ? 318 : 317), footer: "مسح لرمز QR" },
           { icon: ShieldAlert, label: "محاولات غير صالحة", value: fmt(2), footer: "رمز لا يطابق أي شهادة" },
@@ -133,7 +133,7 @@ export default function CertificatesPage() {
               <Input
                 value={q}
                 onChange={(e) => reset(setQ)(e.target.value)}
-                placeholder="رقم الشهادة أو آخر ٤ أرقام"
+                placeholder="رقم الشهادة أو آخر 4 أرقام"
                 className="h-10 rounded-lg bg-card ps-9"
                 aria-label="رقم الشهادة أو آخر أربعة أرقام"
               />
@@ -253,7 +253,7 @@ export default function CertificatesPage() {
                   {selected.checks === 0
                     ? "لم يُتحقق منها بعد"
                     : selected.checks === 1
-                      ? `تحقق واحد · ${selected.id === YASMIN[0].id ? "اليوم ١:٠٤ م" : selected.issued}`
+                      ? `تحقق واحد · ${selected.id === YASMIN[0].id ? "اليوم 1:04 م" : selected.issued}`
                       : `${fmt(selected.checks)} عمليات تحقق`}
                 </span>
               </div>

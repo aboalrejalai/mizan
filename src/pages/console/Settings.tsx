@@ -158,7 +158,7 @@ function OperatorCard() {
           <Label className="font-semibold">الأرقام في اللوحة</Label>
           <ToggleGroup type="single" variant="outline" spacing={0} value={digits} onValueChange={(v) => v && setDigits(v)}>
             <ToggleGroupItem value="arabic" className={SEG}>
-              عربية ١٢٣
+              عربية 123
             </ToggleGroupItem>
             <ToggleGroupItem value="latin" className={SEG}>
               لاتينية 123
@@ -172,7 +172,7 @@ function OperatorCard() {
 
 function SourcesCard() {
   const { step } = useStory()
-  const lastEvent = step >= 5 ? "١:٠٠ م" : step >= 1 ? "٩:٠٠ ص" : "٨:٢٠ ص"
+  const lastEvent = step >= 5 ? "1:00 م" : step >= 1 ? "9:00 ص" : "8:20 ص"
   const sources = [
     { icon: Activity, title: "نظام مراقبة الشبكة", hint: `مصدر أحداث الأعطال · آخر حدث ${lastEvent}`, state: "متصل · محاكاة", on: true },
     { icon: ReceiptText, title: "نظام الفوترة", hint: "قيود عدم الاحتساب وتمديد الصلاحية", state: "متصل · محاكاة", on: true },
@@ -280,9 +280,9 @@ function PrivacyCard() {
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="3y">٣ سنوات</SelectItem>
-            <SelectItem value="5y">٥ سنوات</SelectItem>
-            <SelectItem value="10y">١٠ سنوات</SelectItem>
+            <SelectItem value="3y">3 سنوات</SelectItem>
+            <SelectItem value="5y">5 سنوات</SelectItem>
+            <SelectItem value="10y">10 سنوات</SelectItem>
           </SelectContent>
         </Select>
       </SettingRow>

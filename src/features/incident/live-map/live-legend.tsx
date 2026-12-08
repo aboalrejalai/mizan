@@ -9,7 +9,7 @@ export function LiveLegend({ clock, restored }: { clock: string; restored: boole
         <span aria-hidden className="size-2 rounded-full bg-primary" />
         مباشر · {clock}
       </span>
-      <span className="text-muted-foreground">{restored ? "٤٢ برجًا: ٤٢ يعمل" : "٤٢ برجًا: ٣٩ يعمل، ٣ متوقفة"}</span>
+      <span className="text-muted-foreground">{restored ? "42 برجًا: 42 يعمل" : "42 برجًا: 39 يعمل، 3 متوقفة"}</span>
       <MapLegend
         className="gap-x-3"
         items={[

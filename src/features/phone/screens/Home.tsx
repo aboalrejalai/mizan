@@ -21,7 +21,7 @@ export function HomeScreen({ customer }: { customer: PhoneCustomer }) {
           </AlertLink>
         ) : phase === "restored" ? (
           <AlertLink to="/app/restored" tone="success" icon={<CircleCheck aria-hidden />}>
-            {customer.prepaid ? "عادت الخدمة · مددنا صلاحية باقتك ٤ ساعات" : "عادت الخدمة · لم نحتسب عليك ٤ ساعات"}
+            {customer.prepaid ? "عادت الخدمة · مددنا صلاحية باقتك 4 ساعات" : "عادت الخدمة · لم نحتسب عليك 4 ساعات"}
           </AlertLink>
         ) : (
           <AlertLink to="/app/service" tone="success" icon={<Wifi aria-hidden />}>
@@ -48,12 +48,12 @@ function PrepaidCards() {
           {frozen ? (
             <Chip tone="info">
               <Snowflake aria-hidden />
-              مجمّدة منذ ٩:٠٠ ص
+              مجمّدة منذ 9:00 ص
             </Chip>
           ) : phase === "restored" ? (
             <Chip tone="success">
               <CircleCheck aria-hidden />
-              مُدّدت ٤ ساعات
+              مُدّدت 4 ساعات
             </Chip>
           ) : null}
         </div>
@@ -82,9 +82,9 @@ function PrepaidCards() {
           <span className="w-[46%] bg-(--sa-300)" />
         </div>
         <div className="mt-1.5 flex justify-between text-xs leading-4 text-muted-foreground">
-          <span>بدأت ٢٢ نوفمبر</span>
+          <span>بدأت 22 نوفمبر</span>
           {frozen ? <span className="font-semibold text-info">مجمّدة الآن</span> : <span className="font-semibold text-primary">الآن</span>}
-          <span>{phase === "restored" ? "تنتهي ٢٢ ديسمبر · ٦:٣٠ م" : "تنتهي ٢٢ ديسمبر"}</span>
+          <span>{phase === "restored" ? "تنتهي 22 ديسمبر · 6:30 م" : "تنتهي 22 ديسمبر"}</span>
         </div>
       </PhoneCard>
 
@@ -115,7 +115,7 @@ function PrepaidCards() {
                 </>
               ) : (
                 <>
-                  أضفنا <b className="font-semibold text-foreground">٤ ساعات</b> إلى آخر باقتك، دون طلب منك.
+                  أضفنا <b className="font-semibold text-foreground">4 ساعات</b> إلى آخر باقتك، دون طلب منك.
                 </>
               )}
             </span>
@@ -125,14 +125,14 @@ function PrepaidCards() {
 
       <PhoneCard className="p-4">
         <div className="flex items-center justify-between">
-          <span className="text-[15px] font-semibold">باقة ٣٠ يومًا · ٢٠ جيجا</span>
+          <span className="text-[15px] font-semibold">باقة 30 يومًا · 20 جيجا</span>
           <span className="text-[13px] text-muted-foreground">
             <Ltr>050 ••• 2208</Ltr>
           </span>
         </div>
         <ul className="mt-2">
-          <ListRow tone="muted" icon={<Database aria-hidden />} title="البيانات" sub="بقي ١٢٫٤ من ٢٠ جيجا" trailing={<Usage value={62} />} />
-          <ListRow tone="muted" icon={<Phone aria-hidden />} title="الدقائق" sub="بقي ٣٤٠ من ٥٠٠ دقيقة" trailing={<Usage value={68} />} last />
+          <ListRow tone="muted" icon={<Database aria-hidden />} title="البيانات" sub="بقي 12.4 من 20 جيجا" trailing={<Usage value={62} />} />
+          <ListRow tone="muted" icon={<Phone aria-hidden />} title="الدقائق" sub="بقي 340 من 500 دقيقة" trailing={<Usage value={68} />} last />
         </ul>
       </PhoneCard>
     </>
@@ -142,7 +142,7 @@ function PrepaidCards() {
 function Usage({ value }: { value: number }) {
   return (
     <span className="w-[84px]">
-      <Progress value={value} aria-label={`${fmt(value)}٪`} className="h-1.5" />
+      <Progress value={value} aria-label={`${fmt(value)}%`} className="h-1.5" />
     </span>
   )
 }
@@ -158,7 +158,7 @@ function PostpaidCards({ customer }: { customer: PhoneCustomer }) {
         <Link to="/app/bill" className="block active:opacity-80">
           <div className="flex items-center justify-between gap-2">
             <span className="text-[13px] leading-[18px] text-muted-foreground">فاتورة ديسمبر</span>
-            <span className="text-[13px] text-muted-foreground">تستحق ١ يناير</span>
+            <span className="text-[13px] text-muted-foreground">تستحق 1 يناير</span>
           </div>
           <div className="mt-1 flex items-baseline gap-1.5 tabular-nums">
             <span className="text-[40px] leading-[48px] font-bold">{fmt(b.total, 2)}</span>
@@ -166,7 +166,7 @@ function PostpaidCards({ customer }: { customer: PhoneCustomer }) {
           </div>
           <p className="mt-0.5 text-sm leading-[21px] text-label">
             {phase === "restored"
-              ? "شملت خصم ٠٫٨٣ ر.س عن ٤ ساعات انقطاع، دون طلب منك."
+              ? "شملت خصم 0.83 ر.س عن 4 ساعات انقطاع، دون طلب منك."
               : phase === "live"
                 ? "لا نحتسب عليك مدة الانقطاع: تُخصم تلقائيًا عند عودة الخدمة."
                 : "اشتراك شهري ثابت، شامل ضريبة القيمة المضافة."}
@@ -182,8 +182,8 @@ function PostpaidCards({ customer }: { customer: PhoneCustomer }) {
           </span>
         </div>
         <ul className="mt-2">
-          <ListRow tone="muted" icon={<Database aria-hidden />} title="البيانات" sub="بلا حدود · استهلكت ٢١٨ جيجا" />
-          <ListRow tone="muted" icon={<Phone aria-hidden />} title="الدقائق" sub="بقي ٧٢٠ من ١٠٠٠ دقيقة" trailing={<Usage value={72} />} />
+          <ListRow tone="muted" icon={<Database aria-hidden />} title="البيانات" sub="بلا حدود · استهلكت 218 جيجا" />
+          <ListRow tone="muted" icon={<Phone aria-hidden />} title="الدقائق" sub="بقي 720 من 1000 دقيقة" trailing={<Usage value={72} />} />
           <ListRow tone="muted" icon={<ReceiptText aria-hidden />} title="الفواتير" sub="عرض فاتورة ديسمبر وتفاصيلها" to="/app/bill" last />
         </ul>
       </PhoneCard>

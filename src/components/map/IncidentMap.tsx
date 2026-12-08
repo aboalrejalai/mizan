@@ -27,7 +27,7 @@ const TOWER_LINES: Record<string, { code: string; lines: number }> = {
   t3: { code: "YSM-021", lines: 12 },
 }
 
-const AR = new Intl.NumberFormat("ar-SA")
+const AR = new Intl.NumberFormat("ar-SA-u-nu-latn")
 
 export function IncidentMap({
   view = "detail-live",
@@ -163,7 +163,7 @@ export function IncidentMap({
             return (
               <div className="absolute top-0" style={place(pt, "bottom")}>
                 <PillPin tone="border-primary text-primary" icon={<Wrench className="size-3.5" aria-hidden />}>
-                  لُحم الكيبل · ١٢:٥٢ م
+                  لُحم الكيبل · 12:52 م
                 </PillPin>
               </div>
             )
@@ -174,7 +174,7 @@ export function IncidentMap({
             return (
               <div className="absolute top-0" style={place(pt, "bottom")}>
                 <PillPin solid icon={<Scissors className="size-3.5" aria-hidden />}>
-                  قطع الكيبل{pins === "full" ? " · ٩:٠٠ ص" : ""}
+                  قطع الكيبل{pins === "full" ? " · 9:00 ص" : ""}
                 </PillPin>
               </div>
             )
@@ -185,7 +185,7 @@ export function IncidentMap({
             return (
               <div className="absolute top-0" style={place(pt, "bottom")}>
                 <PillPin tone="border-warning text-warning" icon={<Cable className="size-3.5" aria-hidden />}>
-                  صيانة مجدولة · ١:٠٠ ص
+                  صيانة مجدولة · 1:00 ص
                 </PillPin>
               </div>
             )

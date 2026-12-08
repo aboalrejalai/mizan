@@ -99,9 +99,9 @@ export function CertificateScreen({ customer }: { customer: PhoneCustomer }) {
               <InfoRow label="رقم الشهادة" value={<Ltr>{id}</Ltr>} />
               <InfoRow label="الخط" value={<Ltr>{customer.line}</Ltr>} />
               <InfoRow label="المنطقة" value={`${INCIDENT.place}، ${INCIDENT.city}`} />
-              <InfoRow label="من" value="الاثنين ٧ ديسمبر ٢٠٢٦ · ٩:٠٠ ص" />
-              <InfoRow label="إلى" value="الاثنين ٧ ديسمبر ٢٠٢٦ · ١:٠٠ م" />
-              <InfoRow label="المدة" value="٤ ساعات" last />
+              <InfoRow label="من" value="الاثنين 7 ديسمبر 2026 · 9:00 ص" />
+              <InfoRow label="إلى" value="الاثنين 7 ديسمبر 2026 · 1:00 م" />
+              <InfoRow label="المدة" value="4 ساعات" last />
             </div>
             <p className="border-t border-muted bg-muted/50 px-4 pt-2.5 pb-3.5 text-xs leading-[18px] text-muted-foreground">
               تثبت انقطاع الخدمة عن الخط، ولا تثبت ما كان يفعله صاحبه. رقم الحالة <Ltr>{INCIDENT.ref}</Ltr>.
@@ -161,7 +161,7 @@ export function CertificatesScreen({ customer }: { customer: PhoneCustomer }) {
                 title={`قطع كيبل · ${INCIDENT.place}`}
                 sub={
                   <>
-                    <Ltr>{customer.certId}</Ltr> · ٧ ديسمبر · ٤ ساعات
+                    <Ltr>{customer.certId}</Ltr> · 7 ديسمبر · 4 ساعات
                   </>
                 }
                 to="/app/certificate"

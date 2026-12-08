@@ -33,15 +33,15 @@ export function SmsScreen() {
       <main className="flex flex-1 flex-col gap-2 px-3.5 pt-3.5 pb-2">
         {sent ? (
           <>
-            <span className="self-center text-xs leading-4 text-muted-foreground">رسالة نصية · اليوم ١:٠٠ م</span>
+            <span className="self-center text-xs leading-4 text-muted-foreground">رسالة نصية · اليوم 1:00 م</span>
             <Bubble>
-              انقطعت الخدمة في حيّك اليوم من ٩:٠٠ ص إلى ١:٠٠ م بسبب قطع كيبل، وتعذّر إبلاغك وقتها لأن خطك كان بلا شبكة.
+              انقطعت الخدمة في حيّك اليوم من 9:00 ص إلى 1:00 م بسبب قطع كيبل، وتعذّر إبلاغك وقتها لأن خطك كان بلا شبكة.
             </Bubble>
             <Bubble>
-              عادت الخدمة. لم نحتسب عليك ٤ ساعات، ومددنا صلاحية باقتك. شهادة الانقطاع:{" "}
+              عادت الخدمة. لم نحتسب عليك 4 ساعات، ومددنا صلاحية باقتك. شهادة الانقطاع:{" "}
               <Ltr className="text-info underline">op.example/c/4172</Ltr>
             </Bubble>
-            <span className="self-start px-2 text-xs leading-4 text-muted-foreground">١:٠٠ م</span>
+            <span className="self-start px-2 text-xs leading-4 text-muted-foreground">1:00 م</span>
           </>
         ) : (
           <span className="mt-6 self-center text-center text-[13px] leading-5 text-muted-foreground">

@@ -17,7 +17,7 @@ export function BillingCard({ step }: { step: number }) {
       icon: ReceiptText,
       title: "مفوتر",
       count: INCIDENT.postpaid,
-      desc: f.settled ? "لم تُحتسب ٤ ساعات لكل خط في فاتورة ديسمبر." : "لا تُحتسب مدة الانقطاع في الفاتورة.",
+      desc: f.settled ? "لم تُحتسب 4 ساعات لكل خط في فاتورة ديسمبر." : "لا تُحتسب مدة الانقطاع في الفاتورة.",
       tag: f.settled
         ? { tone: "success", icon: Check, label: `قُيّدت ${fmt(INCIDENT.postpaid * INCIDENT.durationHours)} ساعة` }
         : { tone: "outline", icon: Clock, label: "يُقيَّد عند العودة" },
@@ -26,10 +26,10 @@ export function BillingCard({ step }: { step: number }) {
       icon: Wallet,
       title: "مسبق الدفع",
       count: INCIDENT.prepaid,
-      desc: f.settled ? "مُدّدت صلاحية كل باقة ٤ ساعات." : "يتوقف عدّاد الصلاحية ثم تُمدَّد بمدة الانقطاع.",
+      desc: f.settled ? "مُدّدت صلاحية كل باقة 4 ساعات." : "يتوقف عدّاد الصلاحية ثم تُمدَّد بمدة الانقطاع.",
       tag: f.settled
         ? { tone: "success", icon: Check, label: `مُدّدت ${fmt(INCIDENT.prepaid * INCIDENT.durationHours)} ساعة` }
-        : { tone: "info", icon: Snowflake, label: "مجمّدة منذ ٩:٠٠ ص" },
+        : { tone: "info", icon: Snowflake, label: "مجمّدة منذ 9:00 ص" },
     },
   ]
   return (
@@ -52,8 +52,8 @@ export function BillingCard({ step }: { step: number }) {
           <span className="h-full flex-1 bg-chart-2" />
         </div>
         <div className="mt-1.5 flex justify-between text-xs text-muted-foreground">
-          <span>مفوتر {fmt(postPct)}٪</span>
-          <span>مسبق الدفع {fmt(100 - postPct)}٪</span>
+          <span>مفوتر {fmt(postPct)}%</span>
+          <span>مسبق الدفع {fmt(100 - postPct)}%</span>
         </div>
       </div>
       {kinds.map((k) => (
@@ -77,7 +77,7 @@ export function BillingCard({ step }: { step: number }) {
       ))}
       <Link to="/console/lines" className="flex items-center gap-2 rounded-lg px-1 py-1.5 text-sm text-muted-foreground hover:bg-muted hover:text-foreground">
         <Repeat className="size-4 text-destructive" aria-hidden />
-        <span className="flex-1">٣ خطوط منها سبق أن انقطعت خلال ٣٠ يومًا</span>
+        <span className="flex-1">3 خطوط منها سبق أن انقطعت خلال 30 يومًا</span>
         <ChevronLeft className="size-4" aria-hidden />
       </Link>
     </SectionCard>

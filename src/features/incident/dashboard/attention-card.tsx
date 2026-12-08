@@ -35,8 +35,8 @@ const ITEMS: Item[] = [
   {
     icon: CalendarClock,
     tone: "bg-primary/10 text-primary",
-    title: "صيانة مجدولة الليلة ١:٠٠ ص",
-    body: `${fmt(86)} خطًا في حي الندى يُبلَّغون مسبقًا الساعة ٦:٠٠ م.`,
+    title: "صيانة مجدولة الليلة 1:00 ص",
+    body: `${fmt(86)} خطًا في حي الندى يُبلَّغون مسبقًا الساعة 6:00 م.`,
     link: "الخريطة",
     to: "/console/map",
   },

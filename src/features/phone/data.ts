@@ -21,9 +21,9 @@ export type PhoneCustomer = {
 const base = Object.fromEntries(CUSTOMERS.map((c) => [c.id, c])) as Record<PhoneCustomerId, (typeof CUSTOMERS)[number]>
 
 export const PHONE_CUSTOMERS: Record<PhoneCustomerId, PhoneCustomer> = {
-  noura: { id: "noura", name: base.noura.name, label: base.noura.label, prepaid: false, line: "055 ••• 4471", plan: "مفوتر ١٥٠", certId: CERT.id },
-  sultan: { id: "sultan", name: base.sultan.name, label: base.sultan.label, prepaid: true, line: "050 ••• 2208", plan: "باقة ٣٠ يومًا · ٢٠ جيجا", certId: "MZC-2026-004163" },
-  reem: { id: "reem", name: base.reem.name, label: "مفوتر", prepaid: false, line: "053 ••• 1230", plan: "مفوتر ١٥٠", certId: "MZC-2026-004158" },
+  noura: { id: "noura", name: base.noura.name, label: base.noura.label, prepaid: false, line: "055 ••• 4471", plan: "مفوتر 150", certId: CERT.id },
+  sultan: { id: "sultan", name: base.sultan.name, label: base.sultan.label, prepaid: true, line: "050 ••• 2208", plan: "باقة 30 يومًا · 20 جيجا", certId: "MZC-2026-004163" },
+  reem: { id: "reem", name: base.reem.name, label: "مفوتر", prepaid: false, line: "053 ••• 1230", plan: "مفوتر 150", certId: "MZC-2026-004158" },
 }
 
 const STORE = "mizan.phone.customer"
@@ -56,8 +56,8 @@ export function elapsed(step: number, accusative = false): string {
   return accusative ? `ساعتين و${fmt(5)} دقائق` : `ساعتان و${fmt(5)} دقائق`
 }
 
-export const ETA = INCIDENT.eta // ١٢:٠٠–١:٠٠ م
-export const ETA_LONG = "١٢:٠٠–١:٠٠ ظهرًا"
+export const ETA = INCIDENT.eta // 12:00–1:00 م
+export const ETA_LONG = "12:00–1:00 ظهرًا"
 
 /** Bill figures. Before the restore the outage credit is not on the bill yet. */
 export function billFigures(credited: boolean) {
@@ -74,30 +74,30 @@ export function notesFor(c: PhoneCustomer): PhoneNote[] {
   return [
     {
       step: 3,
-      time: "٩:٠٥ ص",
+      time: "9:05 ص",
       title: "عطل في حيّك",
-      body: "نعلم بوجود عطل في حيّك. السبب: قطع كيبل. الإصلاح المتوقع بين ١٢:٠٠ و١:٠٠ ظهرًا. التحديث القادم ١١:٠٠.",
+      body: "نعلم بوجود عطل في حيّك. السبب: قطع كيبل. الإصلاح المتوقع بين 12:00 و1:00 ظهرًا. التحديث القادم 11:00.",
       to: c.prepaid ? "/app" : "/app/service",
     },
     {
       step: 4,
-      time: "١١:٠٠ ص",
+      time: "11:00 ص",
       title: "تحديث: الإصلاح جارٍ",
-      body: "فريقنا في الموقع يلحم الكيبل الآن. الموعد المتوقع لم يتغير: ١٢:٠٠–١:٠٠ ظهرًا. التحديث القادم ١٢:٠٠.",
+      body: "فريقنا في الموقع يلحم الكيبل الآن. الموعد المتوقع لم يتغير: 12:00–1:00 ظهرًا. التحديث القادم 12:00.",
       to: "/app/service",
     },
     {
       step: 5,
-      time: "١:٠٠ م",
+      time: "1:00 م",
       title: "عادت الخدمة",
       body: c.prepaid
-        ? "دام الانقطاع ٤ ساعات. مددنا صلاحية باقتك ٤ ساعات، دون طلب منك."
-        : "دام الانقطاع ٤ ساعات. لم نحتسب عليك ٤ ساعات في فاتورة ديسمبر، دون طلب منك.",
+        ? "دام الانقطاع 4 ساعات. مددنا صلاحية باقتك 4 ساعات، دون طلب منك."
+        : "دام الانقطاع 4 ساعات. لم نحتسب عليك 4 ساعات في فاتورة ديسمبر، دون طلب منك.",
       to: "/app/restored",
     },
     {
       step: 7,
-      time: "١:٢٠ م",
+      time: "1:20 م",
       title: "شهادة الانقطاع جاهزة",
       body: "شهادة موثّقة برمز QR تثبت انقطاع الخدمة عن خطك. يمكنك مشاركتها مع جهة عملك.",
       to: "/app/certificate",

@@ -7,14 +7,14 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
  * Local only: nothing leaves the browser.
  */
 export const STEPS = [
-  { id: 0, key: "before", title: "قبل العطل", time: "٨:٥٥ ص", desc: "الشبكة تعمل بشكل طبيعي." },
-  { id: 1, key: "detect", title: "الرصد", time: "٩:٠٠ ص", desc: "نظام مراقبة الشبكة رصد توقف ثلاثة مواقع خلوية." },
-  { id: 2, key: "lines", title: "تحديد الخطوط", time: "٩:٠٢ ص", desc: "٤٥ خطًا متأثرًا، وفُتحت حالة لكل خط." },
-  { id: 3, key: "notify", title: "الإبلاغ", time: "٩:٠٥ ص", desc: "وصل ٣٧ خطًا عبر التطبيق والبريد. ٨ خطوط تُبلَّغ عند العودة." },
-  { id: 4, key: "update", title: "التحديث", time: "١١:٠٠ ص", desc: "أُرسل في موعده: الإصلاح جارٍ والموعد المتوقع لم يتغير." },
-  { id: 5, key: "restore", title: "عودة الخدمة", time: "١:٠٠ م", desc: "فريق الألياف لحم الكيبل وعادت الأبراج الثلاثة." },
-  { id: 6, key: "settle", title: "أداء الحقوق", time: "١:٠١ م", desc: "عدم احتساب المدة لـ ٢٨ خطًا مفوترًا، وتمديد صلاحية ١٧ باقة." },
-  { id: 7, key: "certs", title: "الشهادات", time: "١:٠٢ م", desc: "٤٥ شهادة انقطاع موثّقة برمز QR." },
+  { id: 0, key: "before", title: "قبل العطل", time: "8:55 ص", desc: "الشبكة تعمل بشكل طبيعي." },
+  { id: 1, key: "detect", title: "الرصد", time: "9:00 ص", desc: "نظام مراقبة الشبكة رصد توقف ثلاثة مواقع خلوية." },
+  { id: 2, key: "lines", title: "تحديد الخطوط", time: "9:02 ص", desc: "45 خطًا متأثرًا، وفُتحت حالة لكل خط." },
+  { id: 3, key: "notify", title: "الإبلاغ", time: "9:05 ص", desc: "وصل 37 خطًا عبر التطبيق والبريد. 8 خطوط تُبلَّغ عند العودة." },
+  { id: 4, key: "update", title: "التحديث", time: "11:00 ص", desc: "أُرسل في موعده: الإصلاح جارٍ والموعد المتوقع لم يتغير." },
+  { id: 5, key: "restore", title: "عودة الخدمة", time: "1:00 م", desc: "فريق الألياف لحم الكيبل وعادت الأبراج الثلاثة." },
+  { id: 6, key: "settle", title: "أداء الحقوق", time: "1:01 م", desc: "عدم احتساب المدة لـ 28 خطًا مفوترًا، وتمديد صلاحية 17 باقة." },
+  { id: 7, key: "certs", title: "الشهادات", time: "1:02 م", desc: "45 شهادة انقطاع موثّقة برمز QR." },
 ] as const
 
 export type StepId = (typeof STEPS)[number]["id"]
@@ -32,14 +32,14 @@ export function phaseOf(step: number): Phase {
 
 /** Clock shown in the header for each step. */
 export const CLOCK: Record<number, string> = {
-  0: "٨:٥٥ ص",
-  1: "٩:٠٠ ص",
-  2: "٩:٠٢ ص",
-  3: "٩:٠٥ ص",
-  4: "١١:٠٥ ص",
-  5: "١:٠٠ م",
-  6: "١:٠٥ م",
-  7: "١:٢٠ م",
+  0: "8:55 ص",
+  1: "9:00 ص",
+  2: "9:02 ص",
+  3: "9:05 ص",
+  4: "11:05 ص",
+  5: "1:00 م",
+  6: "1:05 م",
+  7: "1:20 م",
 }
 
 type Story = {

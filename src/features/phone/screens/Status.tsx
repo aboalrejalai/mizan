@@ -54,17 +54,17 @@ function Attribution() {
 }
 
 const STAGES = [
-  { label: "رُصد العطل", time: "٩:٠٠ ص" },
-  { label: "وصل الفريق", time: "٩:٤٠ ص" },
+  { label: "رُصد العطل", time: "9:00 ص" },
+  { label: "وصل الفريق", time: "9:40 ص" },
   { label: "لحام الكيبل", time: "الآن" },
-  { label: "عودة الخدمة", time: "١٢:٠٠–١:٠٠" },
+  { label: "عودة الخدمة", time: "12:00–1:00" },
 ]
 
 function Outage({ step, restored, customer }: { step: number; restored: boolean; customer: PhoneCustomer }) {
   // Index of the stage in progress: 9:05 → team on its way, 11:05 → welding, restored → all done.
   const current = restored ? 4 : step >= 4 ? 2 : 1
   const stages = STAGES.map((s, i) => {
-    if (restored && i === 3) return { ...s, time: "١:٠٠ م" }
+    if (restored && i === 3) return { ...s, time: "1:00 م" }
     if (restored && i === 2) return { ...s, time: "تم" }
     if (!restored && step < 4 && i === 1) return { ...s, time: "في الطريق" }
     if (!restored && step < 4 && i === 2) return { ...s, time: "" }
@@ -75,7 +75,7 @@ function Outage({ step, restored, customer }: { step: number; restored: boolean;
     <>
       <ScreenTitle
         title={restored ? "عادت الخدمة" : "عطل في حيّك"}
-        sub={restored ? `قطع كيبل ألياف · من ٩:٠٠ ص إلى ${INCIDENT.restoredAt}` : "قطع كيبل ألياف · منذ ٩:٠٠ ص"}
+        sub={restored ? `قطع كيبل ألياف · من 9:00 ص إلى ${INCIDENT.restoredAt}` : "قطع كيبل ألياف · منذ 9:00 ص"}
       />
       <PhoneCard className="p-4">
         <div className="flex items-center justify-between gap-2">
@@ -93,12 +93,12 @@ function Outage({ step, restored, customer }: { step: number; restored: boolean;
           )}
         </div>
         <div className="mt-0.5 flex items-baseline gap-2">
-          <span className="text-[32px] leading-[42px] font-bold tabular-nums">{restored ? "١:٠٠" : "١٢:٠٠ – ١:٠٠"}</span>
+          <span className="text-[32px] leading-[42px] font-bold tabular-nums">{restored ? "1:00" : "12:00 – 1:00"}</span>
           <span className="text-[15px] text-muted-foreground">ظهرًا</span>
         </div>
         <p className="mt-0.5 mb-3.5 text-sm leading-[21px] text-label">
           {restored
-            ? "لحم فريقنا الكيبل وعادت الأبراج الثلاثة. دام الانقطاع ٤ ساعات."
+            ? "لحم فريقنا الكيبل وعادت الأبراج الثلاثة. دام الانقطاع 4 ساعات."
             : step >= 4
               ? "مقاول حفر قطع كيبل التغذية قرب حيّك. فريقنا في الموقع يلحمه الآن."
               : "مقاول حفر قطع كيبل التغذية قرب حيّك. فريقنا في الطريق إلى الموقع."}
@@ -136,14 +136,14 @@ function Outage({ step, restored, customer }: { step: number; restored: boolean;
           <Clock className="size-4 shrink-0 text-muted-foreground" aria-hidden />
           <span>
             {restored ? (
-              <>آخر تحديث ١:٠٠ م · عادت الخدمة في موعدها المتوقع</>
+              <>آخر تحديث 1:00 م · عادت الخدمة في موعدها المتوقع</>
             ) : step >= 4 ? (
               <>
-                آخر تحديث ١١:٠٠ ص · <b className="font-semibold text-foreground">القادم ١٢:٠٠ م</b> حتى لو لم يتغير شيء
+                آخر تحديث 11:00 ص · <b className="font-semibold text-foreground">القادم 12:00 م</b> حتى لو لم يتغير شيء
               </>
             ) : (
               <>
-                آخر تحديث ٩:٠٥ ص · <b className="font-semibold text-foreground">القادم ١١:٠٠ ص</b> حتى لو لم يتغير شيء
+                آخر تحديث 9:05 ص · <b className="font-semibold text-foreground">القادم 11:00 ص</b> حتى لو لم يتغير شيء
               </>
             )}
           </span>
@@ -171,12 +171,12 @@ function Outage({ step, restored, customer }: { step: number; restored: boolean;
 function Rights({ customer, step, restored }: { customer: PhoneCustomer; step: number; restored: boolean }) {
   const body = restored ? (
     customer.prepaid ? (
-      <>مددنا صلاحية باقتك <b className="font-semibold text-foreground">٤ ساعات</b>، دون طلب منك.</>
+      <>مددنا صلاحية باقتك <b className="font-semibold text-foreground">4 ساعات</b>، دون طلب منك.</>
     ) : (
-      <>لم نحتسب عليك <b className="font-semibold text-foreground">٤ ساعات</b>: خصم ٠٫٨٣ ر.س في فاتورة ديسمبر.</>
+      <>لم نحتسب عليك <b className="font-semibold text-foreground">4 ساعات</b>: خصم 0.83 ر.س في فاتورة ديسمبر.</>
     )
   ) : customer.prepaid ? (
-    <>صلاحية باقتك متوقفة منذ ٩:٠٠ ص: <b className="font-semibold text-foreground">{elapsed(step)}</b> حتى الآن تُضاف إليها.</>
+    <>صلاحية باقتك متوقفة منذ 9:00 ص: <b className="font-semibold text-foreground">{elapsed(step)}</b> حتى الآن تُضاف إليها.</>
   ) : (
     <>لا نحتسب عليك مدة الانقطاع: <b className="font-semibold text-foreground">{elapsed(step)}</b> حتى الآن.</>
   )

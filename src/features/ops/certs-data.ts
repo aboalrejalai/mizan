@@ -38,8 +38,8 @@ export const YASMIN: Cert[] = LINES.map((l, i) => ({
   incident: INCIDENT.id,
   incidentRef: INCIDENT.ref,
   place: INCIDENT.place,
-  duration: "٤ ساعات",
-  issued: "اليوم ١:٠٢ م",
+  duration: "4 ساعات",
+  issued: "اليوم 1:02 م",
   checks: CHECKS[l.cert] ?? 0,
   today: true,
   start: `${INCIDENT.date} · ${INCIDENT.start}`,
@@ -47,8 +47,8 @@ export const YASMIN: Cert[] = LINES.map((l, i) => ({
   signature: i === 0 ? "9f2c…a41b" : sig(i),
 }))
 
-const DAMMAM = { incident: "INC-1207-001", incidentRef: "INC-2026-1207-001", place: "حي الشاطئ، الدمام", duration: "١ س ٢٥ د", issued: "اليوم ٦:١٢ ص", today: true, start: "الاثنين ٧ ديسمبر ٢٠٢٦ · ٤:٤٥ ص", end: "الاثنين ٧ ديسمبر ٢٠٢٦ · ٦:١٠ ص" }
-const NARJIS = { incident: "INC-1206-006", incidentRef: "INC-2026-1206-006", place: "حي النرجس، الرياض", duration: "٥ س ٤٠ د", issued: "أمس ٨:٥٢ م", today: false, start: "الأحد ٦ ديسمبر ٢٠٢٦ · ٣:١٠ م", end: "الأحد ٦ ديسمبر ٢٠٢٦ · ٨:٥٠ م" }
+const DAMMAM = { incident: "INC-1207-001", incidentRef: "INC-2026-1207-001", place: "حي الشاطئ، الدمام", duration: "1 س 25 د", issued: "اليوم 6:12 ص", today: true, start: "الاثنين 7 ديسمبر 2026 · 4:45 ص", end: "الاثنين 7 ديسمبر 2026 · 6:10 ص" }
+const NARJIS = { incident: "INC-1206-006", incidentRef: "INC-2026-1206-006", place: "حي النرجس، الرياض", duration: "5 س 40 د", issued: "أمس 8:52 م", today: false, start: "الأحد 6 ديسمبر 2026 · 3:10 م", end: "الأحد 6 ديسمبر 2026 · 8:50 م" }
 
 export const OLDER: Cert[] = [
   { id: "MZC-004126", phone: "057 ••• 6610", checks: 2, signature: "4e81…07c2", ...DAMMAM },

@@ -55,7 +55,7 @@ export function DetailMapCard({ restored }: { restored: boolean }) {
                 { kind: "tower-ok", label: "برج يعمل" },
               ]
             : [
-                { kind: "area", label: "منطقة التأثر · ٣ أبراج" },
+                { kind: "area", label: "منطقة التأثر · 3 أبراج" },
                 { kind: "fibre-ok", label: "ليف سليم" },
                 { kind: "fibre-cut", label: "ليف مقطوع" },
                 { kind: "tower-ok", label: "برج يعمل" },
