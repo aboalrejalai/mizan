@@ -51,6 +51,7 @@ PUBLIC_URL=https://<name>.trycloudflare.com bun run dev
 | `0` | Reset to before the outage (joined phones keep their customer) |
 | `Shift+0` | Reset and clear joined phones |
 | `F` | Full screen on or off |
+| `Q` (or click the QR) | Show the QR across the whole screen; click, `Q` or `Esc` closes it |
 | `Esc` | Back to the console |
 
 ## The run

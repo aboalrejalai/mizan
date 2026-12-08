@@ -9,7 +9,7 @@ export function toggleFullscreen() {
 
 /**
  * The presenter's remote: → or Space next, ← previous, 0 reset (joined phones stay), Shift+0 reset and clear
- * the joined phones, F fullscreen, Esc back to the console. The story lives in the live room, so every open
+ * the joined phones, F fullscreen, Q the big QR (StageQr), Esc back to the console. The story lives in the live room, so every open
  * console and phone follows.
  */
 export function useStageKeys() {
