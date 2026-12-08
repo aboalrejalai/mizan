@@ -89,4 +89,5 @@ The public demo at https://mizan.aboalrejal.com runs `server/index.ts`: one Bun 
 - Open `/stage` on the presenter laptop first. The first stage or console screen to open becomes the presenter and keeps a token in that browser. Phones never ask, so the QR cannot take over. If the presenter screen is closed for 2 minutes, the next stage screen to open takes its place.
 - Optional: set `PRESENTER_KEY` in Hostinger's environment variables and open `/stage` once with that key saved in the browser (`localStorage["mizan.presenter.key"]`) to take over at any time.
 - If the host's proxy drops WebSockets, screens fall back to plain HTTP (state every 1.5 s).
+- hPanel build settings (Deployments → Settings and redeploy): Framework preset **Other**, Runtime **Bun**, Package manager **bun**, Build command `bun run build`, Output directory `dist`, Entry file `server/index.ts`. The static preset (Vite) serves `dist` as files only, so every page returns 403 or 404.
 - Run it locally the same way: `bun run build && PORT=3000 bun server/index.ts`.
