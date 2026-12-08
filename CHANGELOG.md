@@ -2,7 +2,7 @@
 
 All notable changes to Mizan are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/). Each version maps to one plan in [`.agents/plans/`](.agents/plans/).
 
-## [0.3.0] - 2026-12-08
+## [0.0.3] - 2026-12-08
 
 Plan: [003-live-demo](.agents/plans/003-live-demo.plan.md) (in progress).
 
@@ -20,7 +20,7 @@ Plan: [003-live-demo](.agents/plans/003-live-demo.plan.md) (in progress).
 ### Removed
 - Dark mode.
 
-## [0.2.0] - 2026-12-08
+## [0.0.2] - 2026-12-08
 
 Plan: [002-mizan-ui](.agents/plans/002-mizan-ui.plan.md).
 
@@ -41,9 +41,9 @@ Plan: [002-mizan-ui](.agents/plans/002-mizan-ui.plan.md).
 - Light mode only.
 
 ### Removed
-- The 0.1.0 routes `/screen`, `/operator` and `/brand`, replaced by `/stage` and `/console`.
+- The 0.0.1 routes `/screen`, `/operator` and `/brand`, replaced by `/stage` and `/console`.
 
-## [0.1.0] - 2026-12-07
+## [0.0.1] - 2026-12-07
 
 Plan: [001-live-outage-mvp](.agents/plans/001-live-outage-mvp.plan.md).
 
@@ -57,8 +57,8 @@ Plan: [001-live-outage-mvp](.agents/plans/001-live-outage-mvp.plan.md).
 - 40 Bun tests across `src/core` and the room client.
 
 ### Notes
-- The prototype was deployed to a `workers.dev` link for review. That link still shows 0.1.0 and is not updated; the current demo runs locally.
+- The prototype was deployed to a `workers.dev` link for review. That link still shows 0.0.1 and is not updated; the current demo runs locally.
 
-[0.3.0]: https://github.com/aboalrejalai/mizan/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/aboalrejalai/mizan/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/aboalrejalai/mizan/releases/tag/v0.1.0
+[0.0.3]: https://github.com/aboalrejalai/mizan/compare/v0.0.2...v0.0.3
+[0.0.2]: https://github.com/aboalrejalai/mizan/compare/v0.0.1...v0.0.2
+[0.0.1]: https://github.com/aboalrejalai/mizan/releases/tag/v0.0.1

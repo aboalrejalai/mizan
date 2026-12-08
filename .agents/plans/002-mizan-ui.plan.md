@@ -15,7 +15,7 @@ milestone: https://github.com/aboalrejalai/mizan/milestone/2
 # Mizan UI: the product, not the prototype
 
 ## Overview
-**Before:** The 0.1.0 MVP had four demo screens (`/screen`, `/join`, `/operator`, `/verify`) in a navy and amber identity with a hand-drawn SVG map.
+**Before:** The 0.0.1 MVP had four demo screens (`/screen`, `/join`, `/operator`, `/verify`) in a navy and amber identity with a hand-drawn SVG map.
 **After:** A full product UI rebuilt from the 22 approved design boards in `design/`: an operator console with ten pages, a live map on real tiles, a presentation stage, a mobile customer web app and a verify page, all in the Saudi Soft identity, RTL Arabic, light mode, English digits.
 **For the owner:** The judges see a product an operator could run, not a demo toy. Every screen follows one outage story, step by step.
 
@@ -37,7 +37,7 @@ milestone: https://github.com/aboalrejalai/mizan/milestone/2
 - **CON-002**: No real operator brand ("مشغّل تجريبي", Demo Operator).
 
 ## 2. Decisions
-- **D1**: shadcn/ui (upstream) with the Saudi Soft theme, taken from the Takwin project, instead of the 0.1.0 hand-built components.
+- **D1**: shadcn/ui (upstream) with the Saudi Soft theme, taken from the Takwin project, instead of the 0.0.1 hand-built components.
 - **D2**: MapLibre GL with OpenFreeMap tiles instead of the SVG map: a real city reads as a real product. The approved map geometry is in `src/data/geo.json`.
 - **D3**: A story clock (`src/story/story.tsx`): one step number (0–7) in localStorage, shared across tabs through `BroadcastChannel`, so the stage drives every open screen.
 - **D4**: React Router for the new route tree (`/console/*`, `/stage`, `/app/*`, `/verify/:id`).

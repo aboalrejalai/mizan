@@ -80,7 +80,7 @@ The approved design boards stay in [`design/`](design/).
 | --- | --- |
 | `/console` | Operator console: dashboard, incidents, incident detail with live map, live map, affected lines, messages and templates, certificates, rules engine with what-if, compliance and audit log with regulator report export, settings |
 | `/stage` | Presentation stage for the big screen: map, numbers, three customers, join QR, step-by-step outage |
-| `/join` | Judges' phones join the live demo room from one QR (v0.3.0) |
+| `/join` | Judges' phones join the live demo room from one QR (v0.0.3) |
 | `/app` | Customer web app (mobile): notice, live status, bill, frozen validity, restore, certificate |
 | `/verify/:id` | Public certificate check |
 
@@ -169,9 +169,9 @@ docs/            architecture, demo runbook, research
 
 | Version | Status | Scope |
 | --- | --- | --- |
-| [0.1.0](.agents/plans/001-live-outage-mvp.plan.md) | Done | MVP: live room, entitlement engine, signed certificates |
-| [0.2.0](.agents/plans/002-mizan-ui.plan.md) | Done | Full UI from the approved design: console, live map, stage, customer app, verify |
-| [0.3.0](.agents/plans/003-live-demo.plan.md) | In progress | Live demo: real clock, one QR join with per-phone customers, light stage |
+| [0.0.1](.agents/plans/001-live-outage-mvp.plan.md) | Done | MVP: live room, entitlement engine, signed certificates |
+| [0.0.2](.agents/plans/002-mizan-ui.plan.md) | Done | Full UI from the approved design: console, live map, stage, customer app, verify |
+| [0.0.3](.agents/plans/003-live-demo.plan.md) | Done | Live demo: real clock, one QR join with per-phone customers, light stage |
 | Next | Planned | Operator integration adapters (alarms, CRM and billing, SMS), CST regulatory sandbox, 90-day pilot in one region |
 
 ## Business model

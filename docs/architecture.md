@@ -63,7 +63,7 @@ flowchart TB
 
 ## The live room protocol
 
-v0.3.0 runs the demo on one Durable Object, `Live` ([`worker/live.ts`](../worker/live.ts)), with its pure model in [`src/live/model.ts`](../src/live/model.ts) and the real-clock timeline in [`src/live/time.ts`](../src/live/time.ts). (The v0.1.0 `Room` object is kept for its tests and the signed-certificate route.)
+v0.0.3 runs the demo on one Durable Object, `Live` ([`worker/live.ts`](../worker/live.ts)), with its pure model in [`src/live/model.ts`](../src/live/model.ts) and the real-clock timeline in [`src/live/time.ts`](../src/live/time.ts). (The v0.0.1 `Room` object is kept for its tests and the signed-certificate route.)
 
 ```mermaid
 sequenceDiagram

@@ -12,10 +12,10 @@ milestone: https://github.com/aboalrejalai/mizan/milestone/3
      Same branch as plan 002: both ship in one pull request. -->
 
 
-# Mizan live demo (v0.3.0)
+# Mizan live demo (v0.0.3)
 
 ## Overview
-**Now:** The 0.2.0 screens follow a scripted story clock (9:00 to 13:00) that lives in one browser. The judges' phones are not connected, and the stage is dark.
+**Now:** The 0.0.2 screens follow a scripted story clock (9:00 to 13:00) that lives in one browser. The judges' phones are not connected, and the stage is dark.
 **After:** The presenter starts the outage on a light `/stage`. Every time shown is the real wall-clock time of the demo. Judges scan one QR, open `/join`, and the server gives each phone its own simulated customer. Each phone follows the outage live: notice, status, restore, the credit or validity extension computed from the real outage duration, and a verifiable certificate.
 **For the owner:** No fake 9:00 AM. What the judges see on their phones is what happened in the room, at the time it happened.
 
@@ -25,7 +25,7 @@ milestone: https://github.com/aboalrejalai/mizan/milestone/3
 - Runs from one laptop with no deploy; phones reach it over the LAN or a temporary tunnel.
 
 ### Non-Goals
-- No deploy to a public link (the 0.1.0 `workers.dev` deployment was retired).
+- No deploy to a public link (the 0.0.1 `workers.dev` link is not updated).
 - No real operator data, SMS or push notifications.
 
 ## 1. Requirements and constraints
@@ -36,7 +36,7 @@ milestone: https://github.com/aboalrejalai/mizan/milestone/3
 - **CON-002**: Must work on venue Wi-Fi or a phone hotspot.
 
 ## 2. Decisions
-- **D1**: Reuse the 0.1.0 Durable Object room and reducer (`worker/room.ts`, `src/core/room`) instead of a new realtime service.
+- **D1**: Reuse the 0.0.1 Durable Object room and reducer (`worker/room.ts`, `src/core/room`) instead of a new realtime service.
 - **D2**: Run the Worker locally through `@cloudflare/vite-plugin`; no deploy needed.
 - **D3**: The server assigns the persona on join, rotating postpaid, prepaid, remote worker.
 
