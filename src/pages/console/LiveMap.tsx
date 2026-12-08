@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
 
 // Board: design/LiveMap.dc.html (الخريطة الحية). Full-bleed map under the console header.
 export default function LiveMapPage() {
-  const { step, phase, clock } = useStory()
+  const { phase, clock } = useStory()
   const restored = phase === "restored"
   const [layers, setLayers] = useState<LiveLayers>(DEFAULT_LIVE_LAYERS)
   const [panelOpen, setPanelOpen] = useState(true)
@@ -39,7 +39,7 @@ export default function LiveMapPage() {
         </div>
         {showPanel ? (
           <div className="absolute end-3 top-3 bottom-3">
-            <IncidentPanel step={step} onClose={() => setPanelOpen(false)} />
+            <IncidentPanel onClose={() => setPanelOpen(false)} />
           </div>
         ) : (
           layers.incidents && (

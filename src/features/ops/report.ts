@@ -1,6 +1,6 @@
 import { toCsv } from "@/app/operator/export/csv"
 import { OPERATOR } from "@/data/demo"
-import { AUDIT, REPORT, type AuditEvent } from "./audit-data"
+import { REPORT, type AuditEvent } from "./audit-data"
 import { download } from "./shared"
 
 export type ReportFormat = "pdf" | "excel" | "json"
@@ -13,9 +13,9 @@ export function auditCsv(events: AuditEvent[]) {
 }
 
 /** The regulator report in the chosen format. PDF opens the browser's print dialog ("Save as PDF"). */
-export function downloadReport(format: ReportFormat, period: string, step: number) {
-  const events = AUDIT.filter((e) => e.step <= step)
-  const name = `mizan-regulator-report-2026-12`
+export function downloadReport(format: ReportFormat, period: string, events: AuditEvent[], now: number = Date.now()) {
+  const d = new Date(now)
+  const name = `mizan-regulator-report-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`
   if (format === "json") {
     const body = {
       operator: OPERATOR.name,

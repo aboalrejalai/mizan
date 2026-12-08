@@ -13,6 +13,7 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTi
 import { INCIDENT } from "@/data/demo"
 import { useStory } from "@/story/story"
 import { Pill, SeverityBadge } from "@/features/incident/status"
+import { useHero } from "@/features/incident/data"
 import { KpiStrip } from "@/features/incident/detail/kpi-strip"
 import { DetailMapCard } from "@/features/incident/detail/map-card"
 import { TimelineCard } from "@/features/incident/detail/timeline-card"
@@ -20,10 +21,11 @@ import { BalanceCard } from "@/features/incident/detail/balance-card"
 import { BillingCard } from "@/features/incident/detail/billing-card"
 import { MessagesCard } from "@/features/incident/detail/messages-card"
 
-// Boards: design/IncidentLive.dc.html (live, 11:05) and design/IncidentRestored.dc.html (restored, 1:20 pm).
+// Boards: design/IncidentLive.dc.html (live) and design/IncidentRestored.dc.html (restored), on the real demo clock.
 export default function IncidentDetailPage() {
   const { id } = useParams()
-  const { step, phase } = useStory()
+  const { phase } = useStory()
+  const hero = useHero()
   const navigate = useNavigate()
   const restored = phase === "restored"
 
@@ -37,6 +39,13 @@ export default function IncidentDetailPage() {
         description={
           <>
             <span dir="ltr">{INCIDENT.ref}</span> · {INCIDENT.city} · {INCIDENT.cause}
+            <span className="mt-1 block">
+              {hero.started
+                ? restored
+                  ? `${hero.date} · من ${hero.start} إلى ${hero.restoredAt} · دام ${hero.duration}`
+                  : `${hero.date} · بدأ ${hero.start} · منذ ${hero.duration} · العودة المتوقعة ${hero.eta}`
+                : `${hero.date} · لم يبدأ العطل بعد`}
+            </span>
             <span className="mt-3 flex flex-wrap gap-2">
               {restored ? (
                 <Pill tone="success" icon={<CircleCheck />}>عادت الخدمة</Pill>
@@ -93,14 +102,14 @@ export default function IncidentDetailPage() {
           </>
         }
       />
-      <KpiStrip step={step} />
+      <KpiStrip />
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_26rem]">
         <DetailMapCard key={restored ? "restored" : "live"} restored={restored} />
-        <TimelineCard step={step} />
-        <BalanceCard step={step} />
-        <BillingCard step={step} />
+        <TimelineCard />
+        <BalanceCard />
+        <BillingCard />
       </div>
-      <MessagesCard step={step} />
+      <MessagesCard />
     </>
   )
 }

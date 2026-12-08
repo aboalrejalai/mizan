@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { fmt, INCIDENT } from "@/data/demo"
 import { useStory } from "@/story/story"
-import { CAUSE_COUNTS, CAUSES, incidentRows, incidentTabCounts, type CauseKey, type IncidentRow, type Severity } from "@/features/incident/data"
+import { CAUSE_COUNTS, CAUSES, incidentRows, incidentTabCounts, useHero, type CauseKey, type IncidentRow, type Severity } from "@/features/incident/data"
 import { IncidentsTable } from "@/features/incident/list/incidents-table"
 import { CauseIcon } from "@/features/incident/list/cause-icon"
 import { cn } from "@/lib/utils"
@@ -45,7 +45,8 @@ export default function IncidentsPage() {
   const [cause, setCause] = useState<"all" | CauseKey>("all")
   const [city, setCity] = useState("all")
 
-  const all = incidentRows(step)
+  const hero = useHero()
+  const all = incidentRows(hero)
   const counts = incidentTabCounts(step)
   const cities = useMemo(() => [...new Set(all.map((r) => r.city))], [all])
   const rows = all.filter((r) => {

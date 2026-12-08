@@ -13,7 +13,7 @@ const blur = (e: MouseEvent<HTMLElement>) => e.currentTarget.blur()
 
 /** Footer: the seven steps (click any to jump), previous / next, and the keyboard hint. */
 export function StageStepper() {
-  const { step, phase, next, prev, setStep } = useStory()
+  const { step, phase, next, prev, setStep, times } = useStory()
   const last = step === 7
   const nextLabel = last ? "إعادة العرض" : `التالي: ${STEPPER[step].label}`
   return (
@@ -61,7 +61,7 @@ export function StageStepper() {
                     {s.label}
                   </span>
                   <span className={cn("text-xs whitespace-nowrap tabular-nums", state === "todo" ? "text-(--stage-dim)" : "text-muted-foreground")}>
-                    {s.time}
+                    {times.stepTime(s.id) || "—"}
                   </span>
                 </span>
               </button>

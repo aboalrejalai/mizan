@@ -3,6 +3,7 @@ import { Map as MapLibreMap, NavigationControl, setWorkerUrl, type StyleSpecific
 import { Cable, RadioTower, Scissors, Wrench } from "lucide-react"
 import { cn } from "@/lib/utils"
 import geo from "@/data/geo.json"
+import { useStory } from "@/story/story"
 
 /*
  * The live map, after نعمة الحي (src/pieces/Map/Map.web.tsx): MapLibre GL over OpenFreeMap vector tiles,
@@ -11,10 +12,8 @@ import geo from "@/data/geo.json"
  */
 setWorkerUrl("/maplibre-gl-worker.mjs")
 
-const STYLE_URL = {
-  light: "https://tiles.openfreemap.org/styles/liberty",
-  dark: "https://tiles.openfreemap.org/styles/dark",
-} as const
+/** Light mode only (owner rule): one OpenFreeMap style. */
+const STYLE_URL = "https://tiles.openfreemap.org/styles/liberty"
 
 type LngLat = [number, number]
 export type MapView = keyof typeof geo.views
@@ -32,7 +31,6 @@ const AR = new Intl.NumberFormat("ar-SA-u-nu-latn")
 export function IncidentMap({
   view = "detail-live",
   restored = false,
-  dark = false,
   layers = { towers: true, area: true, cable: true, maintenance: false },
   pins = "full",
   interactive = true,
@@ -43,7 +41,6 @@ export function IncidentMap({
 }: {
   view?: MapView
   restored?: boolean
-  dark?: boolean
   layers?: MapLayers
   /** full: labelled tower pills; compact: icon-only pins (dashboard, phone). */
   pins?: "full" | "compact" | "none"
@@ -54,18 +51,23 @@ export function IncidentMap({
   children?: ReactNode
   label?: string
 }) {
+  /** Real time the cable was cut (live demo step 1), "" before it. */
+  const { times } = useStory()
+  const cutAt = times.stepTime(1)
+  /** Real time service came back (step 5), "" before it. */
+  const weldAt = times.stepTime(5)
   const containerRef = useRef<HTMLDivElement>(null)
   const [map, setMap] = useState<MapLibreMap | null>(null)
   const [, setFrame] = useState(0)
-  const stateRef = useRef({ restored, dark, layers })
-  stateRef.current = { restored, dark, layers }
+  const stateRef = useRef({ restored, layers })
+  stateRef.current = { restored, layers }
 
   useEffect(() => {
     if (!containerRef.current) return
     const v = geo.views[view]
     const instance = new MapLibreMap({
       container: containerRef.current,
-      style: STYLE_URL[dark ? "dark" : "light"],
+      style: STYLE_URL,
       center: v.center as LngLat,
       zoom: v.zoom,
       attributionControl: { compact: true },
@@ -104,8 +106,8 @@ export function IncidentMap({
   }, [])
 
   useEffect(() => {
-    if (map?.isStyleLoaded() && map.getLayer("mz-area")) paintIncident(map, { restored, dark, layers })
-  }, [map, restored, dark, layers])
+    if (map?.isStyleLoaded() && map.getLayer("mz-area")) paintIncident(map, { restored, layers })
+  }, [map, restored, layers])
 
   const project = (p: number[]) => (map ? map.project(p as LngLat) : null)
 
@@ -157,13 +159,13 @@ export function IncidentMap({
                 </div>
               )
             })}
-          {layers.cable && restored && !dark && pins === "full" && (() => {
+          {layers.cable && restored && pins === "full" && (() => {
             const pt = project(geo.cut)
             if (!pt) return null
             return (
               <div className="absolute top-0" style={place(pt, "bottom")}>
                 <PillPin tone="border-primary text-primary" icon={<Wrench className="size-3.5" aria-hidden />}>
-                  لُحم الكيبل · 12:52 م
+                  لُحم الكيبل{weldAt ? ` · ${weldAt}` : ""}
                 </PillPin>
               </div>
             )
@@ -174,7 +176,7 @@ export function IncidentMap({
             return (
               <div className="absolute top-0" style={place(pt, "bottom")}>
                 <PillPin solid icon={<Scissors className="size-3.5" aria-hidden />}>
-                  قطع الكيبل{pins === "full" ? " · 9:00 ص" : ""}
+                  قطع الكيبل{pins === "full" && cutAt ? ` · ${cutAt}` : ""}
                 </PillPin>
               </div>
             )
@@ -262,19 +264,19 @@ function addIncidentLayers(map: MapLibreMap) {
   map.addLayer({ id: "mz-dead", type: "line", source: "mz-dead", layout: { "line-join": "round" }, paint: { "line-color": "#D92D20", "line-width": 3, "line-dasharray": [1.4, 1.4] } }, before)
 }
 
-function paintIncident(map: MapLibreMap, s: { restored: boolean; dark: boolean; layers: MapLayers }) {
+function paintIncident(map: MapLibreMap, s: { restored: boolean; layers: MapLayers }) {
   const vis = (on: boolean) => (on ? "visible" : "none")
-  const areaColor = s.restored ? (s.dark ? "#3DAF6E" : "#1B8354") : s.dark ? "#F04438" : "#D92D20"
+  const areaColor = s.restored ? "#1B8354" : "#D92D20"
   map.setPaintProperty("mz-area", "fill-color", areaColor)
-  map.setPaintProperty("mz-area", "fill-opacity", s.restored ? (s.dark ? 0.16 : 0.1) : s.dark ? 0.2 : 0.16)
+  map.setPaintProperty("mz-area", "fill-opacity", s.restored ? 0.1 : 0.16)
   map.setPaintProperty("mz-area-line", "line-color", areaColor)
   map.setPaintProperty("mz-area-line", "line-dasharray", s.restored ? [2, 2] : [1, 0])
-  const casing = s.dark ? "#0B1220" : "#FFFFFF"
-  const blue = s.dark ? "#53B0FD" : "#1570EF"
+  const casing = "#FFFFFF"
+  const blue = "#1570EF"
   for (const id of ["mz-ok", "mz-dead", "mz-all"]) map.setPaintProperty(`${id}-casing`, "line-color", casing)
   map.setPaintProperty("mz-ok", "line-color", blue)
   map.setPaintProperty("mz-all", "line-color", blue)
-  map.setPaintProperty("mz-dead", "line-color", s.dark ? "#F97066" : "#D92D20")
+  map.setPaintProperty("mz-dead", "line-color", "#D92D20")
   map.setLayoutProperty("mz-area", "visibility", vis(s.layers.area))
   map.setLayoutProperty("mz-area-line", "visibility", vis(s.layers.area))
   map.setLayoutProperty("mz-maint", "visibility", vis(s.layers.maintenance))

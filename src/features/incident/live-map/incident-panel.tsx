@@ -6,7 +6,7 @@ import { Card } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { cn } from "@/lib/utils"
 import { fmt, INCIDENT } from "@/data/demo"
-import { heroFacts, shortDuration } from "../data"
+import { useHero } from "../data"
 import { Pill, SeverityBadge } from "../status"
 
 const TOWERS = [
@@ -16,19 +16,19 @@ const TOWERS = [
 ]
 
 /** The selected-incident panel on the live map (board: aside «العطل المحدد»). */
-export function IncidentPanel({ step, onClose }: { step: number; onClose: () => void }) {
-  const f = heroFacts(step)
+export function IncidentPanel({ onClose }: { onClose: () => void }) {
+  const f = useHero()
   const stats = [
     { value: fmt(INCIDENT.lines), label: f.restored ? "خطًا عادت" : "خطًا متأثرًا" },
-    { value: shortDuration(f.elapsed), label: f.restored ? "مدة الانقطاع" : "منذ الرصد" },
+    { value: f.short, label: f.restored ? "مدة الانقطاع" : "منذ الرصد" },
     { value: `${fmt(f.notifyPct)}%`, label: "وصلهم الإبلاغ" },
   ]
   const facts = [
     { k: "السبب", v: "قطع كيبل · مقاول حفر" },
-    { k: "بدأ", v: `اليوم ${INCIDENT.start}` },
-    f.restored ? { k: "عادت الخدمة", v: INCIDENT.restoredAt } : { k: "العودة المتوقعة", v: INCIDENT.eta },
-    { k: "الفريق الميداني", v: f.restored ? "لُحم الكيبل 12:52 م" : "في الموقع منذ 9:40 ص" },
-    { k: f.restored ? "الحقوق" : "التحديث القادم", v: f.restored ? (f.settled ? "أُدّيت تلقائيًا" : "تُؤدّى خلال دقيقتين") : "عند عودة الخدمة" },
+    { k: "بدأ", v: f.started ? `اليوم ${f.start}` : "—" },
+    f.restored ? { k: "عادت الخدمة", v: f.restoredAt } : { k: "العودة المتوقعة", v: f.eta },
+    { k: "الفريق الميداني", v: f.restored ? `لُحم الكيبل ${f.restoredAt}` : f.step >= 3 ? "في الموقع ويلحم الكيبل" : "في الطريق إلى الموقع" },
+    { k: f.restored ? "الحقوق" : "التحديث القادم", v: f.restored ? (f.settled ? `أُدّيت تلقائيًا ${f.at(6)}` : "تُؤدّى خلال دقيقتين") : f.started ? f.nextUpdate : "—" },
   ]
   return (
     <Card role="complementary" aria-label="العطل المحدد" className="flex h-full w-80 flex-col gap-0 rounded-xl p-0 shadow-e4">

@@ -14,7 +14,8 @@ import { fmt } from "@/data/demo"
 import { useStory } from "@/story/story"
 import { toCsv } from "@/app/operator/export/csv"
 import { CertificateDoc, CertificatePending, verifyUrl } from "@/features/ops/CertificatePreview"
-import { INCIDENT_FILTERS, OLDER, YASMIN, type Cert } from "@/features/ops/certs-data"
+import { INCIDENT_FILTERS, olderCerts, yasminCerts, type Cert } from "@/features/ops/certs-data"
+import { useHero } from "@/features/incident/data"
 import { Ltr, Pager, Pill, Section, StatStrip, download } from "@/features/ops/shared"
 
 const PAGE = 9
@@ -26,7 +27,10 @@ const ISSUED_30D_BEFORE = 5207 - 45
 
 export default function CertificatesPage() {
   const { step } = useStory()
+  const hero = useHero()
   const issued = step >= 7
+  const YASMIN = useMemo(() => yasminCerts(hero), [hero])
+  const OLDER = useMemo(() => olderCerts(hero.now), [hero.now])
   const [params, setParams] = useSearchParams()
   const [tab, setTab] = useState<Tab>("today")
   const [q, setQ] = useState("")
@@ -34,7 +38,7 @@ export default function CertificatesPage() {
   const [page, setPage] = useState(1)
 
   // Board order: newest Yasmin rows, then Dammam and Narjis, then the rest of Yasmin.
-  const all = useMemo<Cert[]>(() => (issued ? [...YASMIN.slice(0, 5), ...OLDER, ...YASMIN.slice(5)] : OLDER), [issued])
+  const all = useMemo<Cert[]>(() => (issued ? [...YASMIN.slice(0, 5), ...OLDER, ...YASMIN.slice(5)] : OLDER), [issued, YASMIN, OLDER])
   const selectedId = params.get("cert") ?? YASMIN[0].id
   const selected = YASMIN.find((c) => c.id === selectedId) ?? OLDER.find((c) => c.id === selectedId) ?? YASMIN[0]
   const pending = !issued && selected.incident === YASMIN[0].incident
@@ -253,7 +257,7 @@ export default function CertificatesPage() {
                   {selected.checks === 0
                     ? "لم يُتحقق منها بعد"
                     : selected.checks === 1
-                      ? `تحقق واحد · ${selected.id === YASMIN[0].id ? "اليوم 1:04 م" : selected.issued}`
+                      ? `تحقق واحد · ${selected.issued}`
                       : `${fmt(selected.checks)} عمليات تحقق`}
                 </span>
               </div>

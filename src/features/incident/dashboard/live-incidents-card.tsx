@@ -3,22 +3,21 @@ import { ChevronLeft } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { fmt } from "@/data/demo"
-import { useStory } from "@/story/story"
-import { incidentPath, incidentRows } from "../data"
+import { incidentPath, incidentRows, useHero } from "../data"
 import { SectionCard } from "../section-card"
 import { NotifyMeter, SeverityBadge, StatusBadge } from "../status"
 
 /** «الأعطال الحية»: today's four incidents, hero first. */
 export function LiveIncidentsCard() {
-  const { step } = useStory()
+  const hero = useHero()
   const navigate = useNavigate()
-  const rows = incidentRows(step).filter((r) => r.today)
+  const rows = incidentRows(hero).filter((r) => r.today)
   const active = rows.filter((r) => r.bucket === "active").length
   const closedToday = rows.length - active
   return (
     <SectionCard
       title="الأعطال الحية"
-      description={`${active === 2 ? "عطلان نشطان" : `${fmt(active)} أعطال نشطة`} و${closedToday === 1 ? "عطل أُغلق" : "عطلان أُغلقا"} اليوم`}
+      description={`${active === 2 ? "عطلان نشطان" : `${fmt(active)} أعطال نشطة`} و${closedToday === 1 ? "عطل أُغلق" : closedToday === 2 ? "عطلان أُغلقا" : `${fmt(closedToday)} أعطال أُغلقت`} اليوم`}
       action={
         <Button asChild variant="ghost" size="sm" className="rounded-lg">
           <Link to="/console/incidents">

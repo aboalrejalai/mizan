@@ -4,12 +4,13 @@ import { Progress } from "@/components/ui/progress"
 import { INCIDENT, fmt } from "@/data/demo"
 import { cn } from "@/lib/utils"
 import { useStory } from "@/story/story"
-import { ETA_LONG, billFigures, elapsed, validity, type PhoneCustomer } from "../data"
+import { billFigures, billPeriod, countWord, dayMonth, elapsed, outageText, validity, type PhoneCustomer } from "../data"
+import { hm } from "@/live/time"
 import { AlertLink, BellLink, Chip, ListRow, Ltr, PhoneCard, ScreenTitle, TopBar } from "../parts"
 
 /** Home tab. Prepaid lines get board AppFrozen («باقتي», validity frozen); postpaid lines the same frame for their plan. */
 export function HomeScreen({ customer }: { customer: PhoneCustomer }) {
-  const { phase } = useStory()
+  const { phase, times } = useStory()
   return (
     <>
       <TopBar action={<BellLink />} />
@@ -17,18 +18,20 @@ export function HomeScreen({ customer }: { customer: PhoneCustomer }) {
         <ScreenTitle title="باقتي" sub={`${customer.label} · ${customer.name}`} />
         {phase === "live" ? (
           <AlertLink to="/app/service" tone="error" icon={<TriangleAlert aria-hidden />}>
-            عطل في حيّك · العودة المتوقعة {ETA_LONG}
+            عطل في حيّك · العودة المتوقعة {times.eta}
           </AlertLink>
         ) : phase === "restored" ? (
           <AlertLink to="/app/restored" tone="success" icon={<CircleCheck aria-hidden />}>
-            {customer.prepaid ? "عادت الخدمة · مددنا صلاحية باقتك 4 ساعات" : "عادت الخدمة · لم نحتسب عليك 4 ساعات"}
+            {customer.prepaid
+              ? `عادت الخدمة · مددنا صلاحية باقتك ${outageText(times, true)}`
+              : `عادت الخدمة · لم نحتسب عليك ${outageText(times, true)}`}
           </AlertLink>
         ) : (
           <AlertLink to="/app/service" tone="success" icon={<Wifi aria-hidden />}>
             الخدمة تعمل بشكل طبيعي في {INCIDENT.place}
           </AlertLink>
         )}
-        {customer.prepaid ? <PrepaidCards /> : <PostpaidCards customer={customer} />}
+        {customer.prepaid ? <PrepaidCards customer={customer} /> : <PostpaidCards customer={customer} />}
       </main>
     </>
   )
@@ -36,10 +39,11 @@ export function HomeScreen({ customer }: { customer: PhoneCustomer }) {
 
 /* ---------- Prepaid: board AppFrozen ---------- */
 
-function PrepaidCards() {
-  const { step, phase } = useStory()
-  const v = validity(step)
+function PrepaidCards({ customer }: { customer: PhoneCustomer }) {
+  const { step, phase, times, live, now } = useStory()
+  const v = validity(live.at, now)
   const frozen = phase === "live"
+  const settled = step >= 6
   return (
     <>
       <PhoneCard className="p-4">
@@ -48,28 +52,35 @@ function PrepaidCards() {
           {frozen ? (
             <Chip tone="info">
               <Snowflake aria-hidden />
-              مجمّدة منذ 9:00 ص
+              مجمّدة منذ {times.detect}
+            </Chip>
+          ) : settled ? (
+            <Chip tone="success">
+              <CircleCheck aria-hidden />
+              مُدّدت {outageText(times, true)}
             </Chip>
           ) : phase === "restored" ? (
             <Chip tone="success">
               <CircleCheck aria-hidden />
-              مُدّدت 4 ساعات
+              عاد العدّاد
             </Chip>
           ) : null}
         </div>
         <div className="mt-1 flex items-baseline gap-1.5 tabular-nums">
           <span className="text-[40px] leading-[48px] font-bold">{fmt(v.d)}</span>
-          <span className="text-[15px] text-muted-foreground">يومًا</span>
+          <span className="text-[15px] text-muted-foreground">{countWord(v.d, "يوم", "يومان", "أيام", "يومًا")}</span>
           <span className="ms-1.5 text-[40px] leading-[48px] font-bold">{fmt(v.h)}</span>
-          <span className="text-[15px] text-muted-foreground">ساعات</span>
+          <span className="text-[15px] text-muted-foreground">{countWord(v.h, "ساعة", "ساعتان", "ساعات", "ساعة")}</span>
           <span className="ms-1.5 text-[40px] leading-[48px] font-bold">{fmt(v.m)}</span>
-          <span className="text-[15px] text-muted-foreground">دقيقة</span>
+          <span className="text-[15px] text-muted-foreground">{countWord(v.m, "دقيقة", "دقيقتان", "دقائق", "دقيقة")}</span>
         </div>
         <p className="mt-0.5 text-sm leading-[21px] text-label">
           {frozen
             ? "العدّاد متوقف عند هذه القيمة منذ انقطعت الخدمة، ويعود حين تعود."
-            : phase === "restored"
+            : settled
               ? "عاد العدّاد مع عودة الخدمة، وأُضيفت مدة الانقطاع إلى آخر باقتك."
+              : phase === "restored"
+                ? "عاد العدّاد مع عودة الخدمة من حيث توقف."
               : "تُحسب الصلاحية بالدقيقة، وتتوقف تلقائيًا إن انقطعت الخدمة."}
         </p>
         <div aria-hidden className="mt-3.5 flex h-2.5 overflow-hidden rounded-full bg-muted">
@@ -82,9 +93,9 @@ function PrepaidCards() {
           <span className="w-[46%] bg-(--sa-300)" />
         </div>
         <div className="mt-1.5 flex justify-between text-xs leading-4 text-muted-foreground">
-          <span>بدأت 22 نوفمبر</span>
+          <span>بدأت {dayMonth(v.began)}</span>
           {frozen ? <span className="font-semibold text-info">مجمّدة الآن</span> : <span className="font-semibold text-primary">الآن</span>}
-          <span>{phase === "restored" ? "تنتهي 22 ديسمبر · 6:30 م" : "تنتهي 22 ديسمبر"}</span>
+          <span>{settled ? `تنتهي ${dayMonth(v.extendedTo)} · ${hm(v.extendedTo)}` : `تنتهي ${dayMonth(v.ends)}`}</span>
         </div>
       </PhoneCard>
 
@@ -111,11 +122,15 @@ function PrepaidCards() {
               {frozen ? (
                 <>
                   كل دقيقة انقطاع تُضاف إلى آخر باقتك. توقف العدّاد{" "}
-                  <b className="font-semibold text-foreground">{elapsed(step, true)}</b> حتى الآن.
+                  <b className="font-semibold text-foreground">{elapsed(times, true)}</b> حتى الآن.
+                </>
+              ) : settled ? (
+                <>
+                  أضفنا <b className="font-semibold text-foreground">{outageText(times, true)}</b> إلى آخر باقتك، دون طلب منك.
                 </>
               ) : (
                 <>
-                  أضفنا <b className="font-semibold text-foreground">4 ساعات</b> إلى آخر باقتك، دون طلب منك.
+                  نضيف مدة الانقطاع <b className="font-semibold text-foreground">({outageText(times)})</b> إلى آخر باقتك الآن، دون طلب منك.
                 </>
               )}
             </span>
@@ -127,7 +142,7 @@ function PrepaidCards() {
         <div className="flex items-center justify-between">
           <span className="text-[15px] font-semibold">باقة 30 يومًا · 20 جيجا</span>
           <span className="text-[13px] text-muted-foreground">
-            <Ltr>050 ••• 2208</Ltr>
+            <Ltr>{customer.line}</Ltr>
           </span>
         </div>
         <ul className="mt-2">
@@ -150,26 +165,30 @@ function Usage({ value }: { value: number }) {
 /* ---------- Postpaid ---------- */
 
 function PostpaidCards({ customer }: { customer: PhoneCustomer }) {
-  const { phase } = useStory()
-  const b = billFigures(phase === "restored")
+  const { step, phase, times, now } = useStory()
+  const settled = step >= 6
+  const b = billFigures(settled, times.credit)
+  const p = billPeriod(now)
   return (
     <>
       <PhoneCard className="p-4">
         <Link to="/app/bill" className="block active:opacity-80">
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[13px] leading-[18px] text-muted-foreground">فاتورة ديسمبر</span>
-            <span className="text-[13px] text-muted-foreground">تستحق 1 يناير</span>
+            <span className="text-[13px] leading-[18px] text-muted-foreground">فاتورة {p.month}</span>
+            <span className="text-[13px] text-muted-foreground">تستحق {p.due}</span>
           </div>
           <div className="mt-1 flex items-baseline gap-1.5 tabular-nums">
             <span className="text-[40px] leading-[48px] font-bold">{fmt(b.total, 2)}</span>
             <span className="text-[15px] text-muted-foreground">ر.س</span>
           </div>
           <p className="mt-0.5 text-sm leading-[21px] text-label">
-            {phase === "restored"
-              ? "شملت خصم 0.83 ر.س عن 4 ساعات انقطاع، دون طلب منك."
-              : phase === "live"
-                ? "لا نحتسب عليك مدة الانقطاع: تُخصم تلقائيًا عند عودة الخدمة."
-                : "اشتراك شهري ثابت، شامل ضريبة القيمة المضافة."}
+            {settled
+              ? `شملت خصم ${fmt(times.credit, 2)} ر.س عن ${outageText(times, true)} انقطاع، دون طلب منك.`
+              : phase === "restored"
+                ? `عادت الخدمة. يُخصم ${fmt(times.credit, 2)} ر.س عن مدة الانقطاع تلقائيًا الآن.`
+                : phase === "live"
+                  ? "لا نحتسب عليك مدة الانقطاع: تُخصم تلقائيًا عند عودة الخدمة."
+                  : "اشتراك شهري ثابت، شامل ضريبة القيمة المضافة."}
           </p>
         </Link>
       </PhoneCard>
@@ -184,7 +203,7 @@ function PostpaidCards({ customer }: { customer: PhoneCustomer }) {
         <ul className="mt-2">
           <ListRow tone="muted" icon={<Database aria-hidden />} title="البيانات" sub="بلا حدود · استهلكت 218 جيجا" />
           <ListRow tone="muted" icon={<Phone aria-hidden />} title="الدقائق" sub="بقي 720 من 1000 دقيقة" trailing={<Usage value={72} />} />
-          <ListRow tone="muted" icon={<ReceiptText aria-hidden />} title="الفواتير" sub="عرض فاتورة ديسمبر وتفاصيلها" to="/app/bill" last />
+          <ListRow tone="muted" icon={<ReceiptText aria-hidden />} title="الفواتير" sub={`عرض فاتورة ${p.month} وتفاصيلها`} to="/app/bill" last />
         </ul>
       </PhoneCard>
     </>

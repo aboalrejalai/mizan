@@ -1,5 +1,5 @@
 import { useState, type ComponentProps, type FormEvent, type ReactNode } from "react"
-import { BadgeCheck, Link as LinkIcon, RadioTower, ScanLine, ShieldCheck, ShieldX } from "lucide-react"
+import { BadgeCheck, Hourglass, Link as LinkIcon, Loader2, RadioTower, ScanLine, ShieldCheck, ShieldX } from "lucide-react"
 import { useNavigate } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
@@ -91,6 +91,39 @@ export function ValidCert({ cert, now }: { cert: CertRecord; now: Date }) {
       <p className="px-1 text-xs leading-[18px] text-muted-foreground">
         تثبت هذه الشهادة انقطاع الخدمة عن الخط، ولا تثبت ما كان يفعله صاحبه. لا تعرض الصفحة رقم الخط كاملًا ولا اسم صاحبه.
       </p>
+    </>
+  )
+}
+
+/** While the live room's first state is on its way: never call a number invalid before we know. */
+export function CheckingCert({ id }: { id: string }) {
+  return (
+    <section role="status" className="flex flex-col items-center rounded-2xl border bg-card px-4 py-8 text-center">
+      <Loader2 className="size-8 animate-spin text-primary" aria-hidden />
+      <h1 className="mt-3 text-xl leading-8 font-bold">جارٍ التحقق من الشهادة…</h1>
+      <p className="mt-1 text-sm leading-[21px] text-muted-foreground">
+        <Ltr>{id}</Ltr>
+      </p>
+    </section>
+  )
+}
+
+/** A known number whose outage is still live: the certificate is issued when service returns. */
+export function PendingCert({ id, line, now }: { id: string; line: string; now: Date }) {
+  return (
+    <>
+      <section className="flex flex-col items-center rounded-2xl border border-(--status-warning-border) bg-(--status-warning-bg) px-4 py-5 text-center">
+        <span className="flex size-[60px] items-center justify-center rounded-full bg-warning text-primary-foreground">
+          <Hourglass className="size-8" aria-hidden />
+        </span>
+        <h1 className="mt-3 text-[26px] leading-9 font-bold text-warning">الشهادة لم تصدر بعد</h1>
+        <p className="mt-0.5 text-sm leading-[21px] text-label">الانقطاع ما زال جاريًا. تصدر الشهادة تلقائيًا لحظة عودة الخدمة، وتصبح هذه الصفحة دليلها.</p>
+      </section>
+      <Section className="px-4 py-1.5">
+        <Row label="رقم الشهادة" value={<Ltr>{id}</Ltr>} />
+        <Row label="الخط" value={<Ltr>{line}</Ltr>} />
+        <Row label="وقت الفحص" value={checkedAt(now)} last />
+      </Section>
     </>
   )
 }

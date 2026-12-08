@@ -1,4 +1,6 @@
 import { INCIDENT } from "@/data/demo"
+import { dayLabel, shortDuration, whenLabel, type Hero } from "@/features/incident/data"
+import { hm, longDate, shortDate } from "@/live/time"
 import { LINES } from "./lines-data"
 
 /** Certificate rows (board Certificates). Yasmin rows come from the 45 lines; older ones are from the board. */
@@ -13,6 +15,8 @@ export type Cert = {
   place: string
   duration: string
   issued: string
+  /** «8 ديسمبر 2026 · 4:14 م», "" before issue */
+  issuedOn: string
   checks: number
   today: boolean
   start: string
@@ -28,34 +32,72 @@ const sig = (i: number) => {
 
 const full = (id: string) => id.replace("MZC-", "MZC-2026-")
 
-/** Verification counts on the board; MZC-004171 was checked once at 1:04 pm. */
+/** Verification counts on the board; MZC-004171 was checked once after issue. */
 const CHECKS: Record<string, number> = { "MZC-004171": 1 }
 
-export const YASMIN: Cert[] = LINES.map((l, i) => ({
-  id: l.cert,
-  fullId: full(l.cert),
-  phone: l.phone,
-  incident: INCIDENT.id,
-  incidentRef: INCIDENT.ref,
-  place: INCIDENT.place,
-  duration: "4 ساعات",
-  issued: "اليوم 1:02 م",
-  checks: CHECKS[l.cert] ?? 0,
-  today: true,
-  start: `${INCIDENT.date} · ${INCIDENT.start}`,
-  end: `${INCIDENT.date} · ${INCIDENT.restoredAt}`,
-  signature: i === 0 ? "9f2c…a41b" : sig(i),
-}))
+const at = (h: Hero, ms: number | null) => (ms === null ? "—" : `${h.date} · ${hm(ms)}`)
 
-const DAMMAM = { incident: "INC-1207-001", incidentRef: "INC-2026-1207-001", place: "حي الشاطئ، الدمام", duration: "1 س 25 د", issued: "اليوم 6:12 ص", today: true, start: "الاثنين 7 ديسمبر 2026 · 4:45 ص", end: "الاثنين 7 ديسمبر 2026 · 6:10 ص" }
-const NARJIS = { incident: "INC-1206-006", incidentRef: "INC-2026-1206-006", place: "حي النرجس، الرياض", duration: "5 س 40 د", issued: "أمس 8:52 م", today: false, start: "الأحد 6 ديسمبر 2026 · 3:10 م", end: "الأحد 6 ديسمبر 2026 · 8:50 م" }
+/** The 45 Yasmin certificates on the real clock: from the outage start to the restore, issued at step 7. */
+export function yasminCerts(h: Hero): Cert[] {
+  const issuedMs = h.ms(7)
+  return LINES.map((l, i) => ({
+    id: l.cert,
+    fullId: full(l.cert),
+    phone: l.phone,
+    incident: INCIDENT.id,
+    incidentRef: INCIDENT.ref,
+    place: INCIDENT.place,
+    duration: h.duration,
+    issued: issuedMs === null ? "—" : whenLabel(issuedMs, h.now),
+    issuedOn: issuedMs === null ? "" : `${shortDate(issuedMs)} · ${hm(issuedMs)}`,
+    checks: CHECKS[l.cert] ?? 0,
+    today: true,
+    start: at(h, h.ms(1)),
+    end: at(h, h.ms(5)),
+    signature: i === 0 ? "9f2c…a41b" : sig(i),
+  }))
+}
 
-export const OLDER: Cert[] = [
-  { id: "MZC-004126", phone: "057 ••• 6610", checks: 2, signature: "4e81…07c2", ...DAMMAM },
-  { id: "MZC-004125", phone: "050 ••• 4093", checks: 0, signature: "b3a0…9d15", ...DAMMAM },
-  { id: "MZC-004088", phone: "055 ••• 1750", checks: 3, signature: "71dd…c3e8", ...NARJIS },
-  { id: "MZC-004087", phone: "059 ••• 8324", checks: 1, signature: "0c56…f4a9", ...NARJIS },
-].map((c) => ({ ...c, fullId: full(c.id) }))
+type Past = { incident: string; incidentRef: string; place: string; daysAgo: number; h: number; m: number; lasted: number }
+/** Earlier incidents, placed relative to today (the Dammam one this morning, Narjis yesterday). */
+const DAMMAM: Past = { incident: "INC-1207-001", incidentRef: "INC-2026-1207-001", place: "حي الشاطئ، الدمام", daysAgo: 0, h: -6, m: 0, lasted: 85 }
+const NARJIS: Past = { incident: "INC-1206-006", incidentRef: "INC-2026-1206-006", place: "حي النرجس، الرياض", daysAgo: 1, h: 15, m: 10, lasted: 340 }
+
+function past(p: Past, now: number) {
+  let start: number
+  if (p.h < 0) start = now + p.h * 3_600_000
+  else {
+    const d = new Date(now)
+    d.setDate(d.getDate() - p.daysAgo)
+    d.setHours(p.h, p.m, 0, 0)
+    start = d.getTime()
+  }
+  const end = start + p.lasted * 60_000
+  const issued = end + 2 * 60_000
+  const long = (t: number) => `${longDate(t)} · ${hm(t)}`
+  return {
+    incident: p.incident,
+    incidentRef: p.incidentRef,
+    place: p.place,
+    duration: shortDuration(p.lasted),
+    issued: whenLabel(issued, now),
+    issuedOn: `${shortDate(issued)} · ${hm(issued)}`,
+    today: dayLabel(issued, now) === "اليوم",
+    start: long(start),
+    end: long(end),
+  }
+}
+
+export function olderCerts(now: number): Cert[] {
+  const dammam = past(DAMMAM, now)
+  const narjis = past(NARJIS, now)
+  return [
+    { id: "MZC-004126", phone: "057 ••• 6610", checks: 2, signature: "4e81…07c2", ...dammam },
+    { id: "MZC-004125", phone: "050 ••• 4093", checks: 0, signature: "b3a0…9d15", ...dammam },
+    { id: "MZC-004088", phone: "055 ••• 1750", checks: 3, signature: "71dd…c3e8", ...narjis },
+    { id: "MZC-004087", phone: "059 ••• 8324", checks: 1, signature: "0c56…f4a9", ...narjis },
+  ].map((c) => ({ ...c, fullId: full(c.id) }))
+}
 
 export const INCIDENT_FILTERS = [
   { id: INCIDENT.id, label: `${INCIDENT.place}` },

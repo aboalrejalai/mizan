@@ -3,11 +3,14 @@ import { CalendarClock, HardHat, Repeat, WifiOff, type LucideIcon } from "lucide
 import { Separator } from "@/components/ui/separator"
 import { cn } from "@/lib/utils"
 import { fmt } from "@/data/demo"
+import { useHero } from "../data"
 import { SectionCard } from "../section-card"
 
 type Item = { icon: LucideIcon; tone: string; title: string; body: string; link: string; to: string }
 
-const ITEMS: Item[] = [
+function items(restored: boolean, restoredAt: string): Item[] {
+  return [
+
   {
     icon: HardHat,
     tone: "bg-warning/10 text-warning",
@@ -19,8 +22,8 @@ const ITEMS: Item[] = [
   {
     icon: WifiOff,
     tone: "bg-info/10 text-info",
-    title: `${fmt(8)} خطوط لم يصلها الإبلاغ بعد`,
-    body: "بلا Wi-Fi ولا بريد. تصلها رسالة نصية فور عودة الخدمة.",
+    title: restored ? `${fmt(8)} خطوط بلغها الإبلاغ عند العودة` : `${fmt(8)} خطوط لم يصلها الإبلاغ بعد`,
+    body: restored ? `بلا Wi-Fi ولا بريد. وصلتها رسالة نصية ${restoredAt} مع الاستحقاق.` : "بلا Wi-Fi ولا بريد. تصلها رسالة نصية فور عودة الخدمة.",
     link: "الرسائل",
     to: "/console/messages",
   },
@@ -40,10 +43,13 @@ const ITEMS: Item[] = [
     link: "الخريطة",
     to: "/console/map",
   },
-]
+  ]
+}
 
 /** «يحتاج انتباهك»: four items, each with a link to the screen that handles it. */
 export function AttentionCard() {
+  const f = useHero()
+  const ITEMS = items(f.restored, f.restoredAt)
   return (
     <SectionCard title="يحتاج انتباهك" description={`${fmt(ITEMS.length)} بنود`} className="pb-2" contentClassName="px-0">
       <ul>

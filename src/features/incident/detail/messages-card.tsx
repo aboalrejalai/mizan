@@ -3,6 +3,7 @@ import { Check, ChevronLeft, Clock, Eye, Mail, MessageSquare, Smartphone } from 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
+import { useHero, type Hero } from "../data"
 import { SectionCard } from "../section-card"
 import { Pill } from "../status"
 
@@ -24,13 +25,14 @@ type Msg = {
 }
 
 /** The three messages of the story, as each stands at the current step. */
-function messages(step: number): Msg[] {
+function messages(f: Hero): Msg[] {
+  const step = f.step
   const back = step >= 5
   return [
     {
       title: "الإبلاغ الأول",
-      body: "«نعلم بوجود عطل في حيّك. السبب: قطع كيبل. الإصلاح المتوقع بين 12:00 و1:00 ظهرًا…»",
-      time: "9:05 ص",
+      body: `«نعلم بوجود عطل في حيّك. السبب: قطع كيبل. الإصلاح المتوقع بين ${f.eta}…»`,
+      time: f.at(3) || (f.started ? "فور تحديد الخطوط" : "—"),
       channels: ["app", "mail"],
       recipients: "45",
       reached: step >= 3 ? { count: "37", split: "31 تطبيق · 6 بريد" } : undefined,
@@ -39,7 +41,7 @@ function messages(step: number): Msg[] {
     {
       title: "التحديث",
       body: "«الإصلاح جارٍ والموعد المتوقع لم يتغير. التحديث القادم عند عودة الخدمة.»",
-      time: "11:00 ص",
+      time: f.at(4) || (f.started && !back ? f.nextUpdate : "—"),
       channels: ["app", "mail"],
       recipients: "45",
       reached: step >= 4 ? { count: "37", split: "31 تطبيق · 6 بريد" } : undefined,
@@ -48,9 +50,9 @@ function messages(step: number): Msg[] {
     {
       title: "رسالة العودة",
       body: back
-        ? "«عادت الخدمة. لم نحتسب عليك 4 ساعات، ومددنا صلاحية باقتك. شهادة الانقطاع: [رابط]»"
+        ? `«عادت الخدمة. لم نحتسب عليك ${f.duration}، ومددنا صلاحية باقتك. شهادة الانقطاع: [رابط]»`
         : "«عادت الخدمة. لم نحتسب عليك مدة الانقطاع، ومددنا صلاحية باقتك. شهادة الانقطاع: [رابط]»",
-      time: back ? "1:00 م" : "عند العودة",
+      time: back ? f.restoredAt : "عند العودة",
       channels: ["sms", "app"],
       recipients: "45",
       reached: back ? { count: "45", split: "45 SMS · 33 تطبيق" } : undefined,
@@ -60,7 +62,8 @@ function messages(step: number): Msg[] {
 }
 
 /** «الرسائل المرسلة» on the incident page. */
-export function MessagesCard({ step }: { step: number }) {
+export function MessagesCard() {
+  const f = useHero()
   return (
     <SectionCard
       title="الرسائل المرسلة"
@@ -91,7 +94,7 @@ export function MessagesCard({ step }: { step: number }) {
           </TableRow>
         </TableHeader>
         <TableBody>
-          {messages(step).map((m) => (
+          {messages(f).map((m) => (
             <TableRow key={m.title}>
               <TableCell className="max-w-[28rem] py-3.5 ps-5 whitespace-normal">
                 <p className="font-semibold">{m.title}</p>

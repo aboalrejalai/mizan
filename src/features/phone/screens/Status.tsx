@@ -4,7 +4,9 @@ import { IncidentMap } from "@/components/map/IncidentMap"
 import { INCIDENT } from "@/data/demo"
 import { cn } from "@/lib/utils"
 import { useStory } from "@/story/story"
-import { ETA, elapsed, type PhoneCustomer } from "../data"
+import { billPeriod, elapsed, outageText, type PhoneCustomer } from "../data"
+import { ETA_FROM_MIN, ETA_TO_MIN } from "@/live/time"
+import { fmt } from "@/data/demo"
 import { BellLink, Chip, PhoneCard, ScreenTitle, TopBar } from "../parts"
 
 /** Board AppStatus: cause, ETA, repair progress, next update, mini-map, «حقّك محفوظ». Follows the story step. */
@@ -53,29 +55,33 @@ function Attribution() {
   )
 }
 
-const STAGES = [
-  { label: "رُصد العطل", time: "9:00 ص" },
-  { label: "وصل الفريق", time: "9:40 ص" },
-  { label: "لحام الكيبل", time: "الآن" },
-  { label: "عودة الخدمة", time: "12:00–1:00" },
-]
+/** Restore time against the promised window: «في موعدها المتوقع», «قبل موعدها المتوقع», «بعد موعدها المتوقع». */
+function onTime(start: number, restored: number | null | undefined) {
+  if (!restored) return "في موعدها المتوقع"
+  if (restored < start + ETA_FROM_MIN * 60_000) return "قبل موعدها المتوقع"
+  return restored <= start + ETA_TO_MIN * 60_000 ? "في موعدها المتوقع" : "بعد موعدها المتوقع"
+}
 
 function Outage({ step, restored, customer }: { step: number; restored: boolean; customer: PhoneCustomer }) {
-  // Index of the stage in progress: 9:05 → team on its way, 11:05 → welding, restored → all done.
+  const { times, live } = useStory()
+  // Index of the stage in progress: notice sent → team on its way, update → welding, restored → all done.
   const current = restored ? 4 : step >= 4 ? 2 : 1
-  const stages = STAGES.map((s, i) => {
-    if (restored && i === 3) return { ...s, time: "1:00 م" }
-    if (restored && i === 2) return { ...s, time: "تم" }
-    if (!restored && step < 4 && i === 1) return { ...s, time: "في الطريق" }
-    if (!restored && step < 4 && i === 2) return { ...s, time: "" }
-    return s
-  })
+  const stages = [
+    { label: "رُصد العطل", time: times.detect },
+    { label: "وصل الفريق", time: restored || step >= 4 ? times.stepTime(4) || "تم" : "في الطريق" },
+    { label: "لحام الكيبل", time: restored ? "تم" : step >= 4 ? "الآن" : "" },
+    { label: "عودة الخدمة", time: restored ? times.restoredAt : times.eta },
+  ]
   const fill = restored ? 75 : current * 25
   return (
     <>
       <ScreenTitle
         title={restored ? "عادت الخدمة" : "عطل في حيّك"}
-        sub={restored ? `قطع كيبل ألياف · من 9:00 ص إلى ${INCIDENT.restoredAt}` : "قطع كيبل ألياف · منذ 9:00 ص"}
+        sub={
+          restored
+            ? `قطع كيبل ألياف · من ${times.detect} إلى ${times.restoredAt}`
+            : `قطع كيبل ألياف · منذ ${times.detect} · ${elapsed(times)} حتى الآن`
+        }
       />
       <PhoneCard className="p-4">
         <div className="flex items-center justify-between gap-2">
@@ -93,12 +99,12 @@ function Outage({ step, restored, customer }: { step: number; restored: boolean;
           )}
         </div>
         <div className="mt-0.5 flex items-baseline gap-2">
-          <span className="text-[32px] leading-[42px] font-bold tabular-nums">{restored ? "1:00" : "12:00 – 1:00"}</span>
-          <span className="text-[15px] text-muted-foreground">ظهرًا</span>
+          <span className="text-[32px] leading-[42px] font-bold tabular-nums">{restored ? times.restoredAt : times.eta}</span>
+          {restored ? null : <span className="text-[15px] text-muted-foreground">اليوم</span>}
         </div>
         <p className="mt-0.5 mb-3.5 text-sm leading-[21px] text-label">
           {restored
-            ? "لحم فريقنا الكيبل وعادت الأبراج الثلاثة. دام الانقطاع 4 ساعات."
+            ? `لحم فريقنا الكيبل وعادت الأبراج الثلاثة. دام الانقطاع ${outageText(times)}.`
             : step >= 4
               ? "مقاول حفر قطع كيبل التغذية قرب حيّك. فريقنا في الموقع يلحمه الآن."
               : "مقاول حفر قطع كيبل التغذية قرب حيّك. فريقنا في الطريق إلى الموقع."}
@@ -136,14 +142,13 @@ function Outage({ step, restored, customer }: { step: number; restored: boolean;
           <Clock className="size-4 shrink-0 text-muted-foreground" aria-hidden />
           <span>
             {restored ? (
-              <>آخر تحديث 1:00 م · عادت الخدمة في موعدها المتوقع</>
-            ) : step >= 4 ? (
               <>
-                آخر تحديث 11:00 ص · <b className="font-semibold text-foreground">القادم 12:00 م</b> حتى لو لم يتغير شيء
+                آخر تحديث {times.restoredAt} · عادت الخدمة {onTime(times.start, live.at[5])}
               </>
             ) : (
               <>
-                آخر تحديث 9:05 ص · <b className="font-semibold text-foreground">القادم 11:00 ص</b> حتى لو لم يتغير شيء
+                آخر تحديث {times.stepTime(step >= 4 ? 4 : 3) || times.detect} ·{" "}
+                <b className="font-semibold text-foreground">القادم {times.nextUpdate}</b> حتى لو لم يتغير شيء
               </>
             )}
           </span>
@@ -163,22 +168,30 @@ function Outage({ step, restored, customer }: { step: number; restored: boolean;
         </IncidentMap>
       </PhoneCard>
 
-      <Rights customer={customer} step={step} restored={restored} />
+      <Rights customer={customer} restored={restored} />
     </>
   )
 }
 
-function Rights({ customer, step, restored }: { customer: PhoneCustomer; step: number; restored: boolean }) {
+function Rights({ customer, restored }: { customer: PhoneCustomer; restored: boolean }) {
+  const { times, now } = useStory()
   const body = restored ? (
     customer.prepaid ? (
-      <>مددنا صلاحية باقتك <b className="font-semibold text-foreground">4 ساعات</b>، دون طلب منك.</>
+      <>مددنا صلاحية باقتك <b className="font-semibold text-foreground">{outageText(times, true)}</b>، دون طلب منك.</>
     ) : (
-      <>لم نحتسب عليك <b className="font-semibold text-foreground">4 ساعات</b>: خصم 0.83 ر.س في فاتورة ديسمبر.</>
+      <>
+        لم نحتسب عليك <b className="font-semibold text-foreground">{outageText(times, true)}</b>: خصم {fmt(times.credit, 2)} ر.س في
+        فاتورة {billPeriod(now).month}.
+      </>
     )
   ) : customer.prepaid ? (
-    <>صلاحية باقتك متوقفة منذ 9:00 ص: <b className="font-semibold text-foreground">{elapsed(step)}</b> حتى الآن تُضاف إليها.</>
+    <>
+      صلاحية باقتك متوقفة منذ {times.detect}: <b className="font-semibold text-foreground">{elapsed(times)}</b> حتى الآن تُضاف إليها.
+    </>
   ) : (
-    <>لا نحتسب عليك مدة الانقطاع: <b className="font-semibold text-foreground">{elapsed(step)}</b> حتى الآن.</>
+    <>
+      لا نحتسب عليك مدة الانقطاع: <b className="font-semibold text-foreground">{elapsed(times)}</b> حتى الآن.
+    </>
   )
   return (
     <Link

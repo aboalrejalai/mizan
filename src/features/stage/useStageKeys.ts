@@ -8,11 +8,12 @@ export function toggleFullscreen() {
 }
 
 /**
- * The presenter's remote: → or Space next, ← previous, 0 reset, F fullscreen, Esc back to the console.
- * The story is shared across tabs, so every open console and phone follows.
+ * The presenter's remote: → or Space next, ← previous, 0 reset (joined phones stay), Shift+0 reset and clear
+ * the joined phones, F fullscreen, Esc back to the console. The story lives in the live room, so every open
+ * console and phone follows.
  */
 export function useStageKeys() {
-  const { next, prev, setStep } = useStory()
+  const { next, prev, reset } = useStory()
   const navigate = useNavigate()
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -28,8 +29,9 @@ export function useStageKeys() {
           e.preventDefault()
           prev()
           break
-        case e.key === "0" || e.code === "Digit0" || e.code === "Numpad0":
-          setStep(0)
+        case e.key === "0" || e.key === ")" || e.code === "Digit0" || e.code === "Numpad0":
+          e.preventDefault()
+          reset(e.shiftKey)
           break
         case e.code === "KeyF" || e.key === "f" || e.key === "F":
           toggleFullscreen()
@@ -41,5 +43,5 @@ export function useStageKeys() {
     }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
-  }, [next, prev, setStep, navigate])
+  }, [next, prev, reset, navigate])
 }

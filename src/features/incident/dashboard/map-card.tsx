@@ -3,25 +3,23 @@ import { Map as MapIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { IncidentMap } from "@/components/map/IncidentMap"
 import { fmt, INCIDENT } from "@/data/demo"
-import { useStory } from "@/story/story"
-import { heroFacts, shortDuration } from "../data"
+import { useHero } from "../data"
 import { MapLegend } from "../map-legend"
 import { SectionCard } from "../section-card"
 
 /** «خريطة العطل» on the dashboard: compact map of the hero incident and three numbers. */
 export function DashboardMapCard() {
-  const { step } = useStory()
-  const f = heroFacts(step)
+  const f = useHero()
   const stats = f.restored
     ? [
         { value: `${fmt(3)} أبراج`, label: "عادت للعمل" },
         { value: fmt(INCIDENT.lines), label: "خطًا أُعيدت خدمته" },
-        { value: shortDuration(f.elapsed), label: "مدة الانقطاع" },
+        { value: f.short, label: `مدة الانقطاع · ${f.start}–${f.restoredAt}` },
       ]
     : [
         { value: fmt(3), label: "أبراج متوقفة" },
         { value: fmt(INCIDENT.lines), label: "خطًا متأثرًا" },
-        { value: shortDuration(f.elapsed), label: "منذ الرصد" },
+        { value: f.started ? f.short : "—", label: f.started ? `منذ الرصد ${f.start}` : "لا انقطاع" },
       ]
   return (
     <SectionCard

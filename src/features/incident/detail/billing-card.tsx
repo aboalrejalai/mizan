@@ -1,35 +1,39 @@
 import { Link } from "react-router-dom"
 import { Check, ChevronLeft, Clock, ReceiptText, Repeat, Snowflake, Wallet, type LucideIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { fmt, INCIDENT } from "@/data/demo"
-import { heroFacts } from "../data"
+import { BILL, fmt, INCIDENT } from "@/data/demo"
+import { minutesCount, useHero } from "../data"
 import { SectionCard } from "../section-card"
 import { Pill, type Tone } from "../status"
 
 type Kind = { icon: LucideIcon; title: string; count: number; desc: string; tag: { tone: Tone; icon: LucideIcon; label: string } }
 
 /** «الخطوط حسب نوع الفوترة»: postpaid vs prepaid split, and how each is made whole. */
-export function BillingCard({ step }: { step: number }) {
-  const f = heroFacts(step)
+export function BillingCard() {
+  const f = useHero()
   const postPct = Math.round((INCIDENT.postpaid / INCIDENT.lines) * 100)
   const kinds: Kind[] = [
     {
       icon: ReceiptText,
       title: "مفوتر",
       count: INCIDENT.postpaid,
-      desc: f.settled ? "لم تُحتسب 4 ساعات لكل خط في فاتورة ديسمبر." : "لا تُحتسب مدة الانقطاع في الفاتورة.",
+      desc: f.settled
+        ? `لم تُحتسب ${f.duration} لكل خط في فاتورة ${f.month}: خصم ${fmt(f.credit, 2)} ر.س على باقة ${fmt(BILL.plan)}.`
+        : "لا تُحتسب مدة الانقطاع في الفاتورة.",
       tag: f.settled
-        ? { tone: "success", icon: Check, label: `قُيّدت ${fmt(INCIDENT.postpaid * INCIDENT.durationHours)} ساعة` }
+        ? { tone: "success", icon: Check, label: `قُيّدت ${minutesCount(INCIDENT.postpaid * f.mins)} خط` }
         : { tone: "outline", icon: Clock, label: "يُقيَّد عند العودة" },
     },
     {
       icon: Wallet,
       title: "مسبق الدفع",
       count: INCIDENT.prepaid,
-      desc: f.settled ? "مُدّدت صلاحية كل باقة 4 ساعات." : "يتوقف عدّاد الصلاحية ثم تُمدَّد بمدة الانقطاع.",
+      desc: f.settled ? `مُدّدت صلاحية كل باقة ${f.duration}.` : "يتوقف عدّاد الصلاحية ثم تُمدَّد بمدة الانقطاع.",
       tag: f.settled
-        ? { tone: "success", icon: Check, label: `مُدّدت ${fmt(INCIDENT.prepaid * INCIDENT.durationHours)} ساعة` }
-        : { tone: "info", icon: Snowflake, label: "مجمّدة منذ 9:00 ص" },
+        ? { tone: "success", icon: Check, label: `مُدّدت ${minutesCount(INCIDENT.prepaid * f.mins)} خط` }
+        : f.step >= 2
+          ? { tone: "info", icon: Snowflake, label: `مجمّدة منذ ${f.at(2) || f.start}` }
+          : { tone: "outline", icon: Clock, label: "تُجمَّد عند تحديد الخطوط" },
     },
   ]
   return (

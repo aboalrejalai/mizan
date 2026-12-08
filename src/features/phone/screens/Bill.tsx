@@ -4,26 +4,29 @@ import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { fmt } from "@/data/demo"
 import { useStory } from "@/story/story"
-import { billFigures, type PhoneCustomer } from "../data"
+import { billFigures, billPeriod, dayMonth, outageText, validity, type PhoneCustomer } from "../data"
+import { INCIDENT } from "@/data/demo"
+import { PLAN_SAR, shortDate } from "@/live/time"
 import { BellLink, Chip, ListRow, Ltr, PhoneCard, ScreenTitle, TopBar } from "../parts"
 
 const demoOnly = () => toast("عرض تجريبي: لا يتم سداد أو تنزيل شيء.")
 
-/** Board AppBill: the December bill with the line «فترة انقطاع غير محتسبة · 4 ساعات». */
+/** Board AppBill: this month's bill with the line «فترة انقطاع غير محتسبة · {المدة}», on the real clock. */
 export function BillScreen({ customer }: { customer: PhoneCustomer }) {
   if (customer.prepaid) return <PrepaidBills />
   return <PostpaidBill customer={customer} />
 }
 
 function PostpaidBill({ customer }: { customer: PhoneCustomer }) {
-  const { step, phase } = useStory()
-  const credited = phase === "restored"
-  const b = billFigures(credited)
+  const { step, phase, times, now } = useStory()
+  const credited = step >= 6
+  const b = billFigures(credited, times.credit)
+  const p = billPeriod(now)
   return (
     <>
       <TopBar
         back={{ to: "/app", label: "الرئيسية" }}
-        title="فاتورة ديسمبر"
+        title={`فاتورة ${p.month}`}
         action={
           <button
             type="button"
@@ -41,7 +44,7 @@ function PostpaidBill({ customer }: { customer: PhoneCustomer }) {
             <span className="text-[13px] leading-[18px] text-muted-foreground">المبلغ المستحق</span>
             <span className="inline-flex h-[22px] items-center gap-1 rounded-full border bg-muted/60 px-2 text-xs font-medium text-label">
               <CalendarClock className="size-3" aria-hidden />
-              تستحق 1 يناير
+              تستحق {p.due}
             </span>
           </div>
           <div className="mt-1 flex items-baseline gap-2 tabular-nums">
@@ -49,7 +52,7 @@ function PostpaidBill({ customer }: { customer: PhoneCustomer }) {
             <span className="text-[15px] text-muted-foreground">ر.س</span>
           </div>
           <p className="mt-0.5 text-[13px] leading-[18px] text-muted-foreground">
-            {customer.plan} · <Ltr>{customer.line}</Ltr> · 1–31 ديسمبر 2026
+            {customer.plan} · <Ltr>{customer.line}</Ltr> · 1–{p.lastDay} {p.month} {p.year}
           </p>
         </PhoneCard>
 
@@ -61,16 +64,22 @@ function PostpaidBill({ customer }: { customer: PhoneCustomer }) {
               <div className="flex items-start justify-between gap-2">
                 <span className="flex items-center gap-1.5 text-[15px] leading-[22px] font-semibold text-primary-active">
                   <Scale className="size-4 shrink-0" aria-hidden />
-                  فترة انقطاع غير محتسبة · 4 ساعات
+                  فترة انقطاع غير محتسبة · {outageText(times)}
                 </span>
                 <span className="font-semibold whitespace-nowrap text-primary-active tabular-nums">{fmt(b.credit, 2)} −</span>
               </div>
-              <p className="ms-[22px] text-xs leading-4 text-primary-active/70">7 ديسمبر، 9:00 ص – 1:00 م · حي الياسمين</p>
+              <p className="ms-[22px] text-xs leading-4 text-primary-active/70">
+                {dayMonth(times.start)}، {times.detect} – {times.restoredAt} · {INCIDENT.place}
+              </p>
             </div>
           ) : step >= 1 ? (
             <div className="my-1.5 flex items-start gap-2 rounded-xl bg-(--status-info-bg) px-3 py-2.5 text-[13px] leading-[19px] text-label">
               <Info className="mt-0.5 size-4 shrink-0 text-info" aria-hidden />
-              <span>انقطاع قائم في حيّك منذ 9:00 ص. لن نحتسب مدته، ويظهر خصمها هنا تلقائيًا عند عودة الخدمة.</span>
+              <span>
+                {phase === "restored"
+                  ? `عادت الخدمة بعد ${outageText(times)}. يظهر هنا خصم ${fmt(times.credit, 2)} ر.س تلقائيًا خلال دقائق.`
+                  : `انقطاع قائم في حيّك منذ ${times.detect}. لن نحتسب مدته، ويظهر خصمها هنا تلقائيًا عند عودة الخدمة.`}
+              </span>
             </div>
           ) : null}
           <Line label="المجموع قبل الضريبة" value={fmt(b.sub, 2)} />
@@ -89,7 +98,8 @@ function PostpaidBill({ customer }: { customer: PhoneCustomer }) {
             <div className="min-w-0 flex-1">
               <p className="text-[15px] leading-[22px] font-semibold">كيف حُسب الخصم؟</p>
               <p className="text-[13px] leading-[19px] text-muted-foreground">
-                150 ر.س ÷ 720 ساعة في الشهر × 4 ساعات انقطاع = 0.83 ر.س. قُيّد تلقائيًا عند عودة الخدمة.
+                {fmt(PLAN_SAR)} ر.س ÷ {fmt(30 * 24 * 60)} دقيقة في الشهر × مدة الانقطاع ({outageText(times)}) ={" "}
+                {fmt(times.credit, 2)} ر.س. قُيّد تلقائيًا بعد عودة الخدمة.
               </p>
               {step >= 7 ? (
                 <Link to="/app/certificate" className="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-primary">
@@ -124,7 +134,8 @@ function Line({ label, sub, value }: { label: string; sub?: string; value: strin
 
 /** Prepaid lines have no bill: the tab shows the plan's renewals and the validity extension. */
 function PrepaidBills() {
-  const { phase } = useStory()
+  const { step, times, live, now } = useStory()
+  const v = validity(live.at, now)
   return (
     <>
       <TopBar action={<BellLink />} />
@@ -133,15 +144,15 @@ function PrepaidBills() {
         <PhoneCard className="px-4">
           <h2 className="pt-3 pb-1 text-[13px] leading-[18px] font-semibold text-muted-foreground">سجل باقتك</h2>
           <ul>
-            {phase === "restored" ? (
+            {step >= 6 ? (
               <ListRow
                 icon={<Snowflake aria-hidden />}
-                title="تمديد الصلاحية · 4 ساعات"
-                sub="7 ديسمبر · مدة الانقطاع، دون طلب منك"
+                title={`تمديد الصلاحية · ${outageText(times)}`}
+                sub={`${dayMonth(times.start)} · مدة الانقطاع، دون طلب منك`}
                 trailing={<Chip tone="success">مجانًا</Chip>}
               />
             ) : null}
-            <ListRow tone="muted" icon={<CreditCard aria-hidden />} title="تجديد باقة 30 يومًا · 20 جيجا" sub="22 نوفمبر 2026" last />
+            <ListRow tone="muted" icon={<CreditCard aria-hidden />} title="تجديد باقة 30 يومًا · 20 جيجا" sub={shortDate(v.began)} last />
           </ul>
         </PhoneCard>
         <Button asChild variant="outline" className="h-[50px] w-full rounded-[14px] bg-card text-base font-semibold">

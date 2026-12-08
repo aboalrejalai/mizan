@@ -8,8 +8,11 @@ import { INCIDENT, OPERATOR } from "@/data/demo"
 import { cn } from "@/lib/utils"
 import { TONE_CHIP, TONE_DOT, type Tone } from "./theme"
 
-export function StageHeader({ step, clock, status }: { step: number; clock: string; status: { text: string; tone: Tone } }) {
-  const [time, ...rest] = clock.split(" ")
+const DAY = new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-latn", { weekday: "long", day: "numeric", month: "long" })
+
+/** Header: Mizan, the incident and its live status, and the real clock and date of the demo. */
+export function StageHeader({ step, clock, now, status }: { step: number; clock: string; now: number; status: { text: string; tone: Tone } }) {
+  const [time, ...rest] = clock.split(/\s+/)
   const title = step === 0 ? `مراقبة الشبكة · ${INCIDENT.place}، ${INCIDENT.city}` : `${INCIDENT.title} · ${INCIDENT.place}، ${INCIDENT.city}`
   return (
     <header className="flex h-16 shrink-0 items-center gap-4 border-b px-6">
@@ -57,7 +60,7 @@ export function StageHeader({ step, clock, status }: { step: number; clock: stri
           </motion.span>
         </AnimatePresence>
         <span className="text-sm text-muted-foreground">
-          {rest.join(" ")} · الاثنين 7 ديسمبر
+          {rest.join(" ")} · {DAY.format(now)}
         </span>
       </div>
       <Button asChild variant="outline" className="h-9 rounded-lg bg-card px-4 shadow-e1 hover:bg-muted">

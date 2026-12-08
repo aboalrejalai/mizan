@@ -3,13 +3,13 @@ import { Link } from "react-router-dom"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
 import { OPERATOR } from "@/data/demo"
 import { useStory } from "@/story/story"
-import { notesFor, type PhoneCustomer } from "../data"
+import { useNotes, type PhoneCustomer } from "../data"
 import { PhoneCard, ScreenTitle, TopBar } from "../parts"
 
 /** The messages the operator sent this line so far, newest first; driven by the story step. */
 export function NotificationsScreen({ customer }: { customer: PhoneCustomer }) {
   const { step } = useStory()
-  const notes = notesFor(customer)
+  const notes = useNotes(customer)
     .filter((n) => n.step <= step)
     .reverse()
   return (

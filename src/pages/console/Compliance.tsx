@@ -25,11 +25,17 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { fmt } from "@/data/demo"
 import { useStory } from "@/story/story"
-import { AUDIT, AUDIT_TABS, AUDIT_TODAY_TOTAL, RANKING, REPORT, type AuditCategory, type Tone } from "@/features/ops/audit-data"
+import { AUDIT_CHAIN_LENGTH, AUDIT_TABS, AUDIT_TODAY_TOTAL, auditEvents, RANKING, REPORT, type AuditCategory, type AuditEvent, type Tone } from "@/features/ops/audit-data"
+import { monthOf, useHero } from "@/features/incident/data"
 import { auditCsv, downloadReport, type ReportFormat } from "@/features/ops/report"
 import { Ltr, Pager, Pill, Section, download } from "@/features/ops/shared"
 
-const PERIODS = ["1–7 ديسمبر 2026", "نوفمبر 2026", "آخر 30 يومًا"]
+/** Report periods relative to today: this month so far, last month, the last 30 days. */
+function periods(now: number) {
+  const d = new Date(now)
+  const last = new Date(d.getFullYear(), d.getMonth() - 1, 15).getTime()
+  return [`1–${fmt(d.getDate())} ${monthOf(now)}`, monthOf(last), "آخر 30 يومًا"]
+}
 
 const TILE: Record<Tone, string> = {
   info: "bg-info/10 text-info",
@@ -40,12 +46,15 @@ const TILE: Record<Tone, string> = {
 }
 
 export default function CompliancePage() {
-  const { step } = useStory()
+  const { now } = useStory()
+  const hero = useHero()
+  const events = auditEvents(hero)
+  const PERIODS = periods(now)
   const [period, setPeriod] = useState(PERIODS[0])
   const [format, setFormat] = useState<ReportFormat>("pdf")
 
   const getReport = () => {
-    if (downloadReport(format, period, step) === false) toast.error("اسمح بالنوافذ المنبثقة لحفظ التقرير بصيغة PDF.")
+    if (downloadReport(format, period, events, now) === false) toast.error("اسمح بالنوافذ المنبثقة لحفظ التقرير بصيغة PDF.")
   }
 
   return (
@@ -147,14 +156,14 @@ export default function CompliancePage() {
             </Button>
           </div>
           <p className="text-xs text-muted-foreground">
-            3 أعطال نشطة تدخل التقرير عند إغلاقها. آخر تصدير: 1 ديسمبر، نوف الشمري.
+            3 أعطال نشطة تدخل التقرير عند إغلاقها. آخر تصدير: 1 {monthOf(now).split(" ")[0]}، نوف الشمري.
           </p>
         </Section>
 
         <Ranking />
       </div>
 
-      <AuditLog step={step} />
+      <AuditLog events={events} />
     </>
   )
 }
@@ -211,12 +220,11 @@ function Ranking() {
   )
 }
 
-function AuditLog({ step }: { step: number }) {
+function AuditLog({ events: happened }: { events: AuditEvent[] }) {
   const [tab, setTab] = useState<"all" | AuditCategory>("all")
   const [q, setQ] = useState("")
   const [day, setDay] = useState("today")
 
-  const happened = AUDIT.filter((e) => e.step <= step)
   const rows = useMemo(() => {
     if (day !== "today") return []
     const term = q.trim().toUpperCase()
@@ -228,7 +236,7 @@ function AuditLog({ step }: { step: number }) {
   }, [happened, tab, q, day])
 
   const unfiltered = tab === "all" && !q.trim()
-  const total = unfiltered ? AUDIT_TODAY_TOTAL - (AUDIT.length - happened.length) : rows.length
+  const total = unfiltered ? AUDIT_TODAY_TOTAL - (AUDIT_CHAIN_LENGTH - happened.length) : rows.length
 
   return (
     <Section

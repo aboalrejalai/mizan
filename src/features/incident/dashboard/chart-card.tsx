@@ -3,6 +3,7 @@ import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { fmt } from "@/data/demo"
+import { useStory } from "@/story/story"
 import { chartSeries } from "../data"
 import { SectionCard } from "../section-card"
 
@@ -20,7 +21,9 @@ const RANGES = [
 /** «الخطوط المتأثرة وأداء الحقوق»: daily affected lines vs lines settled automatically. */
 export function AffectedChartCard() {
   const [days, setDays] = useState<7 | 30 | 90>(30)
-  const data = useMemo(() => chartSeries(days), [days])
+  const { now } = useStory()
+  const today = new Date(now).toDateString()
+  const data = useMemo(() => chartSeries(days, new Date(today).getTime()), [days, today])
   const totals = useMemo(
     () => ({
       affected: data.reduce((n, d) => n + d.affected, 0),

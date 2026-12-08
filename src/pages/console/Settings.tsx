@@ -26,7 +26,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { OPERATOR, fmt } from "@/data/demo"
-import { useStory } from "@/story/story"
+import { useHero } from "@/features/incident/data"
 import { Pill, Section, SettingRow } from "@/features/ops/shared"
 
 type Tab = "general" | "integrations" | "members" | "notifications" | "security"
@@ -171,8 +171,8 @@ function OperatorCard() {
 }
 
 function SourcesCard() {
-  const { step } = useStory()
-  const lastEvent = step >= 5 ? "1:00 م" : step >= 1 ? "9:00 ص" : "8:20 ص"
+  const hero = useHero()
+  const lastEvent = hero.step >= 5 ? hero.restoredAt : hero.step >= 1 ? hero.at(1) : "قبل دقائق"
   const sources = [
     { icon: Activity, title: "نظام مراقبة الشبكة", hint: `مصدر أحداث الأعطال · آخر حدث ${lastEvent}`, state: "متصل · محاكاة", on: true },
     { icon: ReceiptText, title: "نظام الفوترة", hint: "قيود عدم الاحتساب وتمديد الصلاحية", state: "متصل · محاكاة", on: true },

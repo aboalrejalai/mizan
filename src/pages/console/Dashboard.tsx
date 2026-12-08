@@ -4,7 +4,7 @@ import { toast } from "sonner"
 import { PageHeader } from "@/components/shell/page-header"
 import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { INCIDENT } from "@/data/demo"
+import { longDate } from "@/live/time"
 import { useStory } from "@/story/story"
 import { DashboardKpis } from "@/features/incident/dashboard/dashboard-kpis"
 import { LiveIncidentsCard } from "@/features/incident/dashboard/live-incidents-card"
@@ -14,13 +14,13 @@ import { AttentionCard } from "@/features/incident/dashboard/attention-card"
 
 // Board: design/Main.dc.html (لوحة التحكم).
 export default function DashboardPage() {
-  const { clock } = useStory()
+  const { clock, now } = useStory()
   return (
     <>
       <PageHeader
         icon={LayoutDashboard}
         title="لوحة التحكم"
-        description={`${INCIDENT.date} · آخر تحديث ${clock} · المؤشرات لآخر 30 يومًا`}
+        description={`${longDate(now)} · آخر تحديث ${clock} · المؤشرات لآخر 30 يومًا`}
         actions={
           <>
             <Select dir="rtl" defaultValue="30">

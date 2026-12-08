@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom"
 import { INCIDENT, OPERATOR, fmt } from "@/data/demo"
 import { useStory } from "@/story/story"
 import { Ltr } from "../parts"
+import { outageText } from "../data"
 
 /**
  * Board AppSms: the text a line without the app (and without Wi-Fi) gets when the network comes back.
@@ -11,7 +12,7 @@ import { Ltr } from "../parts"
  */
 export function SmsScreen() {
   const navigate = useNavigate()
-  const { phase } = useStory()
+  const { phase, times } = useStory()
   const sent = phase === "restored"
   return (
     <div className="flex min-h-full flex-col bg-card">
@@ -33,15 +34,15 @@ export function SmsScreen() {
       <main className="flex flex-1 flex-col gap-2 px-3.5 pt-3.5 pb-2">
         {sent ? (
           <>
-            <span className="self-center text-xs leading-4 text-muted-foreground">رسالة نصية · اليوم 1:00 م</span>
+            <span className="self-center text-xs leading-4 text-muted-foreground">رسالة نصية · اليوم {times.restoredAt}</span>
             <Bubble>
-              انقطعت الخدمة في حيّك اليوم من 9:00 ص إلى 1:00 م بسبب قطع كيبل، وتعذّر إبلاغك وقتها لأن خطك كان بلا شبكة.
+              انقطعت الخدمة في حيّك اليوم من {times.detect} إلى {times.restoredAt} بسبب قطع كيبل، وتعذّر إبلاغك وقتها لأن خطك كان بلا شبكة.
             </Bubble>
             <Bubble>
-              عادت الخدمة. لم نحتسب عليك 4 ساعات، ومددنا صلاحية باقتك. شهادة الانقطاع:{" "}
+              عادت الخدمة. لم نحتسب عليك {outageText(times, true)}، ومددنا صلاحية باقتك. شهادة الانقطاع:{" "}
               <Ltr className="text-info underline">op.example/c/4172</Ltr>
             </Bubble>
-            <span className="self-start px-2 text-xs leading-4 text-muted-foreground">1:00 م</span>
+            <span className="self-start px-2 text-xs leading-4 text-muted-foreground">{times.restoredAt}</span>
           </>
         ) : (
           <span className="mt-6 self-center text-center text-[13px] leading-5 text-muted-foreground">

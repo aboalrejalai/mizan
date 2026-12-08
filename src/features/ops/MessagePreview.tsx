@@ -24,10 +24,10 @@ function Body({ text }: { text: string }) {
 }
 
 /** The phone preview on the Messages board: SMS, app push, or email, in Arabic or English. */
-export function MessagePreview({ ar, en, at, title }: { ar: string; en: string; at: string; title: string }) {
+export function MessagePreview({ ar, en, at, title, values }: { ar: string; en: string; at: string; title: string; values: Record<string, string> }) {
   const [kind, setKind] = useState<Kind>("sms")
   const [lang, setLang] = useState<"ar" | "en">("ar")
-  const text = fill(lang === "ar" ? ar : en)
+  const text = fill(lang === "ar" ? ar : en, values)
   const dir = lang === "ar" ? "rtl" : "ltr"
 
   return (
@@ -56,7 +56,7 @@ export function MessagePreview({ ar, en, at, title }: { ar: string; en: string; 
               <span className="text-sm font-semibold">{OPERATOR.name}</span>
             </div>
             <div className="flex flex-1 flex-col gap-2 p-3" dir={dir}>
-              <span className="text-center text-xs text-muted-foreground">اليوم {at}</span>
+              <span className="text-center text-xs text-muted-foreground">{/^\d/.test(at) ? `اليوم ${at}` : at}</span>
               <div className="me-6 rounded-2xl rounded-ss-sm bg-muted px-3 py-2 text-sm leading-relaxed">
                 <Body text={text} />
               </div>
@@ -69,7 +69,7 @@ export function MessagePreview({ ar, en, at, title }: { ar: string; en: string; 
         )}
         {kind === "push" && (
           <div className="flex flex-1 flex-col gap-3 bg-muted/60 p-3 pt-10">
-            <span className="text-center text-4xl font-light tabular-nums">{at.replace(/ [صم]$/, "")}</span>
+            <span className="text-center text-4xl font-light tabular-nums">{/^\d/.test(at) ? at.replace(/\s?[صم]$/, "") : "—"}</span>
             <div className="rounded-2xl bg-card p-3 shadow-sm" dir={dir}>
               <div className="mb-1 flex items-center gap-2 text-xs text-muted-foreground">
                 <span className="flex size-5 items-center justify-center rounded-md bg-primary text-primary-foreground">

@@ -25,6 +25,7 @@ export function AccountScreen({ customer }: { customer: PhoneCustomer }) {
           </div>
         </PhoneCard>
 
+        {customer.visitor ? null : (
         <PhoneCard className="gap-2 p-4">
           <p className="text-[13px] leading-[18px] font-semibold text-muted-foreground">العميل في هذا العرض</p>
           <ToggleGroup
@@ -42,11 +43,12 @@ export function AccountScreen({ customer }: { customer: PhoneCustomer }) {
             {Object.values(PHONE_CUSTOMERS).map((c) => (
               <ToggleGroupItem key={c.id} value={c.id} className="h-11 flex-1 flex-col gap-0 leading-4">
                 <span className="text-sm font-semibold">{c.name}</span>
-                <span className="text-[11px] text-muted-foreground">{c.prepaid ? "مسبق الدفع" : c.id === "reem" ? "تعمل عن بُعد" : "مفوتر"}</span>
+                <span className="text-[11px] text-muted-foreground">{c.label}</span>
               </ToggleGroupItem>
             ))}
           </ToggleGroup>
         </PhoneCard>
+        )}
 
         <PhoneCard className="px-4">
           <ul>

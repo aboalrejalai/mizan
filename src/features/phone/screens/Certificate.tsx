@@ -7,6 +7,8 @@ import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/
 import { Spinner } from "@/components/ui/spinner"
 import { INCIDENT, OPERATOR } from "@/data/demo"
 import { useStory } from "@/story/story"
+import { longDate } from "@/live/time"
+import { outageText } from "../data"
 import type { PhoneCustomer } from "../data"
 import { BellLink, InfoRow, ListRow, Ltr, PhoneCard, ScreenTitle, TopBar } from "../parts"
 
@@ -44,8 +46,9 @@ function BackButton() {
 
 /** Board AppCertificate: the signed outage certificate with a real QR to /verify/<id>. */
 export function CertificateScreen({ customer }: { customer: PhoneCustomer }) {
-  const { step, phase } = useStory()
+  const { step, phase, times, live } = useStory()
   const id = customer.certId
+  const to = live.at[5] ?? times.start
   return (
     <div className="flex min-h-full flex-col">
       <TopBar
@@ -99,9 +102,10 @@ export function CertificateScreen({ customer }: { customer: PhoneCustomer }) {
               <InfoRow label="رقم الشهادة" value={<Ltr>{id}</Ltr>} />
               <InfoRow label="الخط" value={<Ltr>{customer.line}</Ltr>} />
               <InfoRow label="المنطقة" value={`${INCIDENT.place}، ${INCIDENT.city}`} />
-              <InfoRow label="من" value="الاثنين 7 ديسمبر 2026 · 9:00 ص" />
-              <InfoRow label="إلى" value="الاثنين 7 ديسمبر 2026 · 1:00 م" />
-              <InfoRow label="المدة" value="4 ساعات" last />
+              <InfoRow label="من" value={`${times.date} · ${times.detect}`} />
+              <InfoRow label="إلى" value={`${longDate(to)} · ${times.restoredAt}`} />
+              <InfoRow label="المدة" value={outageText(times)} />
+              <InfoRow label="صدرت" value={`${times.dateShort} · ${times.stepTime(7)}`} last />
             </div>
             <p className="border-t border-muted bg-muted/50 px-4 pt-2.5 pb-3.5 text-xs leading-[18px] text-muted-foreground">
               تثبت انقطاع الخدمة عن الخط، ولا تثبت ما كان يفعله صاحبه. رقم الحالة <Ltr>{INCIDENT.ref}</Ltr>.
@@ -147,7 +151,7 @@ function Pending({ restored }: { restored: boolean }) {
 
 /** Certificates tab: the customer's certificates (one after this outage, from step 7). */
 export function CertificatesScreen({ customer }: { customer: PhoneCustomer }) {
-  const { step, phase } = useStory()
+  const { step, phase, times } = useStory()
   return (
     <>
       <TopBar action={<BellLink />} />
@@ -161,7 +165,7 @@ export function CertificatesScreen({ customer }: { customer: PhoneCustomer }) {
                 title={`قطع كيبل · ${INCIDENT.place}`}
                 sub={
                   <>
-                    <Ltr>{customer.certId}</Ltr> · 7 ديسمبر · 4 ساعات
+                    <Ltr>{customer.certId}</Ltr> · {times.dateShort} · {outageText(times)}
                   </>
                 }
                 to="/app/certificate"

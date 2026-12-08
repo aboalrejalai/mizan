@@ -25,7 +25,8 @@ import { INCIDENT, fmt } from "@/data/demo"
 import { useStory } from "@/story/story"
 import { MessagePreview } from "@/features/ops/MessagePreview"
 import { TemplateBody } from "@/features/ops/TemplateEditor"
-import { TEMPLATES, countLabel, type TemplateId } from "@/features/ops/messages-data"
+import { TEMPLATES, countLabel, liveValues, templateAt, type TemplateId } from "@/features/ops/messages-data"
+import { useHero } from "@/features/incident/data"
 import { Pill, Section, StatStrip } from "@/features/ops/shared"
 
 const CHANNELS = [
@@ -44,14 +45,15 @@ export default function MessagesPage() {
 
   const t = TEMPLATES.find((x) => x.id === selected)!
   const body = bodies[selected]
-  const edited = body.ar !== t.ar || body.en !== t.en
-  const counts = !edited && t.counts ? t.counts : [countLabel(body.ar, true), countLabel(body.en, false)]
+  const hero = useHero()
+  const values = liveValues(hero)
+  const counts = [countLabel(body.ar, true, values), countLabel(body.en, false, values)]
   const restored = phase === "restored"
   let priority = 0
 
   const status = (id: TemplateId) => {
-    if (id === "restore") return restored ? { tone: "success" as const, text: "أُرسلت 1:00 م" } : { tone: "warning" as const, text: "مجدولة" }
-    if (id === "update" && step >= 1 && step < 4) return { tone: "warning" as const, text: "مجدولة 11:00 ص" }
+    if (id === "restore") return restored ? { tone: "success" as const, text: `أُرسلت ${hero.restoredAt}` } : { tone: "warning" as const, text: "مجدولة" }
+    if (id === "update" && step >= 1 && step < 4) return { tone: "warning" as const, text: `مجدولة ${hero.nextUpdate}` }
     return { tone: "success" as const, text: "مفعّل" }
   }
   const st = status(selected)
@@ -239,16 +241,16 @@ export default function MessagesPage() {
           description={`كما تظهر للعميل في عطل ${INCIDENT.place}`}
           className="lg:col-span-2 xl:col-span-1"
         >
-          <MessagePreview key={selected} ar={body.ar} en={body.en} at={t.at} title={t.title} />
+          <MessagePreview key={selected} ar={body.ar} en={body.en} at={templateAt(t.id, hero)} title={t.title} values={values} />
         </Section>
       </div>
 
-      <Delivery step={step} />
+      <Delivery step={step} restoredAt={hero.restoredAt} />
     </>
   )
 }
 
-function Delivery({ step }: { step: number }) {
+function Delivery({ step, restoredAt }: { step: number; restoredAt: string }) {
   const notified = step >= 3
   const segs = [
     { n: 31, label: "التطبيق عبر Wi-Fi · 31 خطًا", cls: "bg-primary" },
@@ -290,7 +292,7 @@ function Delivery({ step }: { step: number }) {
           {step >= 5 ? (
             <>
               <Pill tone="success" dot>
-                أُرسلت 1:00 م
+                أُرسلت {restoredAt}
               </Pill>
               <span className="text-muted-foreground">وصلت 45 من 45، منها 8 خطوط بلغها الإبلاغ الأول متأخرًا برسالة نصية.</span>
             </>

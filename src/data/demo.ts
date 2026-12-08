@@ -13,6 +13,11 @@ export const INCIDENT = {
   cause: "مقاول حفر قطع كيبل التغذية على طريق الملك عبدالعزيز",
   causeTag: "قطع كيبل · طرف ثالث",
   severity: "high" as const,
+  /*
+   * date / start / eta / restoredAt / durationHours / lineHours (and BILL.credit) are the old fixed story of the
+   * boards, kept for reference only. Live screens read the real demo clock instead: useStory().times
+   * (src/live/time.ts) and useHero() (src/features/incident/data.ts).
+   */
   date: "الاثنين 7 ديسمبر 2026",
   start: "9:00 ص",
   eta: "12:00–1:00 م",

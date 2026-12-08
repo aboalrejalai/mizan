@@ -30,19 +30,18 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { INCIDENT, fmt } from "@/data/demo"
 import { useStory } from "@/story/story"
 import { toCsv } from "@/app/operator/export/csv"
-import { CHANNEL_LABEL, KIND_LABEL, LINES, type Channel, type Line } from "@/features/ops/lines-data"
+import { CHANNEL_LABEL, KIND_LABEL, LINES, untilText, type Channel, type Line } from "@/features/ops/lines-data"
+import { minutesCount, useHero, type Hero } from "@/features/incident/data"
 import { Ltr, Pager, Pill, StatStrip, download } from "@/features/ops/shared"
 
 const PAGE = 10
 type Filter = "all" | "postpaid" | "prepaid" | "repeat"
 
-/** Minutes since the 9:00 detection at each story step (live moments only). */
-const ELAPSED: Record<number, string> = { 2: "2 د", 3: "5 د", 4: "2 س 5 د" }
-
 const CHANNEL_ICON: Record<Channel, typeof Mail> = { app: Smartphone, email: Mail, sms: MessageSquare }
 
 export default function LinesPage() {
   const { step } = useStory()
+  const hero = useHero()
   const [filter, setFilter] = useState<Filter>("all")
   const [q, setQ] = useState("")
   const [tower, setTower] = useState("all")
@@ -82,8 +81,8 @@ export default function LinesPage() {
           l.plan,
           l.tower,
           CHANNEL_LABEL[l.channel],
-          step >= 5 ? (l.kind === "postpaid" ? "4 ساعات غير محتسبة" : "تمديد 4 ساعات") : "جارٍ",
-          settled ? (l.kind === "postpaid" ? "فاتورة ديسمبر" : l.until ?? "") : "",
+          step >= 5 ? (l.kind === "postpaid" ? `${hero.duration} غير محتسبة` : `تمديد ${hero.duration}`) : "جارٍ",
+          settled ? (l.kind === "postpaid" ? `فاتورة ${hero.month}` : untilText(l, hero)) : "",
           l.repeats,
           step >= 7 ? l.cert : "",
         ]),
@@ -125,13 +124,13 @@ export default function LinesPage() {
             icon: ReceiptText,
             label: "مفوتر",
             value: fmt(step >= 2 ? INCIDENT.postpaid : 0),
-            footer: settled ? "112 ساعة لم تُحتسب" : "تُحتسب المدة عند عودة الخدمة",
+            footer: settled ? `${minutesCount(INCIDENT.postpaid * hero.mins)} لم تُحتسب` : "تُحتسب المدة عند عودة الخدمة",
           },
           {
             icon: Wallet,
             label: "مسبق الدفع",
             value: fmt(step >= 2 ? INCIDENT.prepaid : 0),
-            footer: settled ? "68 ساعة تمديد صلاحية" : "الصلاحية مجمّدة أثناء العطل",
+            footer: settled ? `${minutesCount(INCIDENT.prepaid * hero.mins)} تمديد صلاحية` : "الصلاحية مجمّدة أثناء العطل",
           },
           {
             icon: Scale,
@@ -233,7 +232,7 @@ export default function LinesPage() {
               </TableHeader>
               <TableBody>
                 {visible.map((l) => (
-                  <LineRow key={l.cert} line={l} step={step} />
+                  <LineRow key={l.cert} line={l} hero={hero} />
                 ))}
                 {visible.length === 0 && (
                   <TableRow>
@@ -269,7 +268,8 @@ export default function LinesPage() {
   )
 }
 
-function LineRow({ line: l, step }: { line: Line; step: number }) {
+function LineRow({ line: l, hero }: { line: Line; hero: Hero }) {
+  const step = hero.step
   const ChannelIcon = CHANNEL_ICON[l.channel]
   const postpaid = l.kind === "postpaid"
   const cell = "px-3 py-3 first:ps-4 last:pe-4"
@@ -303,16 +303,16 @@ function LineRow({ line: l, step }: { line: Line; step: number }) {
               {CHANNEL_LABEL[l.channel]}
             </span>
             <span className="text-xs text-muted-foreground">
-              {l.channel !== "sms" ? "9:05 ص" : step >= 5 ? "1:00 م" : "بانتظار العودة"}
+              {l.channel !== "sms" ? hero.at(3) : step >= 5 ? hero.restoredAt : "بانتظار العودة"}
             </span>
           </div>
         )}
       </TableCell>
       <TableCell className={cell}>
         {step >= 5 ? (
-          <span className="font-semibold">{postpaid ? "4 ساعات غير محتسبة" : "تمديد 4 ساعات"}</span>
+          <span className="font-semibold">{postpaid ? `${hero.duration} غير محتسبة` : `تمديد ${hero.duration}`}</span>
         ) : postpaid ? (
-          <span className="text-muted-foreground">الانقطاع جارٍ · {ELAPSED[step]}</span>
+          <span className="text-muted-foreground">الانقطاع جارٍ · {hero.short}</span>
         ) : (
           <span className="text-info">الصلاحية مجمّدة</span>
         )}
@@ -321,7 +321,7 @@ function LineRow({ line: l, step }: { line: Line; step: number }) {
         {step >= 6 ? (
           <span className="flex items-center gap-1.5 text-success">
             <Check className="size-4" />
-            {postpaid ? "فاتورة ديسمبر" : l.until}
+            {postpaid ? `فاتورة ${hero.month}` : untilText(l, hero)}
           </span>
         ) : (
           <span className="flex items-center gap-1.5 text-muted-foreground">

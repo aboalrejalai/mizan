@@ -4,12 +4,16 @@ import { Link, useNavigate } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { useStory } from "@/story/story"
-import type { PhoneCustomer } from "../data"
+import { billPeriod, dayMonth, outageText, validity, type PhoneCustomer } from "../data"
+import { fmt } from "@/data/demo"
+import { hm } from "@/live/time"
 import { ListRow, Ltr, PhoneCard } from "../parts"
 
-/** Board AppRestored: «عادت الخدمة · لم نحتسب عليك 4 ساعات». Prepaid lines get the validity variant. */
+/** Board AppRestored: «عادت الخدمة · لم نحتسب عليك {المدة}». Prepaid lines get the validity variant. Real times. */
 export function RestoredScreen({ customer }: { customer: PhoneCustomer }) {
-  const { step } = useStory()
+  const { step, times, live, now } = useStory()
+  const v = validity(live.at, now)
+  const dur = outageText(times, true)
   const navigate = useNavigate()
   const certReady = step >= 7
   const [vote, setVote] = useState<"up" | "down" | null>(null)
@@ -33,18 +37,18 @@ export function RestoredScreen({ customer }: { customer: PhoneCustomer }) {
             </span>
           </span>
           <h1 className="mt-[22px] text-[30px] leading-10 font-bold">عادت الخدمة</h1>
-          <p className="mt-1 text-[15px] leading-[22px] text-muted-foreground">دام الانقطاع 4 ساعات، من 9:00 ص إلى 1:00 م.</p>
+          <p className="mt-1 text-[15px] leading-[22px] text-muted-foreground">دام الانقطاع {outageText(times)}، من {times.detect} إلى {times.restoredAt}.</p>
         </div>
 
         <section className="rounded-2xl bg-primary px-4 py-[18px] text-center text-primary-foreground">
           <span className="block text-sm leading-5 text-primary-foreground/85">
             {customer.prepaid ? "أضفنا إلى صلاحية باقتك" : "لم نحتسب عليك"}
           </span>
-          <span className="block text-[44px] leading-[54px] font-bold">4 ساعات</span>
+          <span className="block text-[44px] leading-[54px] font-bold">{dur}</span>
           <span className="block text-sm leading-5 text-primary-foreground/85">
             {customer.prepaid
-              ? "تنتهي باقتك 22 ديسمبر 6:30 م بدل 2:30 م، دون طلب منك"
-              : "خصم 0.83 ر.س في فاتورة ديسمبر، دون طلب منك"}
+              ? `تنتهي باقتك ${dayMonth(v.extendedTo)} ${hm(v.extendedTo)} بدل ${hm(v.ends)}، دون طلب منك`
+              : `خصم ${fmt(times.credit, 2)} ر.س في فاتورة ${billPeriod(now).month}، دون طلب منك`}
           </span>
         </section>
 
@@ -52,9 +56,9 @@ export function RestoredScreen({ customer }: { customer: PhoneCustomer }) {
           <h2 className="pt-3 pb-1 text-[13px] leading-[18px] font-semibold text-muted-foreground">ما فعلناه لك</h2>
           <ul>
             {customer.prepaid ? (
-              <ListRow icon={<Snowflake aria-hidden />} title="تمديد صلاحية باقتك" sub="مدة الانقطاع مضافة · 4 ساعات" to="/app" />
+              <ListRow icon={<Snowflake aria-hidden />} title="تمديد صلاحية باقتك" sub={`مدة الانقطاع مضافة · ${outageText(times)}`} to="/app" />
             ) : (
-              <ListRow icon={<FileText aria-hidden />} title="سطر في فاتورتك" sub="فترة انقطاع غير محتسبة · 4 ساعات" to="/app/bill" />
+              <ListRow icon={<FileText aria-hidden />} title="سطر في فاتورتك" sub={`فترة انقطاع غير محتسبة · ${outageText(times)}`} to="/app/bill" />
             )}
             <ListRow
               icon={<FileBadge aria-hidden />}

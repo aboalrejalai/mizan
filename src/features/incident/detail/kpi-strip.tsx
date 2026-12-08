@@ -3,18 +3,20 @@ import { BellRing, Clock, Gauge, Scale, Smartphone, type LucideIcon } from "luci
 import { Card } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { fmt, INCIDENT } from "@/data/demo"
-import { heroFacts, hoursWords, shortDuration } from "../data"
+import { minutesText, useHero } from "../data"
 
 type Stat = { icon: LucideIcon; label: string; value: string; note: string }
 
 /** The four numbers under the incident title, joined in one card. */
-export function KpiStrip({ step }: { step: number }) {
-  const f = heroFacts(step)
+export function KpiStrip() {
+  const f = useHero()
   const stats: Stat[] = [
     { icon: Smartphone, label: "الخطوط المتأثرة", value: fmt(INCIDENT.lines), note: `${fmt(INCIDENT.postpaid)} مفوتر · ${fmt(INCIDENT.prepaid)} مسبق الدفع` },
     f.restored
-      ? { icon: Gauge, label: "مدة الانقطاع", value: hoursWords(INCIDENT.durationHours), note: `${INCIDENT.start} – ${INCIDENT.restoredAt}` }
-      : { icon: Gauge, label: "مدة الانقطاع", value: shortDuration(f.elapsed), note: `منذ ${INCIDENT.start} · العدّاد يعمل` },
+      ? { icon: Gauge, label: "مدة الانقطاع", value: f.duration, note: `${f.start} – ${f.restoredAt}` }
+      : f.started
+        ? { icon: Gauge, label: "مدة الانقطاع", value: f.clock, note: `منذ ${f.start} · العدّاد يعمل` }
+        : { icon: Gauge, label: "مدة الانقطاع", value: "—", note: "لا انقطاع بعد" },
     {
       icon: BellRing,
       label: "وصلهم الإبلاغ",
@@ -23,13 +25,13 @@ export function KpiStrip({ step }: { step: number }) {
         ? `${fmt(100)}% بعد رسالة العودة`
         : f.notified
           ? `${fmt(f.notifyPct)}% · ${fmt(INCIDENT.lines - f.notified)} خطوط عند العودة`
-          : "يبدأ الإبلاغ خلال 5 دقائق",
+          : "يبدأ الإبلاغ فور تحديد الخطوط",
     },
     f.settled
-      ? { icon: Scale, label: "الحقوق والشهادات", value: `${fmt(INCIDENT.lines)} + ${fmt(f.certified ? INCIDENT.certificates : 0)}`, note: "أُدّيت تلقائيًا خلال دقيقتين" }
+      ? { icon: Scale, label: "الحقوق والشهادات", value: `${fmt(INCIDENT.lines)} + ${fmt(f.certified ? INCIDENT.certificates : 0)}`, note: `أُدّيت تلقائيًا ${f.at(6)}، بعد ${minutesText(f.between(5, 6))} من العودة` }
       : f.restored
-        ? { icon: Scale, label: "الحقوق والشهادات", value: "جارٍ القيد", note: "تُؤدّى تلقائيًا خلال دقيقتين" }
-        : { icon: Clock, label: "العودة المتوقعة", value: INCIDENT.eta, note: "التحديث القادم عند العودة" },
+        ? { icon: Scale, label: "الحقوق والشهادات", value: "جارٍ القيد", note: `عادت الخدمة ${f.restoredAt} · تُؤدّى تلقائيًا` }
+        : { icon: Clock, label: "العودة المتوقعة", value: f.eta, note: f.started ? `التحديث القادم ${f.nextUpdate}` : "تُقدَّر عند الرصد" },
   ]
   return (
     <Card className="flex-row flex-wrap gap-0 rounded-xl p-0 shadow-e1 md:flex-nowrap">

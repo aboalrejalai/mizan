@@ -5,7 +5,7 @@ import { IncidentMap, type MapLayers } from "@/components/map/IncidentMap"
 import geo from "@/data/geo.json"
 import { cn } from "@/lib/utils"
 
-const VIEW = geo.views["stage-dark"]
+const VIEW = geo.views["stage"]
 
 /**
  * Pixel position of a point for the stage camera (fixed centre and zoom, no rotation), so the
@@ -24,14 +24,14 @@ function mapFor(step: number) {
   const before = step === 0
   const restored = step >= 5
   return {
-    view: restored ? ("stage-dark-restored" as const) : ("stage-dark" as const),
+    view: restored ? ("stage-restored" as const) : ("stage" as const),
     restored: before || restored,
     pins: step <= 1 ? ("compact" as const) : ("full" as const),
     layers: { towers: true, area: !before, cable: true, maintenance: false } satisfies MapLayers,
   }
 }
 
-export function StageMap({ step }: { step: number }) {
+export function StageMap({ step, weldAt }: { step: number; weldAt: string }) {
   const m = mapFor(step)
   const layers = useMemo(() => m.layers, [m.layers.area]) // eslint-disable-line react-hooks/exhaustive-deps
   const box = useRef<HTMLDivElement>(null)
@@ -51,7 +51,6 @@ export function StageMap({ step }: { step: number }) {
     <div ref={box} className="relative aspect-[800/640] w-full overflow-hidden rounded-2xl border bg-card [&_.maplibregl-ctrl-attrib]:hidden">
       <IncidentMap
         view={m.view}
-        dark
         restored={m.restored}
         layers={layers}
         pins={m.pins}
@@ -77,8 +76,8 @@ export function StageMap({ step }: { step: number }) {
               className="pointer-events-none! absolute z-[3] flex -translate-x-1/2 -translate-y-full flex-col items-center"
               style={{ left: weld.left, top: weld.top }}
             >
-              <span className="flex min-h-8 items-center gap-1.5 rounded-full bg-primary px-2.5 py-1.5 text-xs font-bold whitespace-nowrap text-white shadow-md">
-                لُحم الكيبل · 12:52 م
+              <span className="flex min-h-8 items-center gap-1.5 rounded-full bg-primary px-2.5 py-1.5 text-xs font-bold whitespace-nowrap text-primary-foreground shadow-md">
+                لُحم الكيبل · {weldAt}
                 <Cable className="size-3.5" aria-hidden />
               </span>
               <span aria-hidden className="-mt-1.5 size-2.5 rotate-45 bg-primary" />

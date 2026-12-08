@@ -45,33 +45,50 @@ export function PhoneShell({ customer, children }: { customer: PhoneCustomer; ch
 
 /**
  * Watches the story step. When it moves forward to a step that sends a message, the push slides in; the first
- * push (9:05) and the restore (1:00) also open the screen they are about, as tapping the real push would.
+ * push and the restore also open the screen they are about, as tapping the real push would. A phone opened in the
+ * middle of the outage (step 3 or later) shows the latest message once, as if it had just arrived.
  */
 function useStoryPush(customer: PhoneCustomer) {
-  const { step } = useStory()
+  const { step, times, live } = useStory()
   const navigate = useNavigate()
   const prev = useRef<number | null>(null)
   const [current, setCurrent] = useState<PhoneNote | null>(null)
   const clear = useCallback(() => setCurrent(null), [])
 
   useEffect(() => {
+    // The first state is this tab's blank default until the live room answers: wait for it, so opening a phone
+    // mid-outage counts as opening, not as the story jumping forward.
+    if (prev.current === null && live.v === 0) return
     const before = prev.current
     prev.current = step
-    const note = notesFor(customer).find((n) => n.step === step) ?? null
-    if (before === null) {
-      // Opened at 9:05: show the push that just arrived.
-      if (step === 3) setCurrent(note)
-      return
-    }
     if (step === before) return
-    if (step < before) {
-      setCurrent(null)
+    const notes = notesFor(customer, times, live.at)
+    if (before === null || step < before) {
+      if (before !== null) setCurrent(null)
+      // Opened (or moved back) mid-outage: the latest message this line got, once per message.
+      const latest = step >= 3 ? notes.filter((n) => n.step <= step).at(-1) : undefined
+      if (latest && !seen(customer.id, latest.step, live.at[latest.step])) setCurrent(latest)
       return
     }
-    setCurrent(note)
-    if (step === 3) navigate(customer.prepaid ? "/app" : "/app/service")
-    if (step === 5) navigate("/app/restored")
-  }, [step, customer, navigate])
+    const note = notes.filter((n) => n.step > before && n.step <= step).at(-1) ?? null
+    // Already shown on this phone (a reload catching up with the room): no push, no jump.
+    if (note && seen(customer.id, note.step, live.at[note.step])) return
+    if (note) setCurrent(note)
+    if (before < 5 && step >= 5) navigate("/app/restored")
+    else if (before < 3 && step >= 3) navigate(customer.prepaid ? "/app" : "/app/service")
+  }, [step, customer, navigate, times, live.at, live.v])
 
   return { current, clear }
+}
+
+/** Marks a push as shown on this phone; true if it was already shown. Keyed by the real time of its step. */
+function seen(id: string, step: number, at: number | null | undefined) {
+  const key = `mizan.push.${id}.${step}.${at ?? 0}`
+  try {
+    if (sessionStorage.getItem(key)) return true
+    sessionStorage.setItem(key, "1")
+  } catch {
+    /* private mode: show it */
+  }
+  return false
 }

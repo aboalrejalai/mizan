@@ -12,8 +12,11 @@ import {
   Wallet,
   type LucideIcon,
 } from "lucide-react"
+import { INCIDENT, fmt } from "@/data/demo"
+import { minutesCount, type Hero } from "@/features/incident/data"
+import { hm } from "@/live/time"
 
-/** Today's audit chain for the Yasmin outage (board Compliance), newest first. `step` = story step it happens at. */
+/** Audit events (board Compliance). `step` = story step it happens at. */
 export type AuditCategory = "incidents" | "messages" | "entitlements" | "certificates" | "rules" | "access"
 export type Tone = "info" | "success" | "warning" | "destructive" | "primary"
 
@@ -36,19 +39,44 @@ export type AuditEvent = {
 
 const INC = "INC-1207-004"
 
-export const AUDIT: AuditEvent[] = [
-  { time: "1:04 م", at: "13:04", event: "تحقق من شهادة", icon: ScanLine, tone: "info", category: "certificates", ref: "MZC-004171", actor: "زائر صفحة التحقق", actorKind: "visitor", detail: "النتيجة: موثّقة", hash: "c41e…7d02", step: 7 },
-  { time: "1:02 م", at: "13:02", event: "إصدار الشهادات", icon: FileBadge, tone: "success", category: "certificates", ref: INC, actor: "ميزان", actorKind: "system", detail: "45 شهادة موقّعة رقميًا", hash: "9f2c…a41b", step: 7 },
-  { time: "1:01 م", at: "13:01", event: "قيد استحقاق · مسبق الدفع", icon: Wallet, tone: "success", category: "entitlements", ref: INC, actor: "محرك الاستحقاق", actorKind: "system", detail: "تمديد صلاحية 17 باقة · 68 ساعة", hash: "5b77…e390", step: 6 },
-  { time: "1:01 م", at: "13:01", event: "قيد استحقاق · مفوتر", icon: ReceiptText, tone: "success", category: "entitlements", ref: INC, actor: "محرك الاستحقاق", actorKind: "system", detail: "28 خطًا · 112 ساعة غير محتسبة · فاتورة ديسمبر", hash: "e80a…1c5f", step: 6 },
-  { time: "1:00 م", at: "13:00", event: "رسالة عودة الخدمة", icon: MessageSquare, tone: "info", category: "messages", ref: INC, actor: "ميزان", actorKind: "system", detail: "45 مستلمًا · وصلت 45", hash: "2d19…b6aa", step: 5 },
-  { time: "1:00 م", at: "13:00", event: "عودة الخدمة", icon: CheckCircle2, tone: "success", category: "incidents", ref: INC, actor: "نظام مراقبة الشبكة", actorKind: "system", detail: "مدة الانقطاع 4 ساعات", hash: "71f3…0e84", step: 5 },
-  { time: "11:00 ص", at: "11:00", event: "رسالة تحديث", icon: RefreshCw, tone: "info", category: "messages", ref: INC, actor: "ميزان", actorKind: "system", detail: "45 مستلمًا · وصلت 37", hash: "a6c2…94d1", step: 4 },
-  { time: "9:12 ص", at: "09:12", event: "كشف رقم كامل", icon: Eye, tone: "warning", category: "access", ref: "055 ••• 4471", actor: "خالد الدوسري", actorRole: "دعم العملاء", actorKind: "person", detail: "السبب المسجّل: اتصال من صاحب الخط", hash: "08be…f217", step: 3 },
-  { time: "9:05 ص", at: "09:05", event: "رسالة الإبلاغ الأول", icon: Bell, tone: "info", category: "messages", ref: INC, actor: "ميزان", actorKind: "system", detail: "بعد تأكيد العطل من مصدرين · وصلت 37 من 45", hash: "f402…6c3e", step: 3 },
-  { time: "9:02 ص", at: "09:02", event: "تحديد الخطوط وتجميد الصلاحية", icon: Snowflake, tone: "success", category: "entitlements", ref: INC, actor: "محرك الاستحقاق", actorKind: "system", detail: "45 خطًا · 17 باقة مجمّدة · القاعدة: الإصدار 3", hash: "3a95…d7b0", step: 2 },
-  { time: "9:00 ص", at: "09:00", event: "رصد العطل", icon: TriangleAlert, tone: "destructive", category: "incidents", ref: INC, actor: "نظام مراقبة الشبكة", actorKind: "system", detail: "توقف 3 مواقع خلوية · قطع كيبل", hash: "b1d8…42f6", step: 1 },
+/** «13:04» for the CSV. */
+const latin = (t: number) => {
+  const d = new Date(t)
+  return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`
+}
+
+type Seed = Omit<AuditEvent, "time" | "at">
+
+const SEEDS: Seed[] = [
+  { event: "تحقق من شهادة", icon: ScanLine, tone: "info", category: "certificates", ref: "MZC-004171", actor: "زائر صفحة التحقق", actorKind: "visitor", detail: "النتيجة: موثّقة", hash: "c41e…7d02", step: 7 },
+  { event: "إصدار الشهادات", icon: FileBadge, tone: "success", category: "certificates", ref: INC, actor: "ميزان", actorKind: "system", detail: `${fmt(INCIDENT.certificates)} شهادة موقّعة رقميًا`, hash: "9f2c…a41b", step: 7 },
+  { event: "قيد استحقاق · مسبق الدفع", icon: Wallet, tone: "success", category: "entitlements", ref: INC, actor: "محرك الاستحقاق", actorKind: "system", detail: "", hash: "5b77…e390", step: 6 },
+  { event: "قيد استحقاق · مفوتر", icon: ReceiptText, tone: "success", category: "entitlements", ref: INC, actor: "محرك الاستحقاق", actorKind: "system", detail: "", hash: "e80a…1c5f", step: 6 },
+  { event: "رسالة عودة الخدمة", icon: MessageSquare, tone: "info", category: "messages", ref: INC, actor: "ميزان", actorKind: "system", detail: "45 مستلمًا · وصلت 45", hash: "2d19…b6aa", step: 5 },
+  { event: "عودة الخدمة", icon: CheckCircle2, tone: "success", category: "incidents", ref: INC, actor: "نظام مراقبة الشبكة", actorKind: "system", detail: "", hash: "71f3…0e84", step: 5 },
+  { event: "رسالة تحديث", icon: RefreshCw, tone: "info", category: "messages", ref: INC, actor: "ميزان", actorKind: "system", detail: "45 مستلمًا · وصلت 37", hash: "a6c2…94d1", step: 4 },
+  { event: "كشف رقم كامل", icon: Eye, tone: "warning", category: "access", ref: "055 ••• 4471", actor: "خالد الدوسري", actorRole: "دعم العملاء", actorKind: "person", detail: "السبب المسجّل: اتصال من صاحب الخط", hash: "08be…f217", step: 3 },
+  { event: "رسالة الإبلاغ الأول", icon: Bell, tone: "info", category: "messages", ref: INC, actor: "ميزان", actorKind: "system", detail: "بعد تأكيد العطل من مصدرين · وصلت 37 من 45", hash: "f402…6c3e", step: 3 },
+  { event: "تحديد الخطوط وتجميد الصلاحية", icon: Snowflake, tone: "success", category: "entitlements", ref: INC, actor: "محرك الاستحقاق", actorKind: "system", detail: "45 خطًا · 17 باقة مجمّدة · القاعدة: الإصدار 3", hash: "3a95…d7b0", step: 2 },
+  { event: "رصد العطل", icon: TriangleAlert, tone: "destructive", category: "incidents", ref: INC, actor: "نظام مراقبة الشبكة", actorKind: "system", detail: "توقف 3 مواقع خلوية · قطع كيبل", hash: "b1d8…42f6", step: 1 },
 ]
+
+/** Today's audit chain for the live outage, newest first: only the steps reached so far, each at its real time. */
+export function auditEvents(h: Hero): AuditEvent[] {
+  const detail: Record<string, string> = {
+    "قيد استحقاق · مسبق الدفع": `تمديد صلاحية ${fmt(INCIDENT.prepaid)} باقة · ${minutesCount(INCIDENT.prepaid * h.mins)}`,
+    "قيد استحقاق · مفوتر": `${fmt(INCIDENT.postpaid)} خطًا · ${minutesCount(INCIDENT.postpaid * h.mins)} غير محتسبة · فاتورة ${h.month}`,
+    "عودة الخدمة": `مدة الانقطاع ${h.duration}`,
+  }
+  return SEEDS.flatMap((e) => {
+    const t = h.ms(e.step)
+    if (t === null || e.step > h.step) return []
+    return [{ ...e, detail: detail[e.event] ?? e.detail, time: hm(t), at: latin(t) }]
+  })
+}
+
+/** Events of the live chain in all (for the totals line). */
+export const AUDIT_CHAIN_LENGTH = SEEDS.length
 
 export const AUDIT_TABS: { id: "all" | AuditCategory; label: string }[] = [
   { id: "all", label: "الكل" },

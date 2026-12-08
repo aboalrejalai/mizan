@@ -3,42 +3,42 @@ import { CircleCheck, Scale, SlidersHorizontal } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { fmt, INCIDENT } from "@/data/demo"
-import { heroFacts, hoursWords, shortDuration } from "../data"
+import { minutesCount, useHero } from "../data"
 import { SectionCard } from "../section-card"
 import { Pill } from "../status"
 
 const STRIPES = "bg-[repeating-linear-gradient(135deg,var(--primary)_0_5px,var(--color-chart-4)_5px_10px)]"
 
 /**
- * «الميزان»: line-hours cut off vs line-hours kept for customers. While live, every minute is held
- * (prepaid validity frozen, postpaid credit recorded on return); once restored, both sides read 180 h.
+ * «الميزان»: line-minutes cut off vs line-minutes kept for customers, on the real clock. While live, every
+ * minute is held (prepaid validity frozen, postpaid credit recorded on return); once restored, both sides match.
  */
-export function BalanceCard({ step }: { step: number }) {
-  const f = heroFacts(step)
-  const total = INCIDENT.lines * f.elapsed
-  const prepaid = INCIDENT.prepaid * f.elapsed
-  const postpaid = INCIDENT.postpaid * f.elapsed
-  const hours = (min: number) => (f.restored ? hoursWords(min / 60) : shortDuration(min))
+export function BalanceCard() {
+  const f = useHero()
+  const total = INCIDENT.lines * f.mins
+  const prepaid = INCIDENT.prepaid * f.mins
+  const postpaid = INCIDENT.postpaid * f.mins
+  const hours = minutesCount
 
   const cut = {
     label: f.restored ? "ما انقطع عن العملاء" : "ما انقطع حتى الآن",
     value: hours(total),
-    note: f.restored ? `${fmt(INCIDENT.lines)} خطًا × ${hoursWords(f.elapsed / 60)}` : `${fmt(INCIDENT.lines)} خطًا × ${shortDuration(f.elapsed)} حتى الآن`,
+    note: f.restored ? `${fmt(INCIDENT.lines)} خطًا × ${f.duration}` : `${fmt(INCIDENT.lines)} خطًا × ${f.short} حتى الآن`,
   }
   const kept = f.restored
     ? [
-        { swatch: "bg-primary", share: postpaid, strong: hoursWords(postpaid / 60), rest: `لم تُحتسب · ${fmt(INCIDENT.postpaid)} خطًا مفوترًا` },
-        { swatch: "bg-chart-2", share: prepaid, strong: hoursWords(prepaid / 60), rest: `تمديد صلاحية · ${fmt(INCIDENT.prepaid)} باقة مسبقة الدفع` },
+        { swatch: "bg-primary", share: postpaid, strong: hours(postpaid), rest: `لم تُحتسب · ${fmt(INCIDENT.postpaid)} خطًا مفوترًا` },
+        { swatch: "bg-chart-2", share: prepaid, strong: hours(prepaid), rest: `تمديد صلاحية · ${fmt(INCIDENT.prepaid)} باقة مسبقة الدفع` },
       ]
     : [
-        { swatch: "bg-info", share: prepaid, strong: shortDuration(prepaid), rest: `مجمّدة الآن · ${fmt(INCIDENT.prepaid)} باقة مسبقة الدفع` },
-        { swatch: STRIPES, share: postpaid, strong: shortDuration(postpaid), rest: `تُقيَّد عند العودة · ${fmt(INCIDENT.postpaid)} خطًا مفوترًا` },
+        { swatch: "bg-info", share: prepaid, strong: hours(prepaid), rest: `مجمّدة الآن · ${fmt(INCIDENT.prepaid)} باقة مسبقة الدفع` },
+        { swatch: STRIPES, share: postpaid, strong: hours(postpaid), rest: `تُقيَّد عند العودة · ${fmt(INCIDENT.postpaid)} خطًا مفوترًا` },
       ]
 
   return (
     <SectionCard
       title="الميزان"
-      description="ساعات الانقطاع مقابل ما أُعيد للعملاء، بوحدة «ساعة خط»"
+      description="دقائق الانقطاع مقابل ما أُعيد للعملاء، بوحدة «دقيقة خط»"
       icon={Scale}
       action={
         <Button asChild variant="ghost" size="sm" className="rounded-lg">
@@ -69,7 +69,7 @@ export function BalanceCard({ step }: { step: number }) {
               {f.restored ? "متوازن · الفرق صفر" : "متوازن لحظيًا"}
             </Pill>
             <p className="mt-2 text-xs text-muted-foreground">
-              {f.restored ? "أُعيدت كل ساعة انقطاع دون أن يطلبها أحد." : "كل دقيقة انقطاع تُحجز للعميل لحظة وقوعها."}
+              {f.restored ? "أُعيدت كل دقيقة انقطاع دون أن يطلبها أحد." : "كل دقيقة انقطاع تُحجز للعميل لحظة وقوعها."}
             </p>
           </div>
 
