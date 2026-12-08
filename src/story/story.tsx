@@ -60,14 +60,21 @@ function readLocal(): LiveState {
   return initialLive()
 }
 
-function wsUrl(presenter: boolean) {
-  const u = new URL("/api/live/ws", window.location.href)
-  u.protocol = u.protocol === "https:" ? "wss:" : "ws:"
+const TOKEN = "mizan.presenter.token"
+
+/** Live room address. On a plain server the presenter keeps a token the server gave it (see server/index.ts). */
+function liveUrl(path: string, presenter: boolean, ws = false) {
+  const u = new URL(path, window.location.href)
+  if (ws) u.protocol = u.protocol === "https:" ? "wss:" : "ws:"
   if (presenter) u.searchParams.set("role", "presenter")
   const key = localStorage.getItem("mizan.presenter.key")
   if (key) u.searchParams.set("key", key)
+  const token = localStorage.getItem(TOKEN)
+  if (presenter && token) u.searchParams.set("token", token)
   return u.toString()
 }
+
+type Incoming = { type?: string; state?: LiveState; presenter?: boolean; token?: string }
 
 /** Screens that ask to drive the story: the stage and the console. Phones never ask. */
 const wantsPresenter = () => !window.location.pathname.startsWith("/app") && !window.location.pathname.startsWith("/join") && !window.location.pathname.startsWith("/verify")
@@ -78,6 +85,8 @@ export function StoryProvider({ children }: { children: ReactNode }) {
   const [presenter, setPresenter] = useState(true)
   const [now, setNow] = useState(() => Date.now())
   const ws = useRef<WebSocket | null>(null)
+  /** WebSockets never opened here (a proxy that drops them): follow and drive over plain HTTP instead. */
+  const polling = useRef(false)
   const channel = useRef<BroadcastChannel | null>(null)
   /** The step last asked for, so fast key presses add up before the room answers. */
   const wanted = useRef<number>(live.step)
@@ -91,29 +100,48 @@ export function StoryProvider({ children }: { children: ReactNode }) {
     return () => clearInterval(t)
   }, [])
 
-  // Live room connection with reconnect.
+  const receive = useCallback((msg: Incoming) => {
+    if (msg.type !== "state" || !msg.state) return
+    setLive(msg.state)
+    setNow(Date.now())
+    if (typeof msg.presenter === "boolean") setPresenter(msg.presenter)
+    if (msg.token) localStorage.setItem(TOKEN, msg.token)
+  }, [])
+
+  // Live room connection with reconnect; after two sockets that never opened, poll over HTTP.
   useEffect(() => {
     let stop = false
     let retry = 0
+    let neverOpened = 0
     let timer: ReturnType<typeof setTimeout> | undefined
     let ping: ReturnType<typeof setInterval> | undefined
+    const poll = async () => {
+      if (stop) return
+      try {
+        const r = await fetch(liveUrl("/api/live/state", wantsPresenter()), { cache: "no-store" })
+        const body = (await r.json()) as Incoming & LiveState
+        receive(body.state ? body : { type: "state", state: body })
+        setOnline(true)
+      } catch {
+        setOnline(false)
+      }
+      timer = setTimeout(poll, 1500)
+    }
     const connect = () => {
       if (stop) return
-      const sock = new WebSocket(wsUrl(wantsPresenter()))
+      let opened = false
+      const sock = new WebSocket(liveUrl("/api/live/ws", wantsPresenter(), true))
       ws.current = sock
       sock.onopen = () => {
+        opened = true
         retry = 0
+        neverOpened = 0
         setOnline(true)
         ping = setInterval(() => sock.readyState === 1 && sock.send('{"type":"ping"}'), 25_000)
       }
       sock.onmessage = (e) => {
         try {
-          const msg = JSON.parse(String(e.data)) as { type: string; state?: LiveState; presenter?: boolean }
-          if (msg.type === "state" && msg.state) {
-            setLive(msg.state)
-            setNow(Date.now())
-            if (typeof msg.presenter === "boolean") setPresenter(msg.presenter)
-          }
+          receive(JSON.parse(String(e.data)) as Incoming)
         } catch {
           /* ignore */
         }
@@ -122,8 +150,14 @@ export function StoryProvider({ children }: { children: ReactNode }) {
         clearInterval(ping)
         if (ws.current === sock) ws.current = null
         setOnline(false)
+        if (stop) return
+        if (!opened && ++neverOpened >= 2) {
+          polling.current = true
+          void poll()
+          return
+        }
         setPresenter(wantsPresenter())
-        if (!stop) timer = setTimeout(connect, Math.min(5000, 500 * 2 ** retry++))
+        timer = setTimeout(connect, Math.min(5000, 500 * 2 ** retry++))
       }
     }
     connect()
@@ -133,7 +167,7 @@ export function StoryProvider({ children }: { children: ReactNode }) {
       clearInterval(ping)
       ws.current?.close()
     }
-  }, [])
+  }, [receive])
 
   // Offline fallback: share the story between tabs of this browser.
   useEffect(() => {
@@ -151,13 +185,20 @@ export function StoryProvider({ children }: { children: ReactNode }) {
       sock.send(JSON.stringify(c))
       return
     }
+    if (polling.current) {
+      void fetch(liveUrl("/api/live/cmd", true), { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(c) })
+        .then((r) => r.json() as Promise<Incoming>)
+        .then(receive)
+        .catch(() => {})
+      return
+    }
     setLive((cur) => {
       const next = applyCommand(cur, c, Date.now())
       localStorage.setItem(STORE, JSON.stringify(next))
       channel.current?.postMessage(next)
       return next
     })
-  }, [])
+  }, [receive])
 
   const value = useMemo<Story>(() => {
     const step = Math.max(0, Math.min(LAST_STEP, live.step)) as StepId

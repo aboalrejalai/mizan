@@ -80,3 +80,13 @@ PUBLIC_URL=https://<name>.trycloudflare.com bun run dev
 | Phones stuck on "reconnecting" | Check the laptop is still on the same network; reload the phone. |
 | A judge joined twice | Fine: they get the next customer in turn. Press `0` to reset the outage; joined phones keep their customer. |
 | Certificate says invalid for a real one | `CERT_PRIVATE_JWK` in `.dev.vars` is missing or was changed after the certificate was issued. Reset and run the outage again. |
+
+## Run on a server (Hostinger or any host with Bun)
+
+The public demo at https://mizan.aboalrejal.com runs `server/index.ts`: one Bun process that serves the built app and keeps the live room in memory. Hostinger builds `main` on every push (`bun run build`) and starts `server/index.ts` with Bun.
+
+- The stage QR then points to the site itself (`https://mizan.aboalrejal.com/join`), so phones only need mobile data.
+- Open `/stage` on the presenter laptop first. The first stage or console screen to open becomes the presenter and keeps a token in that browser. Phones never ask, so the QR cannot take over. If the presenter screen is closed for 2 minutes, the next stage screen to open takes its place.
+- Optional: set `PRESENTER_KEY` in Hostinger's environment variables and open `/stage` once with that key saved in the browser (`localStorage["mizan.presenter.key"]`) to take over at any time.
+- If the host's proxy drops WebSockets, screens fall back to plain HTTP (state every 1.5 s).
+- Run it locally the same way: `bun run build && PORT=3000 bun server/index.ts`.
