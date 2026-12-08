@@ -1,6 +1,6 @@
 ---
 goal: Turn the stage into a live demo where every judge's phone follows one real-time outage from a single QR
-status: In progress
+status: Done
 risk: high
 date_created: 2026-12-08
 branch: feat/002-mizan-ui

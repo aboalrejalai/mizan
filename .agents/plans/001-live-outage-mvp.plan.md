@@ -1,6 +1,6 @@
 ---
 goal: Build the "Live Outage" hackathon MVP of Mizan, where the judges live one outage on their own phones
-status: In review
+status: Done
 risk: high
 date_created: 2026-12-07
 branch: feat/001-live-outage-mvp

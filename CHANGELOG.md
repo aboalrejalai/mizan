@@ -57,7 +57,7 @@ Plan: [001-live-outage-mvp](.agents/plans/001-live-outage-mvp.plan.md).
 - 40 Bun tests across `src/core` and the room client.
 
 ### Notes
-- The prototype was deployed to a `workers.dev` link for review. That deployment was later retired; the demo now runs locally.
+- The prototype was deployed to a `workers.dev` link for review. That link still shows 0.1.0 and is not updated; the current demo runs locally.
 
 [0.3.0]: https://github.com/aboalrejalai/mizan/compare/v0.2.0...HEAD
 [0.2.0]: https://github.com/aboalrejalai/mizan/compare/v0.1.0...v0.2.0
