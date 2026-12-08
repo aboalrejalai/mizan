@@ -3,7 +3,8 @@
 @import "shadcn/tailwind.css";
 @import "maplibre-gl/dist/maplibre-gl.css";
 
-/* Light mode only (owner rule): dark: applies only under a .dark ancestor, which Mizan never sets. */
+/* Light mode only (owner rule). There is no dark theme: the variant is pinned to a class Mizan never sets,
+   so no `dark:` style can ever follow the system setting. */
 @custom-variant dark (&:is(.dark *));
 
 @source not "../../design";
@@ -19,12 +20,10 @@
 /* ============================================================
    saudi-soft-theme — shadcn semantic bridge (Tailwind v4)
    Soft identity: Saudi green (SA), IBM Plex Sans Arabic,
-   8/10/12 radius, RTL-ready, light + .dark token rollover.
+   8/10/12 radius, RTL-ready, light mode only.
    ============================================================ */
 
 /* # saudi-soft-theme:start */
-
-@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
@@ -222,104 +221,6 @@
     radial-gradient(at 0% 50%, color-mix(in srgb, var(--sa-800) 8%, transparent) 0px, transparent 50%);
 }
 
-.dark {
-  /* SA lift for contrast on dark surfaces */
-  --sa-50: #0c1f16;
-  --sa-100: #0f2a1c;
-  --sa-200: #14573a;
-  --sa-300: #1b8354;
-  --sa-400: #25935f;
-  --sa-500: #3dba78;
-  --sa-600: #3daf6e;
-  --sa-700: #2f8f5a;
-  --sa-800: #1f6b42;
-  --sa-900: #88d8ad;
-
-  /* Gray invert */
-  --gray-0: #0b1220;
-  --gray-25: #0f1724;
-  --gray-50: #141c2b;
-  --gray-100: #1c2536;
-  --gray-200: #2a3447;
-  --gray-300: #3d4a5c;
-  --gray-400: #6b7789;
-  --gray-600: #b0b8c4;
-  --gray-700: #d0d5dd;
-  --gray-900: #f0f2f5;
-  --gray-950: #ffffff;
-
-  --background: var(--gray-25);
-  --foreground: var(--gray-950);
-
-  --card: var(--gray-0);
-  --card-foreground: var(--gray-950);
-
-  --popover: var(--gray-0);
-  --popover-foreground: var(--gray-950);
-
-  --primary: var(--sa-600);
-  --primary-foreground: #0b1220;
-
-  --secondary: var(--sa-700);
-  --secondary-foreground: #ffffff;
-
-  --muted: var(--gray-100);
-  --muted-foreground: var(--gray-600);
-
-  --accent: var(--sa-500);
-  --accent-foreground: #0b1220;
-
-  --destructive: #f04438;
-  --destructive-foreground: #ffffff;
-
-  --border: var(--gray-200);
-  --input: var(--gray-200);
-  --ring: var(--sa-600);
-
-  --sidebar: var(--gray-0);
-  --sidebar-foreground: var(--gray-900);
-  --sidebar-primary: var(--sa-600);
-  --sidebar-primary-foreground: #0b1220;
-  --sidebar-accent: var(--sa-50);
-  --sidebar-accent-foreground: var(--sa-900);
-  --sidebar-border: var(--gray-200);
-  --sidebar-ring: var(--sa-600);
-
-  --chart-1: var(--sa-600);
-  --chart-2: var(--sa-400);
-  --chart-3: var(--sa-300);
-  --chart-4: var(--sa-500);
-  --chart-5: var(--sa-700);
-
-  --success: #47cd89;
-  --warning: #fdb022;
-  --info: #53b0fd;
-  --status-success: var(--success);
-  --status-warning: var(--warning);
-  --status-info: var(--info);
-
-  --primary-hover: var(--sa-500);
-  --primary-active: var(--sa-700);
-  --primary-subtle: var(--sa-50);
-  --label: var(--gray-700);
-
-  --status-success-bg: rgb(7 148 85 / 0.15);
-  --status-success-border: rgb(71 205 137 / 0.4);
-  --status-warning-bg: rgb(220 104 3 / 0.15);
-  --status-warning-border: rgb(253 176 34 / 0.4);
-  --status-error-bg: rgb(240 68 56 / 0.15);
-  --status-error-border: rgb(240 68 56 / 0.4);
-  --status-info-bg: rgb(21 112 239 / 0.15);
-  --status-info-border: rgb(83 176 253 / 0.4);
-
-  --overlay: rgb(0 0 0 / 0.55);
-  --soft-shadow-e1: 0 1px 2px 0 rgb(0 0 0 / 0.3);
-  --soft-shadow-e2: 0 2px 4px -1px rgb(0 0 0 / 0.35);
-  --soft-shadow-e3: 0 4px 8px -2px rgb(0 0 0 / 0.4);
-  --soft-shadow-e4: 0 8px 16px -4px rgb(0 0 0 / 0.45);
-  --soft-shadow-e5: 0 16px 32px -8px rgb(0 0 0 / 0.5);
-  --soft-shadow-e6: 0 24px 48px -12px rgb(0 0 0 / 0.55);
-}
 
 @layer base {
   * {
