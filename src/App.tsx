@@ -13,6 +13,7 @@ import Settings from "@/pages/console/Settings"
 import Stage from "@/pages/stage/Stage"
 import PhoneApp from "@/pages/app/PhoneApp"
 import Verify from "@/pages/verify/Verify"
+import Join from "@/pages/join/Join"
 
 export function App() {
   return (
@@ -33,6 +34,7 @@ export function App() {
       <Route path="/stage" element={<Stage />} />
       <Route path="/app/*" element={<PhoneApp />} />
       <Route path="/verify/:id" element={<Verify />} />
+      <Route path="/join" element={<Join />} />
       <Route path="*" element={<Navigate to="/console" replace />} />
     </Routes>
   )

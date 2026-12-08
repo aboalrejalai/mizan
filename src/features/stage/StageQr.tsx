@@ -1,19 +1,20 @@
 import { AnimatePresence, motion } from "motion/react"
 import { Qr } from "@/app/ui/Qr"
-import { CERT } from "@/data/demo"
+import { publicOrigin } from "@/live/public-url"
 
 /**
- * The jury QR. Through the outage it opens the customer web app on the jury's phone; at the last
- * step (certificates) it opens Reem's certificate on the public verify page, as on the StageDone board.
+ * The jury QR. It always opens /join: each phone that scans it becomes its own customer in the affected
+ * area. At the last step only the copy changes: every joined phone already holds its own certificate.
  */
-export function StageQr({ target }: { target: "app" | "verify" }) {
-  const path = target === "app" ? "/app" : CERT.verifyPath
-  const url = `${window.location.origin}${path}`
-  const shown = `${window.location.host}${path}`
+export function StageQr({ target }: { target: "join" | "certs" }) {
+  const path = "/join"
+  const origin = publicOrigin()
+  const url = `${origin}${path}`
+  const shown = `${origin.replace(/^https?:\/\//, "")}${path}`
   const copy =
-    target === "app"
-      ? { title: "جرّبها من جوّالك", body: "امسح الرمز واختر أحد العملاء الثلاثة. يصلك ما يصله في اللحظة نفسها." }
-      : { title: "امسح وتحقق من شهادة ريم", body: "تفتح صفحة التحقق العامة على جوّالك، دون حساب ولا تطبيق." }
+    target === "join"
+      ? { title: "جرّبها من جوّالك", body: "امسح الرمز ويصير جوالك عميلًا في الحي المتأثر. يصلك كل شيء في اللحظة نفسها." }
+      : { title: "شهادتك على جوّالك", body: "كل جوال انضم وصلته شهادة انقطاع موثّقة باسمه، ويتحقق منها أي أحد برمز QR." }
   return (
     <div className="flex items-center gap-3.5 rounded-xl border border-(--stage-green-border) bg-(--stage-green-bg) px-3 py-2.5">
       <AnimatePresence mode="wait" initial={false}>
@@ -23,7 +24,7 @@ export function StageQr({ target }: { target: "app" | "verify" }) {
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.92 }}
           transition={{ duration: 0.22 }}
-          className="flex rounded-md bg-white p-1"
+          className="flex rounded-md border bg-card p-1"
         >
           <Qr value={url} size={72} label={copy.title} />
         </motion.span>
